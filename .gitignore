@@ -1,0 +1,26 @@
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datos originales de Supersalud: nunca al repositorio
+*.zip
+*.txt
+!requirements*.txt
+data/originales/
+reclamos/
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json

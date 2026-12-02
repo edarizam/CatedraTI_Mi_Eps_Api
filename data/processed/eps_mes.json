@@ -1,0 +1,650 @@
+[
+ {
+  "periodo": "2025-01",
+  "eps_id": "sura",
+  "reclamos": 5619,
+  "tasa_10k": 33.4
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "savia",
+  "reclamos": 2251,
+  "tasa_10k": 45.7
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "salud-total",
+  "reclamos": 2061,
+  "tasa_10k": 60.0
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "nueva-eps",
+  "reclamos": 2488,
+  "tasa_10k": 103.1
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "sanitas",
+  "reclamos": 541,
+  "tasa_10k": 52.4
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "coosalud",
+  "reclamos": 248,
+  "tasa_10k": 88.3
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "sura",
+  "reclamos": 5530,
+  "tasa_10k": 32.9
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "savia",
+  "reclamos": 2272,
+  "tasa_10k": 46.1
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "salud-total",
+  "reclamos": 1949,
+  "tasa_10k": 56.7
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "nueva-eps",
+  "reclamos": 2523,
+  "tasa_10k": 104.5
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "sanitas",
+  "reclamos": 491,
+  "tasa_10k": 47.5
+ },
+ {
+  "periodo": "2025-02",
+  "eps_id": "coosalud",
+  "reclamos": 259,
+  "tasa_10k": 92.2
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "sura",
+  "reclamos": 6110,
+  "tasa_10k": 36.3
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "savia",
+  "reclamos": 2653,
+  "tasa_10k": 53.8
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "salud-total",
+  "reclamos": 2074,
+  "tasa_10k": 60.4
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "nueva-eps",
+  "reclamos": 2996,
+  "tasa_10k": 124.1
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "sanitas",
+  "reclamos": 543,
+  "tasa_10k": 52.6
+ },
+ {
+  "periodo": "2025-03",
+  "eps_id": "coosalud",
+  "reclamos": 203,
+  "tasa_10k": 72.3
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "sura",
+  "reclamos": 6531,
+  "tasa_10k": 38.8
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "savia",
+  "reclamos": 2447,
+  "tasa_10k": 49.6
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "salud-total",
+  "reclamos": 1878,
+  "tasa_10k": 54.7
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "nueva-eps",
+  "reclamos": 2651,
+  "tasa_10k": 109.8
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "sanitas",
+  "reclamos": 539,
+  "tasa_10k": 52.2
+ },
+ {
+  "periodo": "2025-04",
+  "eps_id": "coosalud",
+  "reclamos": 215,
+  "tasa_10k": 76.5
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "sura",
+  "reclamos": 7127,
+  "tasa_10k": 42.3
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "savia",
+  "reclamos": 2636,
+  "tasa_10k": 53.5
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "salud-total",
+  "reclamos": 2069,
+  "tasa_10k": 60.2
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "nueva-eps",
+  "reclamos": 3092,
+  "tasa_10k": 128.1
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "sanitas",
+  "reclamos": 595,
+  "tasa_10k": 57.6
+ },
+ {
+  "periodo": "2025-05",
+  "eps_id": "coosalud",
+  "reclamos": 245,
+  "tasa_10k": 87.2
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "sura",
+  "reclamos": 6484,
+  "tasa_10k": 38.5
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "savia",
+  "reclamos": 2413,
+  "tasa_10k": 48.9
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "salud-total",
+  "reclamos": 1887,
+  "tasa_10k": 54.9
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "nueva-eps",
+  "reclamos": 2840,
+  "tasa_10k": 117.7
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "sanitas",
+  "reclamos": 556,
+  "tasa_10k": 53.8
+ },
+ {
+  "periodo": "2025-06",
+  "eps_id": "coosalud",
+  "reclamos": 222,
+  "tasa_10k": 79.0
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "sura",
+  "reclamos": 8767,
+  "tasa_10k": 52.1
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "savia",
+  "reclamos": 3246,
+  "tasa_10k": 65.8
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "salud-total",
+  "reclamos": 2314,
+  "tasa_10k": 67.4
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "nueva-eps",
+  "reclamos": 3486,
+  "tasa_10k": 144.4
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "sanitas",
+  "reclamos": 651,
+  "tasa_10k": 63.0
+ },
+ {
+  "periodo": "2025-07",
+  "eps_id": "coosalud",
+  "reclamos": 299,
+  "tasa_10k": 106.4
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "sura",
+  "reclamos": 6389,
+  "tasa_10k": 38.0
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "savia",
+  "reclamos": 2813,
+  "tasa_10k": 57.1
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "salud-total",
+  "reclamos": 1868,
+  "tasa_10k": 54.4
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "nueva-eps",
+  "reclamos": 2404,
+  "tasa_10k": 99.6
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "sanitas",
+  "reclamos": 514,
+  "tasa_10k": 49.8
+ },
+ {
+  "periodo": "2025-08",
+  "eps_id": "coosalud",
+  "reclamos": 271,
+  "tasa_10k": 96.5
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "sura",
+  "reclamos": 8581,
+  "tasa_10k": 51.0
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "savia",
+  "reclamos": 3837,
+  "tasa_10k": 77.8
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "salud-total",
+  "reclamos": 2589,
+  "tasa_10k": 75.4
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "nueva-eps",
+  "reclamos": 3044,
+  "tasa_10k": 126.1
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "sanitas",
+  "reclamos": 700,
+  "tasa_10k": 67.8
+ },
+ {
+  "periodo": "2025-09",
+  "eps_id": "coosalud",
+  "reclamos": 371,
+  "tasa_10k": 132.0
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "sura",
+  "reclamos": 8029,
+  "tasa_10k": 47.7
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "savia",
+  "reclamos": 3459,
+  "tasa_10k": 70.2
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "salud-total",
+  "reclamos": 2417,
+  "tasa_10k": 70.4
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "nueva-eps",
+  "reclamos": 2851,
+  "tasa_10k": 118.1
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "sanitas",
+  "reclamos": 694,
+  "tasa_10k": 67.2
+ },
+ {
+  "periodo": "2025-10",
+  "eps_id": "coosalud",
+  "reclamos": 336,
+  "tasa_10k": 119.6
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "sura",
+  "reclamos": 7047,
+  "tasa_10k": 41.9
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "savia",
+  "reclamos": 3032,
+  "tasa_10k": 61.5
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "salud-total",
+  "reclamos": 1986,
+  "tasa_10k": 57.8
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "nueva-eps",
+  "reclamos": 2438,
+  "tasa_10k": 101.0
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "sanitas",
+  "reclamos": 623,
+  "tasa_10k": 60.3
+ },
+ {
+  "periodo": "2025-11",
+  "eps_id": "coosalud",
+  "reclamos": 259,
+  "tasa_10k": 92.2
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "sura",
+  "reclamos": 5702,
+  "tasa_10k": 33.9
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "savia",
+  "reclamos": 2246,
+  "tasa_10k": 45.6
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "salud-total",
+  "reclamos": 1471,
+  "tasa_10k": 42.8
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "nueva-eps",
+  "reclamos": 2522,
+  "tasa_10k": 104.5
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "sanitas",
+  "reclamos": 560,
+  "tasa_10k": 54.2
+ },
+ {
+  "periodo": "2025-12",
+  "eps_id": "coosalud",
+  "reclamos": 209,
+  "tasa_10k": 74.4
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "sura",
+  "reclamos": 6573,
+  "tasa_10k": 39.1
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "savia",
+  "reclamos": 2885,
+  "tasa_10k": 58.5
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "salud-total",
+  "reclamos": 1923,
+  "tasa_10k": 56.0
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "nueva-eps",
+  "reclamos": 2127,
+  "tasa_10k": 88.1
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "sanitas",
+  "reclamos": 696,
+  "tasa_10k": 67.4
+ },
+ {
+  "periodo": "2026-01",
+  "eps_id": "coosalud",
+  "reclamos": 198,
+  "tasa_10k": 70.5
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "sura",
+  "reclamos": 6797,
+  "tasa_10k": 40.4
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "savia",
+  "reclamos": 3402,
+  "tasa_10k": 69.0
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "salud-total",
+  "reclamos": 2004,
+  "tasa_10k": 58.3
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "nueva-eps",
+  "reclamos": 2638,
+  "tasa_10k": 109.3
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "sanitas",
+  "reclamos": 691,
+  "tasa_10k": 66.9
+ },
+ {
+  "periodo": "2026-02",
+  "eps_id": "coosalud",
+  "reclamos": 233,
+  "tasa_10k": 82.9
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "sura",
+  "reclamos": 7476,
+  "tasa_10k": 44.4
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "savia",
+  "reclamos": 3902,
+  "tasa_10k": 79.1
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "salud-total",
+  "reclamos": 2013,
+  "tasa_10k": 58.6
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "nueva-eps",
+  "reclamos": 1987,
+  "tasa_10k": 82.3
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "sanitas",
+  "reclamos": 724,
+  "tasa_10k": 70.1
+ },
+ {
+  "periodo": "2026-03",
+  "eps_id": "coosalud",
+  "reclamos": 255,
+  "tasa_10k": 90.8
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "sura",
+  "reclamos": 7273,
+  "tasa_10k": 43.2
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "savia",
+  "reclamos": 3851,
+  "tasa_10k": 78.1
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "salud-total",
+  "reclamos": 2097,
+  "tasa_10k": 61.1
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "nueva-eps",
+  "reclamos": 1769,
+  "tasa_10k": 73.3
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "sanitas",
+  "reclamos": 674,
+  "tasa_10k": 65.2
+ },
+ {
+  "periodo": "2026-04",
+  "eps_id": "coosalud",
+  "reclamos": 279,
+  "tasa_10k": 99.3
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "sura",
+  "reclamos": 6462,
+  "tasa_10k": 38.4
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "savia",
+  "reclamos": 3737,
+  "tasa_10k": 75.8
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "salud-total",
+  "reclamos": 1864,
+  "tasa_10k": 54.3
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "nueva-eps",
+  "reclamos": 1702,
+  "tasa_10k": 70.5
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "sanitas",
+  "reclamos": 690,
+  "tasa_10k": 66.8
+ },
+ {
+  "periodo": "2026-05",
+  "eps_id": "coosalud",
+  "reclamos": 244,
+  "tasa_10k": 86.8
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "sura",
+  "reclamos": 6822,
+  "tasa_10k": 40.5
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "savia",
+  "reclamos": 3959,
+  "tasa_10k": 80.3
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "salud-total",
+  "reclamos": 1928,
+  "tasa_10k": 56.1
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "nueva-eps",
+  "reclamos": 1567,
+  "tasa_10k": 64.9
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "sanitas",
+  "reclamos": 704,
+  "tasa_10k": 68.1
+ },
+ {
+  "periodo": "2026-06",
+  "eps_id": "coosalud",
+  "reclamos": 250,
+  "tasa_10k": 89.0
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "territorio": "Medellín (05001)",
+ "desde": "2025-01",
+ "hasta": "2026-06",
+ "filas_leidas": 3293183,
+ "afiliados_descargados": "2026-12-01",
+ "fuentes": [
+  {
+   "nombre": "Supersalud, base de reclamos en salud",
+   "licencia": "CC BY 4.0"
+  },
+  {
+   "nombre": "ADRES, afiliados BDUA (datos.gov.co: tq4m-hmg2, d7a5-cnra)",
+   "licencia": "CC BY-SA 4.0"
+  }
+ ]
+}

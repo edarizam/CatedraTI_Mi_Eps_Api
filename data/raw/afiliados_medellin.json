@@ -1,0 +1,110 @@
+{
+ "fecha_descarga": "2026-12-01",
+ "filas": [
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EAS027",
+   "total": "920"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "CCFC33",
+   "total": "2"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EAS016",
+   "total": "3951"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS041",
+   "total": "8445"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS037",
+   "total": "169459"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS002",
+   "total": "262472"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS005",
+   "total": "90516"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS042",
+   "total": "1910"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS010",
+   "total": "1445136"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "EPS040",
+   "total": "51022"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "ESSC24",
+   "total": "6535"
+  },
+  {
+   "conjunto": "tq4m-hmg2",
+   "ent_id": "CCFC55",
+   "total": "1"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "CCF055",
+   "total": "3"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS42",
+   "total": "1064"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS02",
+   "total": "80993"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS37",
+   "total": "52879"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "ESS024",
+   "total": "18587"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS40",
+   "total": "441995"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS41",
+   "total": "10558"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS10",
+   "total": "238026"
+  },
+  {
+   "conjunto": "d7a5-cnra",
+   "ent_id": "EPSS05",
+   "total": "12797"
+  }
+ ]
+}

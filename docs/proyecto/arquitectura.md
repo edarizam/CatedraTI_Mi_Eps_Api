@@ -1,0 +1,248 @@
+# Arquitectura y contrato front-back
+
+Actualizado el 2 de diciembre de 2026. Es la misma pestaña "Arquitectura" del documento, adaptada a dos repositorios: `CatedraTI_Mi_Eps_Api` (back) y `CatedraTI_Mi_Eps_Web` (front).
+
+## Despliegue
+
+| Parte | Tecnología | Dónde |
+| --- | --- | --- |
+| Front (`CatedraTI_Mi_Eps_Web`) | Next.js, TypeScript, Tailwind; dependencias con pnpm | Vercel |
+| Back (`CatedraTI_Mi_Eps_Api`) | Python 3.12, FastAPI, Pydantic, LangChain con Gemini; dependencias con uv | Render (plan gratuito) |
+| Datos | JSON en `data/processed/`, dentro del repositorio | Se empaquetan con el back |
+| Base de datos | Ninguna | No se guarda nada del usuario |
+
+## Principio: el back entrega todo listo
+
+Cada pantalla recibe su información ya calculada y con los textos formateados (`"440,9"`, `"+48,1 %"`). El front no filtra, no cruza ni calcula: solo dibuja y guarda en caché.
+
+## El contrato
+
+La fuente de verdad son los modelos Pydantic de `app/http/esquemas.py` en el repositorio del back:
+
+1. En el back, `uv run python scripts/exportar_openapi.py` escribe `openapi.json` en la raíz (va al repositorio).
+2. En el front, `pnpm gen:api` descarga ese archivo desde la rama `main` del back (o lo lee de una ruta local con `OPENAPI_PATH`) y genera `src/lib/api-types.ts` con openapi-typescript.
+3. El front solo usa esos tipos a través de `src/lib/api-client.ts`.
+
+Un cambio en `esquemas.py` incluye el `openapi.json` y los tipos regenerados, y lo aprueban Andrés y el front. Convenciones: rutas en `/api/v1`, JSON en camelCase, respuestas `{ data, meta }`, errores `application/problem+json` (RFC 9457).
+
+## Manejo de los datos
+
+Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
+
+1. Quien actualiza los datos descarga los TXT de Supersalud a su computador, fuera del repositorio.
+2. `python3 scripts/limpiar.py ../reclamos/*.zip` filtra Medellín, une códigos de EPS, calcula tasas, suprime conteos de 1 a 4 y descarga los afiliados de datos.gov.co.
+3. El script escribe en `data/processed/` solo totales. Esos archivos van a GitHub.
+4. Render despliega el back con esa carpeta; al arrancar, el back la valida y la carga en memoria.
+5. Cuando Supersalud publique un semestre nuevo, se repiten los pasos 1 a 3 y se hace commit.
+
+| Archivo | Contenido |
+| --- | --- |
+| `eps_semestre.json` | Reclamos, afiliados y tasa por EPS y semestre |
+| `eps_mes.json` | Reclamos y tasa por EPS y mes |
+| `motivos.json` | Reclamos por EPS, semestre y motivo general (con código oficial) |
+| `motivos_especificos.json` | Reclamos por EPS, semestre y motivo específico (con código oficial) |
+| `riesgo.json` | Reclamos por EPS, semestre y clasificación de riesgo |
+| `catalogo_motivos.json` | Motivos generales y específicos oficiales, armados con todas las filas del país |
+| `meta.json` | Territorio, rango de meses, filas leídas y fuentes |
+
+## Estructura del repositorio
+
+**Back (`CatedraTI_Mi_Eps_Api`, Render):**
+
+```
+app/domain/                 Entidades y reglas puras: tasas, variación, riesgo, guía de reclamo
+app/application/            Puertos (Protocol) y servicios: panorama, ficha, guía, chat
+app/infrastructure/datos/   ACL: data/processed -> dominio
+app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas
+app/http/                   esquemas.py (contrato), rutas, errores y middlewares
+app/config.py  app/main.py
+tests/  scripts/exportar_openapi.py  scripts/limpiar.py  scripts/perfilar.py
+data/processed/  data/raw/afiliados_medellin.json
+openapi.json  pyproject.toml  uv.lock  .env.example
+specs/  tareas/  docs/  BRIEF.md  AGENTS.md  CLAUDE.md  MEMORY.md
+```
+
+**Front (`CatedraTI_Mi_Eps_Web`, Vercel):**
+
+```
+src/app/                    Rutas: /, /eps/[epsId], /sobre
+src/components/             Componentes de UI
+src/lib/api-types.ts        Generado; no se edita a mano
+src/lib/api-client.ts       Único lugar que hace fetch
+src/lib/cache-medellin.ts   Copia de Medellín en el navegador
+src/lib/respaldo/           Copia de Medellín incluida en el build
+specs/  tareas/  docs/  BRIEF.md  AGENTS.md  CLAUDE.md  MEMORY.md  .mcp.json
+```
+
+Reglas de dependencias: `domain` no importa nada de otras capas; `application` solo importa `domain` y sus puertos; las rutas y las herramientas del agente llaman servicios y no calculan cifras; el front solo usa `api-types.ts` mediante `api-client`.
+
+**Render:** raíz del repositorio del back, build `pip install uv && uv sync --frozen --no-dev`, inicio `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`; `data/processed` va dentro del repositorio. **Vercel:** raíz del repositorio del front, `"packageManager": "pnpm@<versión>"` en `package.json` e instalación con `pnpm install`. Ambos por verificar en el primer despliegue.
+
+## Dominio
+
+| Entidad o regla | Contenido |
+| --- | --- |
+| `Eps` | id, nombre, afiliados; solo EPS con 1.000 afiliados o más |
+| `Semestre` | "2026-S1"; sabe cuál es el del año anterior |
+| `IndicadorReclamos` | Reclamos y tasa; null significa conteo entre 1 y 4 |
+| `Motivo` y `MotivoEspecifico` | Código oficial, etiqueta corta y texto oficial |
+| `Variacion` | Estable entre -5 % y +5 % |
+| `resumen_panorama(...)` | Frase del panorama con plantillas fijas |
+| `clasificar_riesgo(situacion)` | Nivel y plazo, tabla abajo |
+| `guia_reclamo(motivo, situacion)` | Pasos, canales, plazos y soportes |
+
+### Riesgo y plazos (para la guía de reclamo)
+
+Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y vitales (Circular Externa 2023151000000010-5 de 2023), y de 8 horas para niños en riesgo vital (Circular Externa 2026151000000007-5 de 2026). La app aproxima el nivel con preguntas directas; la clasificación final la hace la EPS o Supersalud.
+
+| Situación | Nivel | Plazo |
+| --- | --- | --- |
+| Riesgo para la vida y menor de edad | Vital | 8 horas |
+| Riesgo para la vida | Vital | 24 horas |
+| Menor de edad, gestante, adulto mayor, discapacidad o enfermedad de alto costo | Priorizado | 48 horas |
+| Ninguna de las anteriores | Simple | 72 horas |
+
+La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y Gerson la revisan contra el texto de la circular antes de publicar.
+
+## ACL (capa anticorrupción)
+
+Fuera de la ACL nadie conoce las columnas de Supersalud o ADRES.
+
+1. **Fuera de línea (****scripts/limpiar.py****):** de columnas como `afec_cod_mpio`, `ent_alias_sn`, `cod_motesp` o `clasificacion_de_riesgo` al formato de `data/processed/`.
+2. **En el back (****app/infrastructure/datos/****):** `esquemas.py` valida cada JSON con Pydantic al arrancar; `catalogo.py` asigna etiquetas cortas; `mapeadores.py` crea objetos de dominio; `repositorio_json.py` implementa el puerto `EstadisticasRepositorio`.
+
+| Etiqueta del motivo general | Texto oficial de Supersalud |
+| --- | --- |
+| Negación de servicios o medicamentos | NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS… |
+| Demora en servicios o entregas | FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD… |
+| Demora en autorizaciones | FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD… |
+| Demora en la atención médica | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD |
+| Trámites administrativos | INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS |
+| Pago de incapacidades y licencias | PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS |
+| Trato del personal de salud | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD |
+| Trato del personal administrativo | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO |
+| Información recibida | INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO |
+| Líneas de atención | DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN |
+| Instalaciones | INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO |
+| Logística | INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD |
+
+Un texto no reconocido se etiqueta "Otro motivo" y se registra un aviso en el log.
+
+## Endpoints
+
+URL base en producción: `https://<servicio>.onrender.com/api/v1`.
+
+| Método y ruta | Servicio | Respuesta | Errores | Caché |
+| --- | --- | --- | --- | --- |
+| `GET /salud` | (ninguno) | `SaludDto`: estado, versión de datos | 500 | `no-store` |
+| `GET /panorama/medellin?semestre=` | `PanoramaService.medellin` | `PanoramaResponse` | 400, 404 | `public, max-age=3600` |
+| `GET /panorama/comparacion?eps=savia,sura&semestre=` | `PanoramaService.comparar` | `PanoramaResponse` (misma forma) | 400, 404 | `public, max-age=600` |
+| `GET /eps/{epsId}?semestre=` | `FichaEpsService.obtener` | `FichaEpsResponse` | 400, 404 | `public, max-age=600` |
+| `GET /metadatos` | `CatalogoService.metadatos` | `MetadatosResponse` |  | `public, max-age=3600` |
+| `POST /chat` | `ChatService.responder` | `ChatResponse` | 400, 429, 500 | `no-store` |
+
+- `semestre` es opcional (por defecto el último); la comparación es contra el mismo semestre del año anterior.
+- `eps` acepta de 1 a 6 identificadores; vacío o desconocido responde 400.
+- Middlewares: CORS solo para `CORS_ORIGIN`, GZip, límite de 10 mensajes por minuto por IP en `/chat` (slowapi) y manejadores que convierten toda excepción en `ProblemaDto`. FastAPI responde 422 a la validación; el manejador lo convierte en 400 con `errores[]`.
+
+### Respuesta del panorama
+
+Medellín y la comparación devuelven la misma forma, para que el front use los mismos componentes:
+
+| Campo | Contenido |
+| --- | --- |
+| `alcance` | `medellin` o `comparacion`, y las EPS elegidas |
+| `titulo` y `resumen` | "Todo Medellín" o "Comparación de 2 EPS", y una frase hecha con plantillas |
+| `semestre`, `semestreBase`, `semestresDisponibles` | Para el selector de semestre |
+| `indicadores` | Cifras clave con valor, texto formateado, unidad y variación (Medellín y cada EPS elegida) |
+| `ranking` | Las seis EPS con tasa, posición, variación y si están elegidas |
+| `series` | Tendencia mensual de Medellín y de cada EPS elegida |
+| `motivos` | Los 5 motivos principales con su porcentaje para Medellín y cada EPS elegida |
+| `riesgo` | Distribución simple, priorizado y vital por serie |
+| `meta.datosHasta` | Versión de los datos, usada por la caché del navegador |
+
+Ejemplo recortado de `GET /api/v1/panorama/comparacion?eps=savia`:
+
+```json
+{
+  "data": {
+    "alcance": { "tipo": "comparacion", "eps": ["savia"] },
+    "titulo": "Comparación de 1 EPS",
+    "resumen": "Savia Salud está 38 % por encima del total de Medellín.",
+    "semestre": "2026-S1", "semestreBase": "2025-S1",
+    "indicadores": [
+      { "serieId": "medellin", "etiqueta": "Medellín", "valor": 319.4, "texto": "319,4",
+        "variacion": { "porcentaje": 8.4, "texto": "+8,4 %", "tendencia": "sube" } },
+      { "serieId": "savia", "etiqueta": "Savia Salud", "valor": 440.9, "texto": "440,9",
+        "variacion": { "porcentaje": 48.1, "texto": "+48,1 %", "tendencia": "sube" } }
+    ]
+  },
+  "meta": { "datosHasta": "2026-06", "unidad": "reclamos por cada 10.000 afiliados" }
+}
+```
+
+## Chatbot "Pregúntale a los datos"
+
+Es la función con IA. Un solo chat, sin pestañas, abierto desde el botón inferior derecho, el aviso discreto o "Mi reclamo" en el encabezado. Al abrirse dice qué sabe hacer y ofrece preguntas de ejemplo.
+
+**Cómo funciona:** un agente de LangChain con `ChatGoogleGenerativeAI` (Gemini) y `bind_tools`. Gemini decide qué herramienta llamar; las herramientas llaman a los servicios del dominio y devuelven cifras ya calculadas. Máximo 4 llamadas a herramientas por pregunta y 20 segundos por respuesta.
+
+| Herramienta | Qué devuelve |
+| --- | --- |
+| `panorama_medellin(semestre)` | Cifras generales de la ciudad |
+| `comparar_eps(eps, semestre)` | Tasas, cambios y motivos de varias EPS |
+| `ficha_eps(eps, semestre)` | Detalle de una EPS |
+| `ranking(semestre)` | Orden de las EPS por tasa |
+| `motivos(eps, semestre)` | En qué se concentran los reclamos |
+| `guia_reclamo(motivo, situacion)` | Nivel de riesgo, plazo, pasos y soportes |
+
+**Contrato:** `POST /chat` recibe los últimos mensajes (máximo 12, cada uno de hasta 1.000 caracteres) y, si hay, las EPS elegidas en el panel. Devuelve:
+
+- `respuesta`: texto corto.
+- `fuentes`: herramientas y semestres usados, para mostrarlos debajo de la respuesta.
+- `sugerencias`: hasta 3 preguntas para seguir.
+- `accion` (opcional): por ejemplo, seleccionar Savia y Sura en el panel.
+- `generadoPor`: `ia` o `respaldo`.
+
+El back no guarda la conversación: el front la envía en cada mensaje.
+
+**Reglas del agente:**
+
+- Solo responde sobre reclamos a EPS en Medellín y cómo reclamar; lo demás lo declina con amabilidad.
+- Toda cifra sale de una herramienta y lleva su semestre. Si la respuesta trae un número que no vino de una herramienta, el back la descarta y responde con un mensaje de respaldo.
+- No da consejo médico ni asesoría legal. Si alguien menciona riesgo para la vida, primero indica acudir a urgencias.
+- Antes de enviar el texto a Gemini se ocultan correos y secuencias de 6 o más dígitos. Los mensajes no se guardan ni se escriben en logs, y la ventana avisa que el texto se envía a Google.
+- Sin clave, con error o con tiempo agotado, responde con un mensaje que lleva al panel y ofrece las preguntas de ejemplo.
+
+## Caché en el navegador y arranque
+
+El plan gratuito de Render apaga el back tras 15 minutos sin tráfico y la primera petición puede tardar cerca de un minuto.
+
+1. Al abrir, el front muestra de inmediato el panorama de Medellín guardado en el navegador (`localStorage`, clave `mieps:medellin`, con su `datosHasta`). En la primera visita usa la copia incluida en el build.
+2. Llama a `GET /salud`. Si la versión de datos cambió, pide `/panorama/medellin` y reemplaza la copia guardada.
+3. Si el back tarda, muestra un aviso discreto de "conectando" con contador; las comparaciones y el chat se habilitan cuando el back responde.
+4. Sin ninguna EPS elegida, el panel vuelve a la copia de Medellín sin llamar al back.
+5. El acceso a `localStorage` va dentro de `try/catch`: si el navegador no deja guardar, la app sigue funcionando sin la copia.
+
+## Variables de entorno
+
+| Variable | Dónde | Uso |
+| --- | --- | --- |
+| `GOOGLE_API_KEY` | Render | Clave de Google AI Studio; nunca en el front |
+| `LLM_MODEL` | Render | Modelo de Gemini |
+| `CORS_ORIGIN` | Render | URL de Vercel |
+| `DATOS_DIR` | Render | Ruta de `data/processed` (por defecto `data/processed`) |
+| `NEXT_PUBLIC_API_URL` | Vercel | URL base del back |
+
+## Pruebas mínimas
+
+- Dominio: variación, tendencia, orden, supresión, plantillas del resumen, `clasificar_riesgo` y `guia_reclamo`.
+- ACL: la suma mensual coincide con el semestre y todo motivo tiene etiqueta.
+- HTTP: 200, 400, 404, 429, forma `problem+json`, misma forma en los dos panoramas y `openapi.json` al día.
+- Chat: cada herramienta devuelve lo mismo que el servicio; sin clave responde `respaldo`; una respuesta con cifras inventadas se descarta; los mensajes no aparecen en logs. Las preguntas de prueba escritas por el equipo, con su respuesta esperada, sirven de prueba de regresión.
+- Front: la app funciona con el back apagado y sin `localStorage`.
+
+## Versión 2: flujo guiado de reclamo
+
+Si sobra tiempo, dentro del mismo chat: Gemini clasifica el relato en el catálogo de Supersalud, elige hasta 3 preguntas de opción múltiple de un banco escrito por el equipo, y `guia_reclamo` arma el plan con fechas. El estado viaja en cada turno, sin base de datos.
+

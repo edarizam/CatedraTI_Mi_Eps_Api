@@ -1,0 +1,63 @@
+# Mi EPS en cifras — API (back)
+
+Cátedra Industria TI · Universidad Nacional de Colombia, Sede Medellín.
+Equipo: Andrés, Juan José, Gerson, Camila y José.
+
+API que entrega, ya calculadas y formateadas, las cifras de reclamos a las EPS de Medellín y un chatbot ("Pregúntale a los datos") que responde con Gemini usando solo cifras de funciones. El front está en [CatedraTI_Mi_Eps_Web](https://github.com/edarizam/CatedraTI_Mi_Eps_Web).
+
+> **Pregunta:** ¿Qué EPS acumulan más reclamos por cada 10.000 afiliados en Medellín y mejoraron o empeoraron entre el primer semestre de 2025 y el de 2026?
+>
+> **Hallazgo:** la tasa de reclamos de Savia Salud subió 48 % (de 297,6 a 440,9 por cada 10.000 afiliados).
+
+| | |
+| --- | --- |
+| URL de la API | _pendiente (spec 009)_ |
+| App pública | _pendiente_ |
+| Video | _pendiente_ |
+
+## Datos
+
+| Fuente | Licencia | Corte |
+| --- | --- | --- |
+| Supersalud, base de reclamos en salud | CC BY 4.0 | Junio de 2026 |
+| ADRES, BDUA contributivo y subsidiado (datos.gov.co `tq4m-hmg2`, `d7a5-cnra`) | CC BY-SA 4.0 | Descarga del 1 de diciembre de 2026 |
+
+Limpieza reproducible en `scripts/limpiar.py`; reglas y resultados en `docs/proyecto/datos.md`. Solo se publican totales y no se muestran conteos entre 1 y 4.
+
+## Cómo correrlo
+
+```bash
+cp .env.example .env        # pon tu GOOGLE_API_KEY de Google AI Studio
+uv sync
+uv run uvicorn app.main:app --reload
+uv run pytest -q
+```
+
+Documentación interactiva en `http://localhost:8000/docs`. Sin clave de Gemini el chat responde en modo respaldo.
+
+## Cómo usamos la IA
+
+- **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. Las respuestas con cifras que no vienen de una herramienta se descartan.
+- **Para construirlo:** desarrollo guiado por especificaciones (SDD) con agentes de Claude Code. Ver abajo.
+
+## Cómo trabajamos
+
+| Documento | Para qué |
+| --- | --- |
+| `docs/constitution.md` | Principios que mandan sobre todo |
+| `BRIEF.md` | Qué construimos (aprobado) |
+| `docs/proyecto/` | Resumen, arquitectura, datos, reparto y entrega |
+| `docs/flujo-de-trabajo.md` | **Empieza aquí:** cómo usar los agentes y los comandos `/sdd-*` |
+| `tareas/<persona>.md` | Qué le toca a cada quien, con casillas |
+| `specs/` | Una carpeta por funcionalidad: spec, plan y tareas |
+| `AGENTS.md` | Instrucciones para cualquier agente de código |
+
+Primera vez: instala [Claude Code](https://code.claude.com/docs), corre `bash scripts/instalar-skills.sh`, abre `claude` en esta carpeta y escribe "hola, soy <tu nombre>".
+
+## Arquitectura
+
+FastAPI en capas: `domain` (reglas puras) → `application` (servicios y puertos) → `infrastructure` (datos y Gemini) → `http` (contrato y rutas). El contrato se publica en `openapi.json` y el front genera sus tipos desde ahí. Detalle en `docs/proyecto/arquitectura.md`.
+
+## Límites
+
+Los afiliados son una foto de noviembre de 2026; más reclamos puede reflejar peor servicio o más uso del canal de Supersalud; la app orienta pero no da asesoría legal ni médica.

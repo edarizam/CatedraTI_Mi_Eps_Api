@@ -1,0 +1,1046 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 87
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 546
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 94
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 643
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 8
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1212
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 5730
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 93
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 192
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 9179
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 89
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1389
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 4491
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 56
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 39
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 117
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 239
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 5167
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 395
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 542
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1299
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 44
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 89
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1174
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 70
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 8
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1291
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 6390
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 85
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 415
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 6378
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 44
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 34
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 5730
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 16687
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 217
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 34
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 280
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 452
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 909
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 12420
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 625
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 120
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 694
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 62
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 838
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 8
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1168
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 5374
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 33
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 19
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 44
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 147
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 261
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 9521
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 167
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 2535
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 4739
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 79
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 54
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 126
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 333
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 4259
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 441
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 649
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1411
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 21
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 85
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1425
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 66
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1440
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 8235
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 38
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 47
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 132
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 408
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 8256
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 55
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 42
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 6637
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 19468
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 302
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 23
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 63
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 326
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 577
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 1109
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 15217
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 746
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 103
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 553
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 62
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 708
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 997
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 4009
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 41
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 104
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 271
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 6163
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 154
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1713
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 5074
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 64
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 58
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 146
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 403
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 3948
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 390
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 773
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1600
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 23
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 48
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 119
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1519
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 68
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 1872
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 9791
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 35
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 55
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 130
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 598
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 9158
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 69
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN",
+  "reclamos": 42
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 6122
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 20223
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 278
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 67
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 327
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 655
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 1388
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 11552
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "motivo": "PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS",
+  "reclamos": 721
+ }
+]
