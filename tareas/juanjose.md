@@ -18,4 +18,4 @@
 
 ## Otras tareas
 
-- [ ] 5 preguntas de prueba en `tests/preguntas_chat.md`.
+- [x] 5 preguntas de prueba en `tests/preguntas_chat.md`.
