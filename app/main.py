@@ -1,0 +1,46 @@
+"""Fábrica de la aplicación: único lugar que arma la API."""
+
+import logging
+from typing import Any
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+
+from app.config import Config
+from app.http.contrato import openapi_con_problemas
+from app.http.errores import registrar_errores
+from app.http.rutas import salud
+from app.infrastructure.datos.meta import ErrorDatos, cargar_datos_hasta
+
+logger = logging.getLogger(__name__)
+
+
+def crear_app(config: Config | None = None) -> FastAPI:
+    config = config or Config()
+    try:
+        datos_hasta = cargar_datos_hasta(config.datos_dir)
+    except ErrorDatos as error:
+        logger.error("No se pudo arrancar la API: %s", error)
+        raise
+
+    app = FastAPI(title="Mi EPS en cifras API", version="0.1.0")
+    app.state.datos_hasta = datos_hasta
+    app.add_middleware(GZipMiddleware, minimum_size=1001)
+    registrar_errores(app)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=config.origenes_cors,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    app.include_router(salud.router)
+
+    def _openapi() -> dict[str, Any]:
+        return openapi_con_problemas(app)
+
+    app.openapi = _openapi  # type: ignore[method-assign]
+    return app
+
+
+app = crear_app()
