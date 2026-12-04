@@ -3,10 +3,12 @@ import logging
 from pathlib import Path
 
 import pytest
+from datos_prueba import datos_minimos, escribir
 from fastapi.testclient import TestClient
 
+from app.application.puertos import RepositorioDatos
 from app.config import Config
-from app.infrastructure.datos.meta import ErrorDatos
+from app.infrastructure.datos.errores import ErrorDatos
 from app.main import crear_app
 
 
@@ -25,11 +27,11 @@ def test_salud_no_store(cliente: TestClient):
 
 
 def test_salud_usa_campo_hasta(tmp_path: Path):
-    (tmp_path / "meta.json").write_text('{"hasta": "2030-01"}', encoding="utf-8")
+    escribir(tmp_path, datos_minimos(("2030-S1",)))
     cliente = TestClient(crear_app(Config(_env_file=None, datos_dir=tmp_path)))
     r = cliente.get("/api/v1/salud")
-    assert r.json()["data"]["version"] == "2030-01"
-    assert r.json()["meta"]["datosHasta"] == "2030-01"
+    assert r.json()["data"]["version"] == "2030-06"
+    assert r.json()["meta"]["datosHasta"] == "2030-06"
 
 
 def test_salud_con_datos_reales():
@@ -52,16 +54,33 @@ def test_arranca_sin_clave_ni_modelo(config_prueba: Config, cliente: TestClient)
 
 
 def test_no_arranca_sin_meta(tmp_path: Path, caplog):
+    datos = datos_minimos()
+    escribir(tmp_path, datos)
+    (tmp_path / "meta.json").unlink()
     with pytest.raises(ErrorDatos):
         crear_app(Config(_env_file=None, datos_dir=tmp_path))
     assert str(tmp_path / "meta.json") in caplog.text
 
 
 def test_no_arranca_sin_hasta(tmp_path: Path, caplog):
-    (tmp_path / "meta.json").write_text('{"desde": "2025-01"}', encoding="utf-8")
+    datos = datos_minimos()
+    del datos["meta.json"]["hasta"]
+    escribir(tmp_path, datos)
     with pytest.raises(ErrorDatos):
         crear_app(Config(_env_file=None, datos_dir=tmp_path))
-    assert "falta el campo 'hasta'" in caplog.text
+    assert "meta.json, campo 'hasta': falta el campo" in caplog.text
+
+
+def test_fallo_de_carga_con_prefijo(tmp_path: Path, caplog):
+    with pytest.raises(ErrorDatos):
+        crear_app(Config(_env_file=None, datos_dir=tmp_path))
+    assert any(r.getMessage().startswith("No se pudo arrancar la API") for r in caplog.records)
+
+
+def test_repositorio_en_el_estado(config_prueba: Config):
+    app = crear_app(config_prueba)
+    assert isinstance(app.state.repositorio, RepositorioDatos)
+    assert app.state.datos_hasta == app.state.repositorio.metadatos().hasta == "2026-06"
 
 
 def test_post_salud_es_405(cliente: TestClient):

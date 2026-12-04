@@ -1,16 +1,14 @@
 from pathlib import Path
 
 import pytest
+from datos_prueba import datos_minimos, escribir
 
 from app.config import Config
 
 
 @pytest.fixture
 def dir_datos(tmp_path: Path) -> Path:
-    (tmp_path / "meta.json").write_text(
-        '{"hasta": "2026-06", "desde": "2025-01"}', encoding="utf-8"
-    )
-    return tmp_path
+    return escribir(tmp_path, datos_minimos())
 
 
 @pytest.fixture

@@ -36,13 +36,15 @@ def _archivos() -> list[Path]:
     return sorted(DOMINIO.glob("*.py"))
 
 
-def test_dominio_tiene_los_cinco_modulos():
+def test_dominio_tiene_sus_modulos():
     nombres = [archivo.name for archivo in _archivos()]
     assert nombres == [
         "__init__.py",
+        "conteos.py",
         "entidades.py",
         "errores.py",
         "formato.py",
+        "metadatos.py",
         "reglas.py",
         "resumen.py",
     ]
