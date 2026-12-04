@@ -2,14 +2,34 @@ import pytest
 from fakes import RepositorioFalso
 
 from app.application.modelos_panorama import Alcance
-from app.application.panorama import ServicioPanorama
+from app.application.panorama import (
+    ServicioPanorama,
+    base_disponible,
+    elegir_semestre,
+    opciones_semestre,
+)
 from app.application.puertos import EpsDesconocida, SemestreNoDisponible
-from app.domain.conteos import ConteoMotivo, ConteoRiesgo, Motivo
+from app.domain.conteos import (
+    ConteoMotivo,
+    ConteoMotivoEspecifico,
+    ConteoRiesgo,
+    Motivo,
+    MotivoEspecifico,
+)
 from app.domain.entidades import EPS_INCLUIDAS, Semestre
 from app.domain.reglas import Variacion
 
 S1 = Semestre("2026-S1")
 S1_25 = Semestre("2025-S1")
+D = (Semestre("2025-S1"), Semestre("2026-S1"))
+
+
+def esp(codigo: str, reclamos: int | None) -> ConteoMotivoEspecifico:
+    return ConteoMotivoEspecifico(
+        MotivoEspecifico(codigo, codigo[:3], f"Específico {codigo}", "T"), reclamos
+    )
+
+
 M101 = Motivo("101", "Demora en servicios o entregas", "T101")
 M102 = Motivo("102", "Negación de servicios o medicamentos", "T102")
 NOTA_MED = (
@@ -285,3 +305,34 @@ def test_riesgo_ausente_no_aparece():
     p = ServicioPanorama(repo).comparar(["savia"])
     assert [c.clasificacion for c in p.riesgo[1].clasificaciones] == ["simple"]
     assert p.riesgo[1].nota == NOTA_EPS
+
+
+def test_elegir_semestre():
+    assert elegir_semestre(D, None) == Semestre("2026-S1")
+    assert elegir_semestre(D, Semestre("2025-S1")) == Semestre("2025-S1")
+    with pytest.raises(SemestreNoDisponible):
+        elegir_semestre(D, Semestre("2024-S1"))
+
+
+def test_base_disponible():
+    assert base_disponible(Semestre("2026-S1"), D) == Semestre("2025-S1")
+    assert base_disponible(Semestre("2025-S1"), D) is None
+
+
+def test_opciones_semestre():
+    assert [(o.codigo, o.etiqueta) for o in opciones_semestre(D)] == [
+        ("2026-S1", "Primer semestre de 2026"),
+        ("2025-S1", "Primer semestre de 2025"),
+    ]
+
+
+def test_falso_especificos():
+    assert RepositorioFalso().motivos_especificos("savia", S1) == ()
+    r = RepositorioFalso(especificos_de={("savia", "2026-S1"): (esp("10101", 120),)})
+    assert r.motivos_especificos("savia", S1) == (esp("10101", 120),)
+    with pytest.raises(EpsDesconocida):
+        RepositorioFalso().motivos_especificos("epm", S1)
+
+
+def test_falso_meta():
+    assert RepositorioFalso().metadatos().afiliados_descargados == "2026-12-01"

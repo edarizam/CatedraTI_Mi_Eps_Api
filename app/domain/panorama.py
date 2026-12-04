@@ -2,10 +2,12 @@
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import TypeVar
 
 from app.domain.conteos import (
     ORDEN_CLASIFICACION,
     ConteoMotivo,
+    ConteoMotivoEspecifico,
     ConteoRiesgo,
     MesEps,
     Motivo,
@@ -18,6 +20,7 @@ from app.domain.reglas import tasa_10k
 UNIDAD = "reclamos por cada 10.000 afiliados"
 MAXIMO_PRINCIPALES = 5
 MESES = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+ConteoDeMotivo = TypeVar("ConteoDeMotivo", ConteoMotivo, ConteoMotivoEspecifico)
 
 
 @dataclass(frozen=True)
@@ -98,7 +101,7 @@ def sumar_motivos(grupos: Sequence[Sequence[ConteoMotivo]]) -> tuple[ConteoMotiv
     return tuple(ConteoMotivo(motivos[codigo], suma) for codigo, suma in sumas.items())
 
 
-def principales(conteos: Sequence[ConteoMotivo]) -> tuple[ConteoMotivo, ...]:
+def principales(conteos: Sequence[ConteoDeMotivo]) -> tuple[ConteoDeMotivo, ...]:
     """Hasta 5 motivos con cifra conocida > 0, de más a menos; empate por código (RF-39)."""
     conocidos = [c for c in conteos if c.reclamos is not None and c.reclamos > 0]
     conocidos.sort(key=lambda c: (-(c.reclamos or 0), c.motivo.codigo))

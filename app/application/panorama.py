@@ -17,7 +17,7 @@ from app.application.modelos_panorama import (
     TipoAlcance,
 )
 from app.application.puertos import EpsDesconocida, RepositorioDatos, SemestreNoDisponible
-from app.domain.conteos import ConteoMotivo, ConteoRiesgo, semestre_de_periodo
+from app.domain.conteos import ConteoRiesgo, semestre_de_periodo
 from app.domain.entidades import EPS_INCLUIDAS, IndicadorEps, Semestre
 from app.domain.formato import (
     formatear_conteo,
@@ -26,6 +26,7 @@ from app.domain.formato import (
     formatear_tasa,
 )
 from app.domain.panorama import (
+    ConteoDeMotivo,
     TotalMedellin,
     etiqueta_mes,
     etiqueta_semestre,
@@ -60,6 +61,25 @@ NOTA_MEDELLIN = (
 Indicadores = Mapping[str, IndicadorEps]
 
 
+def elegir_semestre(disponibles: Sequence[Semestre], semestre: Semestre | None) -> Semestre:
+    """El pedido si está disponible; sin pedido, el último. Lanza SemestreNoDisponible."""
+    if semestre is None:
+        return disponibles[-1]
+    if semestre not in disponibles:
+        raise SemestreNoDisponible(semestre.codigo)
+    return semestre
+
+
+def base_disponible(semestre: Semestre, disponibles: Sequence[Semestre]) -> Semestre | None:
+    """El mismo semestre del año anterior si está entre los disponibles (004 RF-20)."""
+    return semestre.base if semestre.base in disponibles else None
+
+
+def opciones_semestre(disponibles: Sequence[Semestre]) -> tuple[OpcionSemestre, ...]:
+    """Disponibles del más reciente al más antiguo, con su etiqueta (004 RF-20)."""
+    return tuple(OpcionSemestre(s.codigo, etiqueta_semestre(s)) for s in reversed(disponibles))
+
+
 def _variacion_eps(indicador: IndicadorEps, previos: Indicadores) -> Variacion | None:
     previo = previos.get(indicador.eps.id)
     return variacion(indicador.tasa, previo.tasa if previo else None)
@@ -80,7 +100,7 @@ def _indicador_medellin(total: TotalMedellin, var: Variacion | None) -> Indicado
     )
 
 
-def _indicador_eps(indicador: IndicadorEps, previos: Indicadores) -> Indicador:
+def indicador_eps(indicador: IndicadorEps, previos: Indicadores) -> Indicador:
     return Indicador(
         serie_id=indicador.eps.id,
         etiqueta=indicador.eps.nombre,
@@ -111,7 +131,7 @@ def _ranking(
     )
 
 
-def _punto(periodo: str, tasa: float | None) -> Punto:
+def punto(periodo: str, tasa: float | None) -> Punto:
     return Punto(
         periodo=periodo,
         etiqueta=etiqueta_mes(periodo),
@@ -121,7 +141,9 @@ def _punto(periodo: str, tasa: float | None) -> Punto:
     )
 
 
-def _motivos(conteos: Sequence[ConteoMotivo], total: int | None) -> tuple[MotivoPrincipal, ...]:
+def motivos_principales(
+    conteos: Sequence[ConteoDeMotivo], total: int | None
+) -> tuple[MotivoPrincipal, ...]:
     resultado: list[MotivoPrincipal] = []
     for conteo in principales(conteos):
         reclamos = conteo.reclamos or 0  # principales() solo deja cifras conocidas > 0
@@ -139,7 +161,7 @@ def _motivos(conteos: Sequence[ConteoMotivo], total: int | None) -> tuple[Motivo
     return tuple(resultado)
 
 
-def _clasificaciones(
+def clasificaciones_riesgo(
     conteos: Sequence[ConteoRiesgo], total: int | None
 ) -> tuple[ClasificacionRiesgo, ...]:
     resultado: list[ClasificacionRiesgo] = []
@@ -174,16 +196,11 @@ class ServicioPanorama:
         return self._armar(self._elegir(semestre), tuple(eps_ids), "comparacion")
 
     def _elegir(self, semestre: Semestre | None) -> Semestre:
-        disponibles = self._repo.semestres()
-        if semestre is None:
-            return disponibles[-1]
-        if semestre not in disponibles:
-            raise SemestreNoDisponible(semestre.codigo)
-        return semestre
+        return elegir_semestre(self._repo.semestres(), semestre)
 
     def _armar(self, semestre: Semestre, eps_ids: tuple[str, ...], tipo: TipoAlcance) -> Panorama:
         disponibles = self._repo.semestres()
-        base = semestre.base if semestre.base in disponibles else None
+        base = base_disponible(semestre, disponibles)
         actuales = {i.eps.id: i for i in self._repo.indicadores(semestre)}
         previos = {i.eps.id: i for i in self._repo.indicadores(base)} if base else {}
         total = total_medellin(list(actuales.values()))
@@ -197,7 +214,7 @@ class ServicioPanorama:
             elegidos = [actuales[e] for e in eps_ids]
             resumen = resumen_comparacion(semestre, total.tasa, elegidos)
         indicadores = (_indicador_medellin(total, var_medellin),) + tuple(
-            _indicador_eps(actuales[e], previos) for e in eps_ids
+            indicador_eps(actuales[e], previos) for e in eps_ids
         )
         return Panorama(
             alcance=Alcance(tipo=tipo, eps=eps_ids),
@@ -205,9 +222,7 @@ class ServicioPanorama:
             resumen=resumen,
             semestre=semestre.codigo,
             semestre_base=base.codigo if base else None,
-            semestres_disponibles=tuple(
-                OpcionSemestre(s.codigo, etiqueta_semestre(s)) for s in reversed(disponibles)
-            ),
+            semestres_disponibles=opciones_semestre(disponibles),
             indicadores=indicadores,
             ranking=_ranking(actuales, previos, eps_ids),
             series=self._series(disponibles, actuales, eps_ids),
@@ -223,9 +238,9 @@ class ServicioPanorama:
         }
         meses = {e: self._repo.meses(e) for e in EPS_INCLUIDAS}
         puntos = meses_medellin(list(meses.values()), afiliados)
-        medellin = Serie(SERIE_MEDELLIN, ETIQUETA_MEDELLIN, tuple(_punto(p, t) for p, t in puntos))
+        medellin = Serie(SERIE_MEDELLIN, ETIQUETA_MEDELLIN, tuple(punto(p, t) for p, t in puntos))
         return (medellin,) + tuple(
-            Serie(e, actuales[e].eps.nombre, tuple(_punto(m.periodo, m.tasa) for m in meses[e]))
+            Serie(e, actuales[e].eps.nombre, tuple(punto(m.periodo, m.tasa) for m in meses[e]))
             for e in eps_ids
         )
 
@@ -243,12 +258,15 @@ class ServicioPanorama:
         medellin = SerieMotivos(
             SERIE_MEDELLIN,
             ETIQUETA_MEDELLIN,
-            _motivos(sumar_motivos(list(por_eps.values())), total.reclamos),
+            motivos_principales(sumar_motivos(list(por_eps.values())), total.reclamos),
             NOTA_MEDELLIN if incompleto else None,
         )
         return (medellin,) + tuple(
             SerieMotivos(
-                e, actuales[e].eps.nombre, _motivos(por_eps[e], actuales[e].reclamos), None
+                e,
+                actuales[e].eps.nombre,
+                motivos_principales(por_eps[e], actuales[e].reclamos),
+                None,
             )
             for e in eps_ids
         )
@@ -265,14 +283,14 @@ class ServicioPanorama:
         medellin = SerieRiesgo(
             SERIE_MEDELLIN,
             ETIQUETA_MEDELLIN,
-            _clasificaciones(sumar_riesgo(list(por_eps.values())), total.reclamos),
+            clasificaciones_riesgo(sumar_riesgo(list(por_eps.values())), total.reclamos),
             NOTA_MEDELLIN if incompleto else None,
         )
         return (medellin,) + tuple(
             SerieRiesgo(
                 e,
                 actuales[e].eps.nombre,
-                _clasificaciones(por_eps[e], actuales[e].reclamos),
+                clasificaciones_riesgo(por_eps[e], actuales[e].reclamos),
                 NOTA_RIESGO_EPS if riesgo_incompleto(por_eps[e]) else None,
             )
             for e in eps_ids

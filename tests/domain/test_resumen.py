@@ -3,7 +3,7 @@ import pytest
 from app.domain.entidades import EPS_INCLUIDAS, Eps, IndicadorEps, Semestre
 from app.domain.errores import ErrorDominio
 from app.domain.reglas import tasa_10k, variacion
-from app.domain.resumen import resumen_comparacion, resumen_medellin
+from app.domain.resumen import resumen_comparacion, resumen_ficha, resumen_medellin
 
 S1 = Semestre("2026-S1")
 TASA_MED = tasa_10k(92396, 2892394)
@@ -172,4 +172,57 @@ def test_varias_eps_medellin_cero():
     assert resumen_comparacion(S1, 0.0, indicadores) == (
         "De las 2 EPS elegidas, Nueva EPS tiene la tasa más alta: "
         "488,5 reclamos por cada 10.000 afiliados."
+    )
+
+
+D101 = ("Demora en servicios o entregas", "45,0 %")
+D102 = ("Negación de servicios o medicamentos", "42,1 %")
+FRASE_DOS = (
+    "En el primer semestre de 2026, el 45,0 % de los reclamos a Savia Salud fueron por "
+    "demora en servicios o entregas y el 42,1 % por negación de servicios o medicamentos."
+)
+
+
+def test_ficha_dos_motivos():
+    assert resumen_ficha(S1, "Savia Salud", 21736, [D101, D102]) == FRASE_DOS
+
+
+def test_ficha_tres_motivos_usa_dos():
+    assert resumen_ficha(S1, "Savia Salud", 21736, [D101, D102, ("Otro motivo", "1,0 %")]) == (
+        FRASE_DOS
+    )
+
+
+def test_ficha_un_motivo():
+    assert resumen_ficha(S1, "Savia Salud", 21736, [D101]) == (
+        "En el primer semestre de 2026, el 45,0 % de los reclamos a Savia Salud fueron por "
+        "demora en servicios o entregas."
+    )
+
+
+@pytest.mark.parametrize("motivos", [[D101], []])
+def test_ficha_total_none(motivos):
+    assert resumen_ficha(S1, "Savia Salud", None, motivos) == (
+        "No hay dato de Savia Salud en el primer semestre de 2026."
+    )
+
+
+def test_ficha_total_cero():
+    assert resumen_ficha(S1, "Savia Salud", 0, [D101]) == (
+        "No hay motivos con cifra publicada de Savia Salud en el primer semestre de 2026."
+    )
+
+
+def test_ficha_sin_motivos():
+    assert resumen_ficha(S1, "Savia Salud", 600, []) == (
+        "No hay motivos con cifra publicada de Savia Salud en el primer semestre de 2026."
+    )
+
+
+def test_ficha_segundo_semestre():
+    assert resumen_ficha(
+        Semestre("2025-S2"), "Coosalud", 100, [("Demora en servicios o entregas", "50,0 %")]
+    ) == (
+        "En el segundo semestre de 2025, el 50,0 % de los reclamos a Coosalud fueron por "
+        "demora en servicios o entregas."
     )

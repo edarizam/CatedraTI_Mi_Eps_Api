@@ -5,7 +5,12 @@ from decimal import Decimal
 
 from app.domain.entidades import EPS_INCLUIDAS, IndicadorEps, Semestre
 from app.domain.errores import ErrorDominio
-from app.domain.formato import formatear_decimal, formatear_entero, redondear
+from app.domain.formato import (
+    formatear_decimal,
+    formatear_entero,
+    minuscula_inicial,
+    redondear,
+)
 from app.domain.reglas import Variacion
 
 _UNIDAD = "reclamos por cada 10.000 afiliados"
@@ -73,3 +78,22 @@ def resumen_comparacion(
         f"De las {len(con_tasa)} EPS elegidas, {mayor.eps.nombre} tiene la tasa más alta: "
         f"{formatear_decimal(tasa_mayor)} {_UNIDAD}."
     )
+
+
+def resumen_ficha(
+    semestre: Semestre, nombre: str, total: int | None, motivos: Sequence[tuple[str, str]]
+) -> str:
+    """Frase de la ficha (005 RF-19 a RF-22); motivos: (etiqueta, porcentaje_texto)."""
+    if total is None:  # RF-21 manda sobre RF-22
+        return f"No hay dato de {nombre} en el {semestre.nombre}."
+    if total == 0 or not motivos:
+        return f"No hay motivos con cifra publicada de {nombre} en el {semestre.nombre}."
+    etiqueta, texto = motivos[0]
+    frase = (
+        f"En el {semestre.nombre}, el {texto} de los reclamos a {nombre} "
+        f"fueron por {minuscula_inicial(etiqueta)}"
+    )
+    if len(motivos) == 1:
+        return f"{frase}."
+    etiqueta_2, texto_2 = motivos[1]
+    return f"{frase} y el {texto_2} por {minuscula_inicial(etiqueta_2)}."

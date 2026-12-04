@@ -25,12 +25,18 @@ def periodos(codigo: str) -> list[str]:
     return [f"{codigo[:4]}-{mes:02d}" for mes in range(inicio, inicio + 6)]
 
 
+def meta_por_defecto() -> Metadatos:
+    fuentes = (Fuente("Supersalud", "CC BY 4.0"),)
+    return Metadatos("Medellín (05001)", "2025-01", "2026-06", 1000, "2026-12-01", fuentes)
+
+
 @dataclass
 class RepositorioFalso:
     """Seis EPS con 100.000 afiliados, 600 reclamos por semestre y 100 por mes.
 
     reclamos[(semestre, eps_id)] cambia un total; meses_null lleva (periodo, eps_id) en None;
     motivos_de y riesgo_de van por (eps_id, semestre); lo que no está es una tupla vacía.
+    especificos_de va por (eps_id, semestre); meta reemplaza los metadatos.
     """
 
     codigos: tuple[str, ...] = ("2025-S1", "2026-S1")
@@ -38,6 +44,10 @@ class RepositorioFalso:
     meses_null: set[tuple[str, str]] = field(default_factory=set)
     motivos_de: dict[tuple[str, str], tuple[ConteoMotivo, ...]] = field(default_factory=dict)
     riesgo_de: dict[tuple[str, str], tuple[ConteoRiesgo, ...]] = field(default_factory=dict)
+    especificos_de: dict[tuple[str, str], tuple[ConteoMotivoEspecifico, ...]] = field(
+        default_factory=dict
+    )
+    meta: Metadatos = field(default_factory=meta_por_defecto)
 
     def _revisar(self, semestre: Semestre) -> None:
         if semestre.codigo not in self.codigos:
@@ -77,7 +87,9 @@ class RepositorioFalso:
     def motivos_especificos(
         self, eps_id: str, semestre: Semestre
     ) -> tuple[ConteoMotivoEspecifico, ...]:
-        return ()
+        self._eps(eps_id)
+        self._revisar(semestre)
+        return self.especificos_de.get((eps_id, semestre.codigo), ())
 
     def riesgo(self, eps_id: str, semestre: Semestre) -> tuple[ConteoRiesgo, ...]:
         self._eps(eps_id)
@@ -85,5 +97,4 @@ class RepositorioFalso:
         return self.riesgo_de.get((eps_id, semestre.codigo), ())
 
     def metadatos(self) -> Metadatos:
-        fuentes = (Fuente("Supersalud", "CC BY 4.0"),)
-        return Metadatos("Medellín (05001)", "2025-01", "2026-06", 1000, "2026-12-01", fuentes)
+        return self.meta

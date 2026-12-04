@@ -1,6 +1,13 @@
 import pytest
 
-from app.domain.conteos import ConteoMotivo, ConteoRiesgo, MesEps, Motivo
+from app.domain.conteos import (
+    ConteoMotivo,
+    ConteoMotivoEspecifico,
+    ConteoRiesgo,
+    MesEps,
+    Motivo,
+    MotivoEspecifico,
+)
 from app.domain.entidades import EPS_INCLUIDAS, Eps, IndicadorEps, Semestre
 from app.domain.errores import ErrorDominio
 from app.domain.panorama import (
@@ -210,3 +217,31 @@ def test_etiqueta_mes_invalida():
 def test_etiqueta_semestre():
     assert etiqueta_semestre(Semestre("2026-S1")) == "Primer semestre de 2026"
     assert etiqueta_semestre(Semestre("2025-S2")) == "Segundo semestre de 2025"
+
+
+def esp(codigo: str, reclamos: int | None) -> ConteoMotivoEspecifico:
+    return ConteoMotivoEspecifico(
+        MotivoEspecifico(codigo, codigo[:3], f"Específico {codigo}", "T"), reclamos
+    )
+
+
+def test_principales_especificos():
+    conteos = [
+        esp("10101", 120),
+        esp("10103", 150),
+        esp("10104", 150),
+        esp("10201", None),
+        esp("10202", 0),
+    ]
+    assert [c.motivo.codigo for c in principales(conteos)] == ["10103", "10104", "10101"]
+
+
+def test_principales_especificos_hasta_cinco():
+    conteos = [esp(f"1010{n}", n * 10) for n in range(1, 7)]
+    assert [c.motivo.codigo for c in principales(conteos)] == [
+        "10106",
+        "10105",
+        "10104",
+        "10103",
+        "10102",
+    ]

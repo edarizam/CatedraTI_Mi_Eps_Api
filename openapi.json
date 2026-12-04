@@ -168,6 +168,108 @@
           }
         ]
       }
+    },
+    "/api/v1/eps/{epsId}": {
+      "get": {
+        "tags": [
+          "ficha"
+        ],
+        "summary": "Ficha Eps",
+        "operationId": "ficha_eps_api_v1_eps__epsId__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaFicha"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "EPS o semestre no encontrado",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "epsId",
+            "in": "path",
+            "required": true,
+            "description": "Identificador de la EPS, por ejemplo savia.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "semestre",
+            "in": "query",
+            "required": false,
+            "description": "Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/metadatos": {
+      "get": {
+        "tags": [
+          "metadatos"
+        ],
+        "summary": "Obtener Metadatos",
+        "operationId": "obtener_metadatos_api_v1_metadatos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaMetadatos"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -254,6 +356,34 @@
         ],
         "title": "ClasificacionRiesgoDto"
       },
+      "EpsIncluidaDto": {
+        "properties": {
+          "epsId": {
+            "type": "string",
+            "title": "Epsid"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "afiliados": {
+            "type": "integer",
+            "title": "Afiliados"
+          },
+          "afiliadosTexto": {
+            "type": "string",
+            "title": "Afiliadostexto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "epsId",
+          "nombre",
+          "afiliados",
+          "afiliadosTexto"
+        ],
+        "title": "EpsIncluidaDto"
+      },
       "ErrorCampoDto": {
         "properties": {
           "campo": {
@@ -271,6 +401,92 @@
           "mensaje"
         ],
         "title": "ErrorCampoDto"
+      },
+      "FichaDto": {
+        "properties": {
+          "epsId": {
+            "type": "string",
+            "title": "Epsid"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "resumen": {
+            "type": "string",
+            "title": "Resumen"
+          },
+          "semestre": {
+            "type": "string",
+            "title": "Semestre"
+          },
+          "semestreBase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semestrebase"
+          },
+          "semestresDisponibles": {
+            "items": {
+              "$ref": "#/components/schemas/OpcionSemestreDto"
+            },
+            "type": "array",
+            "title": "Semestresdisponibles"
+          },
+          "indicador": {
+            "$ref": "#/components/schemas/IndicadorDto"
+          },
+          "serie": {
+            "$ref": "#/components/schemas/SerieDto"
+          },
+          "motivos": {
+            "$ref": "#/components/schemas/SerieMotivosDto"
+          },
+          "motivosEspecificos": {
+            "$ref": "#/components/schemas/SerieMotivosDto"
+          },
+          "riesgo": {
+            "$ref": "#/components/schemas/SerieRiesgoDto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "epsId",
+          "nombre",
+          "resumen",
+          "semestre",
+          "semestreBase",
+          "semestresDisponibles",
+          "indicador",
+          "serie",
+          "motivos",
+          "motivosEspecificos",
+          "riesgo"
+        ],
+        "title": "FichaDto"
+      },
+      "FuenteDto": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "licencia": {
+            "type": "string",
+            "title": "Licencia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "licencia"
+        ],
+        "title": "FuenteDto"
       },
       "IndicadorDto": {
         "properties": {
@@ -375,6 +591,75 @@
           "unidad"
         ],
         "title": "MetaPanorama"
+      },
+      "MetadatosDto": {
+        "properties": {
+          "territorio": {
+            "type": "string",
+            "title": "Territorio"
+          },
+          "periodo": {
+            "$ref": "#/components/schemas/PeriodoDto"
+          },
+          "semestres": {
+            "items": {
+              "$ref": "#/components/schemas/OpcionSemestreDto"
+            },
+            "type": "array",
+            "title": "Semestres"
+          },
+          "afiliadosDescargados": {
+            "type": "string",
+            "title": "Afiliadosdescargados"
+          },
+          "afiliadosDescargadosTexto": {
+            "type": "string",
+            "title": "Afiliadosdescargadostexto"
+          },
+          "filasLeidas": {
+            "type": "integer",
+            "title": "Filasleidas"
+          },
+          "filasLeidasTexto": {
+            "type": "string",
+            "title": "Filasleidastexto"
+          },
+          "fuentes": {
+            "items": {
+              "$ref": "#/components/schemas/FuenteDto"
+            },
+            "type": "array",
+            "title": "Fuentes"
+          },
+          "eps": {
+            "items": {
+              "$ref": "#/components/schemas/EpsIncluidaDto"
+            },
+            "type": "array",
+            "title": "Eps"
+          },
+          "limites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limites"
+          }
+        },
+        "type": "object",
+        "required": [
+          "territorio",
+          "periodo",
+          "semestres",
+          "afiliadosDescargados",
+          "afiliadosDescargadosTexto",
+          "filasLeidas",
+          "filasLeidasTexto",
+          "fuentes",
+          "eps",
+          "limites"
+        ],
+        "title": "MetadatosDto"
       },
       "MotivoPrincipalDto": {
         "properties": {
@@ -526,6 +811,29 @@
         ],
         "title": "PanoramaDto"
       },
+      "PeriodoDto": {
+        "properties": {
+          "desde": {
+            "type": "string",
+            "title": "Desde"
+          },
+          "hasta": {
+            "type": "string",
+            "title": "Hasta"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "desde",
+          "hasta",
+          "texto"
+        ],
+        "title": "PeriodoDto"
+      },
       "ProblemaDto": {
         "properties": {
           "type": {
@@ -675,6 +983,40 @@
           "texto"
         ],
         "title": "PuntoDto"
+      },
+      "RespuestaFicha": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/FichaDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MetaPanorama"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "RespuestaFicha",
+        "description": "Respuesta de GET /api/v1/eps/{epsId}."
+      },
+      "RespuestaMetadatos": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MetadatosDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "RespuestaMetadatos",
+        "description": "Respuesta de GET /api/v1/metadatos."
       },
       "RespuestaPanorama": {
         "properties": {

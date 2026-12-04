@@ -37,3 +37,7 @@ def formatear_tasa(valor: float | None) -> str:
 
 def formatear_porcentaje(valor: float | None) -> str:
     return "sin dato" if valor is None else f"{formatear_decimal(valor)} %"
+
+
+def minuscula_inicial(texto: str) -> str:
+    return texto[:1].lower() + texto[1:]

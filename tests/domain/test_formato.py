@@ -9,6 +9,7 @@ from app.domain.formato import (
     formatear_entero,
     formatear_porcentaje,
     formatear_tasa,
+    minuscula_inicial,
     redondear,
 )
 
@@ -85,3 +86,15 @@ def test_formatear_tasa():
 )
 def test_formatear_porcentaje(valor, texto):
     assert formatear_porcentaje(valor) == texto
+
+
+@pytest.mark.parametrize(
+    ("texto", "esperado"),
+    [
+        ("Demora en servicios o entregas", "demora en servicios o entregas"),
+        ("Otro motivo", "otro motivo"),
+        ("", ""),
+    ],
+)
+def test_minuscula_inicial(texto, esperado):
+    assert minuscula_inicial(texto) == esperado

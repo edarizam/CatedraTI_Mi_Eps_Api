@@ -160,3 +160,62 @@ class RespuestaPanorama(Esquema):
 
     data: PanoramaDto
     meta: MetaPanorama
+
+
+class FichaDto(Esquema):
+    eps_id: str
+    nombre: str
+    resumen: str
+    semestre: str
+    semestre_base: str | None
+    semestres_disponibles: list[OpcionSemestreDto]
+    indicador: IndicadorDto
+    serie: SerieDto
+    motivos: SerieMotivosDto
+    motivos_especificos: SerieMotivosDto
+    riesgo: SerieRiesgoDto
+
+
+class RespuestaFicha(Esquema):
+    """Respuesta de GET /api/v1/eps/{epsId}."""
+
+    data: FichaDto
+    meta: MetaPanorama
+
+
+class PeriodoDto(Esquema):
+    desde: str
+    hasta: str
+    texto: str
+
+
+class FuenteDto(Esquema):
+    nombre: str
+    licencia: str
+
+
+class EpsIncluidaDto(Esquema):
+    eps_id: str
+    nombre: str
+    afiliados: int
+    afiliados_texto: str
+
+
+class MetadatosDto(Esquema):
+    territorio: str
+    periodo: PeriodoDto
+    semestres: list[OpcionSemestreDto]
+    afiliados_descargados: str
+    afiliados_descargados_texto: str
+    filas_leidas: int
+    filas_leidas_texto: str
+    fuentes: list[FuenteDto]
+    eps: list[EpsIncluidaDto]
+    limites: list[str]
+
+
+class RespuestaMetadatos(Esquema):
+    """Respuesta de GET /api/v1/metadatos."""
+
+    data: MetadatosDto
+    meta: Meta

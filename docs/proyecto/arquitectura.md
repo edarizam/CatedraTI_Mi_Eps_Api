@@ -51,7 +51,7 @@ Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
 
 ```
 app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes (riesgo y guía de reclamo, planeados)
-app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ficha, guía y chat (planeados)
+app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ServicioFicha (ficha.py); armar_metadatos (metadatos.py); guía y chat (planeados)
 app/infrastructure/datos/   ACL: data/processed -> dominio
 app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas (planeado)
 app/http/                   esquemas.py (contrato), rutas, errores y middlewares
@@ -145,19 +145,20 @@ Un código no reconocido (`cod_motgen` fuera de la tabla o `cod_motesp` fuera de
 
 ## Endpoints
 
-URL base en producción: `https://<servicio>.onrender.com/api/v1`. Hoy solo existe `GET /salud`; el resto de la tabla es el plan de las specs siguientes.
+URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET /salud`, el panorama, la ficha y los metadatos; `POST /chat` es el plan de las specs siguientes.
 
 | Método y ruta | Servicio | Respuesta | Errores | Caché |
 | --- | --- | --- | --- | --- |
 | `GET /salud` | (ninguno) | `SaludDto`: estado, versión de datos | 500 | `no-store` |
-| `GET /panorama/medellin?semestre=` | `PanoramaService.medellin` | `PanoramaResponse` | 400, 404 | `public, max-age=3600` |
-| `GET /panorama/comparacion?eps=savia,sura&semestre=` | `PanoramaService.comparar` | `PanoramaResponse` (misma forma) | 400, 404 | `public, max-age=600` |
-| `GET /eps/{epsId}?semestre=` | `FichaEpsService.obtener` | `FichaEpsResponse` | 400, 404 | `public, max-age=600` |
-| `GET /metadatos` | `CatalogoService.metadatos` | `MetadatosResponse` |  | `public, max-age=3600` |
+| `GET /panorama/medellin?semestre=` | `ServicioPanorama.medellin` | `RespuestaPanorama` | 400, 404 | `public, max-age=3600` |
+| `GET /panorama/comparacion?eps=savia,sura&semestre=` | `ServicioPanorama.comparar` | `RespuestaPanorama` (misma forma) | 400, 404 | `public, max-age=600` |
+| `GET /eps/{epsId}?semestre=` | `ServicioFicha.obtener` | `RespuestaFicha` | 400, 404 | `public, max-age=600` |
+| `GET /metadatos` | `armar_metadatos` | `RespuestaMetadatos` | 500 | `public, max-age=3600` |
 | `POST /chat` | `ChatService.responder` | `ChatResponse` | 400, 429, 500 | `no-store` |
 
 - `semestre` es opcional (por defecto el último); la comparación es contra el mismo semestre del año anterior.
 - `eps` acepta de 1 a 6 identificadores; vacío o desconocido responde 400.
+- Ficha y metadatos: forma completa y reglas en `specs/005-ficha-y-metadatos/spec.md`; la ficha responde 404 si la EPS no existe.
 - Middlewares: CORS solo para `CORS_ORIGIN`, GZip, límite de 10 mensajes por minuto por IP en `/chat` (slowapi) y manejadores que convierten toda excepción en `ProblemaDto`. FastAPI responde 422 a la validación; el manejador lo convierte en 400 con `errores[]`.
 
 ### Respuesta del panorama
