@@ -51,7 +51,7 @@ Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
 
 ```
 app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes (riesgo y guía de reclamo, planeados)
-app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); servicios de panorama, ficha, guía y chat (planeados)
+app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ficha, guía y chat (planeados)
 app/infrastructure/datos/   ACL: data/processed -> dominio
 app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas (planeado)
 app/http/                   esquemas.py (contrato), rutas, errores y middlewares
@@ -168,13 +168,22 @@ Medellín y la comparación devuelven la misma forma, para que el front use los 
 | --- | --- |
 | `alcance` | `medellin` o `comparacion`, y las EPS elegidas |
 | `titulo` y `resumen` | "Todo Medellín" o "Comparación de 2 EPS", y una frase hecha con plantillas |
-| `semestre`, `semestreBase`, `semestresDisponibles` | Para el selector de semestre |
-| `indicadores` | Cifras clave con valor, texto formateado, unidad y variación (Medellín y cada EPS elegida) |
-| `ranking` | Las seis EPS con tasa, posición, variación y si están elegidas |
-| `series` | Tendencia mensual de Medellín y de cada EPS elegida |
-| `motivos` | Los 5 motivos principales con su porcentaje para Medellín y cada EPS elegida |
-| `riesgo` | Distribución simple, priorizado y vital por serie |
-| `meta.datosHasta` | Versión de los datos, usada por la caché del navegador |
+| `semestre`, `semestreBase` | Semestre pedido y su año anterior (`semestreBase` es `null` si no hay) |
+| `semestresDisponibles` | Objetos `{codigo, etiqueta}` del más reciente al más antiguo |
+| `indicadores` | Una por serie: tasa (`valor`, `texto`), reclamos y afiliados con sus textos, y variación |
+| `ranking` | Las seis EPS por tasa (empate por nombre), posición (`null` sin tasa), variación y `elegida` |
+| `series` | Todos los meses de los datos, con etiqueta (`ene 2025`) y semestre |
+| `motivos` | Hasta 5 por serie, porcentaje sobre el total del semestre y `nota` |
+| `riesgo` | Solo clasificaciones publicadas, porcentaje sobre el total y `nota` |
+| `meta` | `datosHasta` (versión de los datos, usada por la caché del navegador) y `unidad` |
+
+Forma completa y reglas: `specs/004-panorama/spec.md`. Errores: 400 con `errores[]` (`query.eps`, `query.semestre`) y 404 si el semestre no está disponible.
+
+Para el front:
+- `porcentajeTexto` puede ser `"0,0 %"` aunque `reclamos` sea mayor que 0 (el porcentaje redondeado da 0). `"sin dato"` aparece solo cuando `porcentaje` es `null`.
+- Hay celdas ausentes: una combinación sin fila en los datos no aparece en la respuesta, ni como 0 ni como `null`. En riesgo, una clasificación con reclamos `null` sí aparece, con `reclamosTexto` `"menos de 5"` y `porcentajeTexto` `"sin dato"`.
+- `nota` (en `motivos` y `riesgo`) es `null` o el texto que se muestra bajo la serie.
+- La unidad va solo en `meta.unidad`; no se repite en cada indicador.
 
 Ejemplo recortado de `GET /api/v1/panorama/comparacion?eps=savia`:
 

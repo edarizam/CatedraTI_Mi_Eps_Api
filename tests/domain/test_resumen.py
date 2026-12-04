@@ -147,3 +147,29 @@ def test_comparacion_repetidas_falla():
     indicadores = [IndicadorEps(SAVIA, S1, 21736), IndicadorEps(SAVIA, S1, 21736)]
     with pytest.raises(ErrorDominio):
         resumen_comparacion(S1, TASA_MED, indicadores)
+
+
+def test_medellin_sin_tasa():
+    assert resumen_medellin(S1, None, None) == (
+        "No hay dato de las seis EPS juntas en el primer semestre de 2026."
+    )
+
+
+def test_una_eps_medellin_cero():
+    assert resumen_comparacion(S1, 0.0, [IndicadorEps(SAVIA, S1, 21736)]) == (
+        "Savia Salud tuvo 440,9 reclamos por cada 10.000 afiliados en el primer semestre de 2026."
+    )
+
+
+def test_una_eps_medellin_none():
+    assert resumen_comparacion(S1, None, [IndicadorEps(SAVIA, S1, 21736)]) == (
+        "Savia Salud tuvo 440,9 reclamos por cada 10.000 afiliados en el primer semestre de 2026."
+    )
+
+
+def test_varias_eps_medellin_cero():
+    indicadores = [IndicadorEps(SAVIA, S1, 21736), IndicadorEps(NUEVA, S1, 11790)]
+    assert resumen_comparacion(S1, 0.0, indicadores) == (
+        "De las 2 EPS elegidas, Nueva EPS tiene la tasa más alta: "
+        "488,5 reclamos por cada 10.000 afiliados."
+    )

@@ -45,6 +45,7 @@ def test_dominio_tiene_sus_modulos():
         "errores.py",
         "formato.py",
         "metadatos.py",
+        "panorama.py",
         "reglas.py",
         "resumen.py",
     ]

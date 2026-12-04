@@ -1,7 +1,14 @@
+from dataclasses import asdict
+
+from fakes import RepositorioFalso
+
+from app.application.panorama import ServicioPanorama
 from app.http.esquemas import (
     ErrorCampoDto,
     Esquema,
     Meta,
+    MetaPanorama,
+    PanoramaDto,
     ProblemaDto,
     RespuestaSalud,
     SaludDto,
@@ -62,3 +69,58 @@ def test_problema_con_errores():
     )
     dump = problema.model_dump(by_alias=True, exclude_none=True)
     assert dump["errores"] == [{"campo": "query.n", "mensaje": "m"}]
+
+
+def test_panorama_dto_desde_servicio():
+    p = ServicioPanorama(RepositorioFalso()).comparar(["savia"])
+    d = PanoramaDto.model_validate(asdict(p)).model_dump(by_alias=True)
+    assert set(d) == {
+        "alcance",
+        "titulo",
+        "resumen",
+        "semestre",
+        "semestreBase",
+        "semestresDisponibles",
+        "indicadores",
+        "ranking",
+        "series",
+        "motivos",
+        "riesgo",
+    }
+    assert d["alcance"] == {"tipo": "comparacion", "eps": ["savia"]}
+    assert set(d["indicadores"][1]) == {
+        "serieId",
+        "etiqueta",
+        "valor",
+        "texto",
+        "reclamos",
+        "reclamosTexto",
+        "afiliados",
+        "afiliadosTexto",
+        "variacion",
+    }
+    assert d["indicadores"][0]["variacion"] == {
+        "porcentaje": 0.0,
+        "texto": "0,0 %",
+        "tendencia": "estable",
+    }
+    assert set(d["ranking"][0]) == {
+        "epsId",
+        "nombre",
+        "posicion",
+        "valor",
+        "texto",
+        "variacion",
+        "elegida",
+    }
+    assert set(d["series"][0]["puntos"][0]) == {"periodo", "etiqueta", "semestre", "valor", "texto"}
+    assert set(d["motivos"][0]) == {"serieId", "etiqueta", "principales", "nota"}
+    assert set(d["riesgo"][0]) == {"serieId", "etiqueta", "clasificaciones", "nota"}
+
+
+def test_meta_panorama():
+    meta = MetaPanorama(datos_hasta="2026-06", unidad="reclamos por cada 10.000 afiliados")
+    assert meta.model_dump(by_alias=True) == {
+        "datosHasta": "2026-06",
+        "unidad": "reclamos por cada 10.000 afiliados",
+    }
