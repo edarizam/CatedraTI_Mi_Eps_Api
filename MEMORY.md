@@ -3,8 +3,8 @@
 Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo que la próxima sesión necesita saber.
 
 ## Estado actual (4 de diciembre de 2026)
-- Base de la API (`001`) y dominio de estadísticas (`002`) listos. 156 pruebas.
-- Siguiente: Andrés puede adelantar `009` (solo `/salud`); `004` espera 003. Datos v2 listos para `003`.
+- `001`, `002` y `003` implementadas: API base, dominio y carga de datos (`app.state.repositorio`). 331 pruebas.
+- Siguiente: `004-panorama` (Andrés), cuando se fusione la PR de la `003`. `009` puede adelantarse.
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -13,20 +13,19 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 ## Specs cerradas
 - `001-esqueleto-api` (Andrés).
-- `002-dominio-estadisticas` (de Gerson, hecha con Andrés). `app/domain/`; 156 pruebas. Rama apilada sobre `001` (PR #2).
+- `002-dominio-estadisticas` (de Gerson, hecha con Andrés). `app/domain/`; 156 pruebas.
+- `003-acl-datos` (de Gerson, hecha con Andrés). Puerto `RepositorioDatos` en `app/application/puertos.py`.
 
 ## Pendientes para specs siguientes
 - 004: si la tasa de Medellín fuera 0, `resumen_comparacion` divide por cero (cambiar spec antes).
-- Actualizar `docs/proyecto/arquitectura.md` (`IndicadorEps`, dos funciones de resumen).
 - 004: documentar el 400 con `ProblemaDto` en lugar del 422 de FastAPI.
 - 009: URL del front en `CORS_ORIGIN`; confirmar cuándo se duerme Render.
 - Chat: reglas del log de excepciones; claves del cliente en `campo`; cuerpo no UTF-8 responde con `detail` en inglés.
 - RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs
-- Pendientes de datos de Gerson hechos en rama `chore/pendientes-gerson` (datos v2, `docs/ejemplos/`), en PR contra `main`.
-- 003: hay celdas ausentes por supresión complementaria (porcentajes sobre el total del semestre);
-  riesgo llega como `RIESGO VITAL`/`PRIORIZADO`/`SIMPLE`; en coosalud y sanitas solo se publica `SIMPLE`.
+- 004/005: puede haber celdas ausentes (porcentajes sobre el total del semestre); en coosalud y sanitas
+  solo se publica riesgo `simple`: no mostrar "100 % simple". 004 crea `app/http/dependencias.py`.
 - Riesgos de privacidad aceptados y documentados en `docs/proyecto/datos.md` (no se reescribe el historial).
 - Skill `api-fastapi` desfasada (alias, GZip `minimum_size=1001` y orden de middlewares): seguir el código.
 - `.claude/settings.json`: el bloqueo `.env.*` anula el permiso de `.env.example`.

@@ -50,10 +50,10 @@ Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
 **Back (`CatedraTI_Mi_Eps_Api`, Render):**
 
 ```
-app/domain/                 Entidades y reglas puras: tasas, variación, riesgo, guía de reclamo
-app/application/            Puertos (Protocol) y servicios: panorama, ficha, guía, chat
+app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes (riesgo y guía de reclamo, planeados)
+app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); servicios de panorama, ficha, guía y chat (planeados)
 app/infrastructure/datos/   ACL: data/processed -> dominio
-app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas
+app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas (planeado)
 app/http/                   esquemas.py (contrato), rutas, errores y middlewares
 app/config.py  app/main.py
 tests/  scripts/exportar_openapi.py  scripts/limpiar.py  scripts/perfilar.py
@@ -84,12 +84,16 @@ Reglas de dependencias: `domain` no importa nada de otras capas; `application` s
 | --- | --- |
 | `Eps` | id, nombre, afiliados; solo EPS con 1.000 afiliados o más |
 | `Semestre` | "2026-S1"; sabe cuál es el del año anterior |
-| `IndicadorReclamos` | Reclamos y tasa; null significa conteo entre 1 y 4 |
+| `IndicadorEps` | EPS, semestre y reclamos; null significa conteo entre 1 y 4 |
+| `MesEps` | EPS, periodo (mes) y reclamos |
 | `Motivo` y `MotivoEspecifico` | Código oficial, etiqueta corta y texto oficial |
+| `ConteoMotivo` y `ConteoMotivoEspecifico` | Motivo (general o específico) con sus reclamos |
+| `ConteoRiesgo` | Clasificación de riesgo (simple, priorizado, vital) con sus reclamos |
+| `Metadatos` y `Fuente` | Territorio, rango de meses, filas leídas y fuentes |
 | `Variacion` | Estable entre -5 % y +5 % |
-| `resumen_panorama(...)` | Frase del panorama con plantillas fijas |
-| `clasificar_riesgo(situacion)` | Nivel y plazo, tabla abajo |
-| `guia_reclamo(motivo, situacion)` | Pasos, canales, plazos y soportes |
+| `resumen_medellin(...)` y `resumen_comparacion(...)` | Frases del panorama con plantillas fijas |
+| `clasificar_riesgo(situacion)` (planeado) | Nivel y plazo, tabla abajo |
+| `guia_reclamo(motivo, situacion)` (planeado) | Pasos, canales, plazos y soportes |
 
 ### Riesgo y plazos (para la guía de reclamo)
 
@@ -109,28 +113,39 @@ La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y 
 Fuera de la ACL nadie conoce las columnas de Supersalud o ADRES.
 
 1. **Fuera de línea (****scripts/limpiar.py****):** de columnas como `afec_cod_mpio`, `ent_alias_sn`, `cod_motesp` o `clasificacion_de_riesgo` al formato de `data/processed/`.
-2. **En el back (****app/infrastructure/datos/****):** `esquemas.py` valida cada JSON con Pydantic al arrancar; `catalogo.py` asigna etiquetas cortas; `mapeadores.py` crea objetos de dominio; `repositorio_json.py` implementa el puerto `EstadisticasRepositorio`.
+2. **En el back (****app/infrastructure/datos/****):**
+   - `errores.py`: `ErrorDatos`, el error de carga (archivo, fila, campo, sin valores).
+   - `esquemas.py`: modelos Pydantic de las filas de cada uno de los siete archivos.
+   - `lectura.py`: `leer_archivos` lee los archivos una sola vez, al arrancar.
+   - `validacion.py` y `coherencia.py`: valores por fila, claves repetidas y cruces entre archivos.
+   - `catalogo.py`: etiquetas cortas por código (`cod_motgen`, `ETIQUETAS_GENERALES`) y `Otro motivo`.
+   - `repositorio_json.py`: `RepositorioJson` implementa el puerto `RepositorioDatos` en memoria y entrega objetos del dominio.
+3. **Puerto (****app/application/puertos.py****):** `RepositorioDatos` (Protocol) con `semestres`, `eps`, `indicadores`, `meses`, `motivos`, `motivos_especificos`, `riesgo` y `metadatos`. Lanza `EpsDesconocida` o `SemestreNoDisponible`.
 
-| Etiqueta del motivo general | Texto oficial de Supersalud |
-| --- | --- |
-| Negación de servicios o medicamentos | NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS… |
-| Demora en servicios o entregas | FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD… |
-| Demora en autorizaciones | FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD… |
-| Demora en la atención médica | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD |
-| Trámites administrativos | INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS |
-| Pago de incapacidades y licencias | PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS |
-| Trato del personal de salud | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD |
-| Trato del personal administrativo | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO |
-| Información recibida | INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO |
-| Líneas de atención | DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN |
-| Instalaciones | INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO |
-| Logística | INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD |
+La unión de motivos con su etiqueta es por código, no por texto: el código de `motivos.json` (`cod_motgen`) busca la etiqueta en `catalogo.py`, y cada texto oficial corresponde a un solo código en `catalogo_motivos.json`.
 
-Un texto no reconocido se etiqueta "Otro motivo" y se registra un aviso en el log.
+| Código (`cod_motgen`) | Etiqueta del motivo general | Texto oficial de Supersalud |
+| --- | --- | --- |
+| 102 | Negación de servicios o medicamentos | NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS… |
+| 101 | Demora en servicios o entregas | FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD… |
+| 103 | Demora en autorizaciones | FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD… |
+| 201 | Demora en la atención médica | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD |
+| 404 | Trámites administrativos | INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS |
+| 405 | Pago de incapacidades y licencias | PROBLEMAS EN EL RECONOCIMIENTO Y/O PAGO DE PRESTACIONES ECONÓMICAS |
+| 202 | Trato del personal de salud | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD |
+| 403 | Trato del personal administrativo | INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO |
+| 401 | Información recibida | INSATISFACCIÓN CON LA COMUNICACIÓN O INFORMACIÓN ENTREGADA POR PARTE DEL PERSONAL ADMINISTRATIVO |
+| 402 | Líneas de atención | DIFICULTAD EN LA COMUNICACIÓN CON LAS LÍNEAS Y/O CANALES DE ATENCIÓN |
+| 301 | Instalaciones | INSATISFACCIÓN RELACIONADA CON CONDICIONES INSUFICIENTES O INADECUADAS DEL RECURSO FÍSICO |
+| 302 | Logística | INSATISFACCIÓN RELACIONADA CON PROCESOS LOGÍSTICOS QUE AFECTAN LA CALIDAD EN SALUD |
+
+Un código no reconocido (`cod_motgen` fuera de la tabla o `cod_motesp` fuera de `catalogo_motivos.json`) se etiqueta "Otro motivo", conserva el texto oficial y deja un aviso en el log por archivo y código.
+
+**Supresión:** un conteo de 1 a 4 se guarda como `null` y la fila se conserva (RF-15). Una celda ausente, es decir una combinación sin fila en el archivo, no aparece en la respuesta: no es 0 ni `null` (RF-35), porque la supresión complementaria puede haber ocultado un conteo de 5 o más.
 
 ## Endpoints
 
-URL base en producción: `https://<servicio>.onrender.com/api/v1`.
+URL base en producción: `https://<servicio>.onrender.com/api/v1`. Hoy solo existe `GET /salud`; el resto de la tabla es el plan de las specs siguientes.
 
 | Método y ruta | Servicio | Respuesta | Errores | Caché |
 | --- | --- | --- | --- | --- |
@@ -183,7 +198,7 @@ Ejemplo recortado de `GET /api/v1/panorama/comparacion?eps=savia`:
 
 ## Chatbot "Pregúntale a los datos"
 
-Es la función con IA. Un solo chat, sin pestañas, abierto desde el botón inferior derecho, el aviso discreto o "Mi reclamo" en el encabezado. Al abrirse dice qué sabe hacer y ofrece preguntas de ejemplo.
+Es la función con IA (planeada; aún no existe en el código). Un solo chat, sin pestañas, abierto desde el botón inferior derecho, el aviso discreto o "Mi reclamo" en el encabezado. Al abrirse dice qué sabe hacer y ofrece preguntas de ejemplo.
 
 **Cómo funciona:** un agente de LangChain con `ChatGoogleGenerativeAI` (Gemini) y `bind_tools`. Gemini decide qué herramienta llamar; las herramientas llaman a los servicios del dominio y devuelven cifras ya calculadas. Máximo 4 llamadas a herramientas por pregunta y 20 segundos por respuesta.
 
