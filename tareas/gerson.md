@@ -9,7 +9,7 @@ Sin Claude Code: usa `AGENTS.md` con otro agente (OpenCode, Gemini CLI) o sigue 
 
 ## Specs
 
-- [ ] **002-dominio-estadisticas** · Depende de: 001
+- [x] **002-dominio-estadisticas** · Depende de: 001
   Funciones puras en `app/domain/`: `tasa_10k(reclamos, afiliados)`, `variacion(actual, base)` → porcentaje, texto es-CO (`"+48,1 %"`) y tendencia (`sube` / `baja` / `estable` si |v| ≤ 5 %), `semestre_base("2026-S1") = "2025-S1"`, `suprimir(conteo)` → `None` si 1 a 4, formato de números es-CO (`"440,9"`, `"2.892.394"`), plantillas del resumen en una frase. Entidades `Eps`, `Semestre`, `IndicadorEps`. Pruebas unitarias de cada regla, incluidos bordes (afiliados 0, conteo 4 y 5, variación exacta de 5 %).
 
 - [ ] **003-acl-datos** · Depende de: 002
