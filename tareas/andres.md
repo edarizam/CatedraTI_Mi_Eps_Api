@@ -2,7 +2,7 @@
 
 ## Specs
 
-- [ ] **001-esqueleto-api** · Depende de: ninguna
+- [x] **001-esqueleto-api** · Depende de: ninguna
   Proyecto con uv (Python 3.12), FastAPI y ruff. `app/config.py` con pydantic-settings (`GOOGLE_API_KEY`, `LLM_MODEL`, `CORS_ORIGIN`, `DATOS_DIR`). `GET /api/v1/salud` devuelve `{data: {estado, version}, meta}` donde `version` = `datosHasta` de `meta.json`. Errores `application/problem+json` (404, 400, 500) y 422 convertido en 400. CORS al origen configurado, GZip. `scripts/exportar_openapi.py` escribe `openapi.json`. Alias camelCase en todos los esquemas (cuidado: `tasa_10k` → `tasa10k`). Pruebas de salud, problema 404 y openapi al día.
 
 - [ ] **004-panorama** · Depende de: 002, 003
