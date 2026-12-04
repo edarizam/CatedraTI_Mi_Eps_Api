@@ -147,7 +147,13 @@ _SEMESTRE = {
 _EPS = {"type": "string", "enum": list(EPS_INCLUIDAS), "description": "Identificador de la EPS."}
 
 _DESCRIPCIONES_SITUACION = {
-    "riesgo_vital": "La situación pone en riesgo la vida o la integridad.",
+    "riesgo_vital": (
+        "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+        "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+        "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+        "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+        "crónicas o VIH."
+    ),
     "menor_de_edad": "La persona afectada es menor de edad.",
     "gestante": "La persona afectada está en embarazo.",
     "adulto_mayor": "La persona afectada es adulta mayor.",

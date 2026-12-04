@@ -146,6 +146,25 @@ def test_esquema_guia_sin_motivo():
         assert datos["type"] == "boolean"
 
 
+def test_esquema_guia_descripciones():
+    propiedades = _esquema("guia_reclamo")["function"]["parameters"]["properties"]
+    descripciones = {dato: propiedades[dato]["description"] for dato in DATOS_SITUACION}
+    assert descripciones == {
+        "riesgo_vital": (
+            "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+            "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+            "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+            "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+            "crónicas o VIH."
+        ),
+        "menor_de_edad": "La persona afectada es menor de edad.",
+        "gestante": "La persona afectada está en embarazo.",
+        "adulto_mayor": "La persona afectada es adulta mayor.",
+        "discapacidad": "La persona afectada tiene alguna discapacidad.",
+        "alto_costo": "La persona afectada tiene una enfermedad de alto costo.",
+    }
+
+
 def test_esquema_eps_con_enum():
     propiedades_ficha = _esquema("ficha_eps")["function"]["parameters"]["properties"]
     assert propiedades_ficha["eps"]["enum"] == list(EPS_INCLUIDAS)

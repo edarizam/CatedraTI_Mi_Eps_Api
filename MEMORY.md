@@ -4,7 +4,9 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 ## Estado actual (4 de diciembre de 2026)
 - `001` a `007` implementadas: salud, dominio, datos, panorama, ficha, metadatos, guía y chat.
-  760 pruebas (la de Gemini real, marca `gemini`, no corre por defecto y aún no se ha corrido).
+  761 pruebas (la de Gemini real, marca `gemini`, no corre por defecto y aún no se ha corrido).
+- R-1 a R-5 de la spec 006 resueltas (4 de diciembre, Juan José): cambian la nota, la fuente de la
+  circular de 2026 y la descripción de `riesgo_vital` para Gemini; niveles y plazos iguales.
 - `009` cerrada sin spec propia: https://catedrati-mi-eps-api.onrender.com (Render, Virginia, auto-deploy
   desde `main`). Arranque en frío sin medir (estimado ~1 min).
 - Siguiente: `008-chat-guardas` (Juan José).
@@ -27,8 +29,10 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
   adaptador en `app/infrastructure/agente/gemini.py`. Modelo `gemini-3.5-flash-lite`, razonamiento `low`.
 
 ## Pendientes para specs siguientes
-- DESPLIEGUE: sin `GOOGLE_API_KEY` en Render hasta fusionar 008 y mientras sigan abiertas R-1 a R-5 de
-  la spec 006 (Juan José). `/chat` se despliega y solo responde respaldo. Sin trazas de LangSmith.
+- DESPLIEGUE: sin `GOOGLE_API_KEY` en Render hasta fusionar 008. `/chat` se despliega y solo responde
+  respaldo. Sin trazas de LangSmith.
+- 008: revisar que "si la persona no lo dijo, es falso" (descripción de `guia_reclamo`) conviva con las
+  cohortes de menores que cuentan como riesgo vital (RF-26a de 007).
 - Antes de poner la clave: `uv run pytest -m gemini -q --log-level=INFO` con la clave exportada; probar
   también historial que empiece con `asistente` y un turno con dos herramientas a la vez.
 - 008: con uvicorn el INFO de `app.application.chat` no se ve (línea `causa=`): usar WARNING o configurar
@@ -48,5 +52,4 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - `.claude/settings.json`: el bloqueo `.env.*` anula el permiso de `.env.example`.
 - Revisar a mano en `.env.example`: `LLM_MODEL=gemini-3.5-flash-lite` y `GOOGLE_API_KEY=` vacío.
 - `AGENTS.md` y la skill `agente-chat` aún ubican las herramientas en `infrastructure/agente/`.
-- Revisar la tabla de riesgo contra la Circular 2023151000000010-5 (Juan José y Gerson).
 - Preguntas de prueba del chat en `tests/preguntas_chat.md` (todos).

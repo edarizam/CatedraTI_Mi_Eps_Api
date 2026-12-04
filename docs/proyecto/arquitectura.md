@@ -97,18 +97,18 @@ Reglas de dependencias: `domain` no importa nada de otras capas; `application` s
 
 ### Riesgo y plazos (para la guía de reclamo)
 
-Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y vitales (Circular Externa 2023151000000010-5 de 2023), y de 8 horas para niños en riesgo vital (Circular Externa 2026151000000007-5 de 2026). La app aproxima el nivel con preguntas directas; la clasificación final la hace la EPS o Supersalud.
+Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y vitales (Circular Externa 2023151000000010-5 de 2023), y de 8 horas para menores de edad en riesgo vital (Circular Externa 2026151000000007-5 de 2026). Son horas corridas, no hábiles, contadas desde la radicación del reclamo. La app aproxima el nivel con preguntas directas; la clasificación final la hace la EPS o Supersalud.
 
 | Situación | Nivel | Plazo |
 | --- | --- | --- |
-| Riesgo para la vida y menor de edad | Vital | 8 horas |
-| Riesgo para la vida | Vital | 24 horas |
+| Riesgo inminente para la vida o la integridad y menor de edad | Vital | 8 horas |
+| Riesgo inminente para la vida o la integridad | Vital | 24 horas |
 | Menor de edad, gestante, adulto mayor, discapacidad o enfermedad de alto costo | Priorizado | 48 horas |
 | Ninguna de las anteriores | Simple | 72 horas |
 
-La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y Gerson la revisan contra el texto de la circular antes de publicar.
+Juan José revisó la tabla contra el texto de las dos circulares el 4 de diciembre de 2026 (spec 006, R-1 a R-5). La circular de 2023 no enumera las poblaciones vulnerables: las cinco condiciones de la fila del nivel priorizado son ejemplos, y también es priorizado el riesgo para la integridad que no es inminente. Para menores de edad, la circular de 2026 cuenta siempre como riesgo vital las cohortes de trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH (lista no exhaustiva).
 
-La spec 006 toma "riesgo vital" como riesgo para la vida o la integridad y deja las dudas R-1 a R-5 para esa revisión; mientras sigan abiertas, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-1).
+La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad. Hasta fusionar la spec 008, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-2).
 
 ## ACL (capa anticorrupción)
 

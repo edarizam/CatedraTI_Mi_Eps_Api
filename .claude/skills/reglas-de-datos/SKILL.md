@@ -25,10 +25,10 @@ Decimales con coma, miles con punto: `440,9`, `2.892.394`, `+48,1 %` (espacio an
 ## Riesgo y plazos (Supersalud)
 | Riesgo | Plazo | Ejemplos |
 | --- | --- | --- |
-| Vital | 24 h (niño en riesgo vital: 8 h) | Riesgo para la vida o la integridad |
-| Priorizado | 48 h | Menores, gestantes, adultos mayores, discapacidad, alto costo |
+| Vital | 24 h (menor de edad en riesgo vital: 8 h) | Riesgo inminente para la vida o la integridad (perder un miembro u órgano, dolor extremo); en menores, también trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH |
+| Priorizado | 48 h | Riesgo para la integridad no inminente; poblaciones vulnerables, por ejemplo menores, gestantes, adultos mayores, discapacidad, alto costo |
 | Simple | 72 h | Lo demás |
-Fuentes: Circular Externa 2023151000000010-5 y Circular 2026151000000007-5. La tabla está pendiente de revisión por Juan José y Gerson.
+Fuentes: Circular Externa 2023151000000010-5 y Circular Externa 2026151000000007-5, revisadas por Juan José el 4 de diciembre de 2026 (spec 006, R-1 a R-5). Los plazos son horas corridas, no hábiles, contadas desde la radicación.
 
 ## Privacidad
 Nunca datos por persona ni archivos originales en el repositorio; solo totales.

@@ -10,7 +10,7 @@ Quien tiene un problema con su EPS no sabe cómo reclamar ni cuánto esperar (BR
 - `clasificar_riesgo(situacion)`: aproxima el nivel de riesgo del reclamo (simple, priorizado o vital) y el plazo que tiene la EPS para resolverlo.
 - `guia_reclamo(motivo, situacion)`: arma la guía con ese nivel y plazo, los pasos, los canales y soportes documentados, una nota con la indicación de urgencias y la tabla de plazos, el aviso de que no es consejo médico ni asesoría legal y las fuentes con enlace.
 
-Fuentes de las reglas: sección "Riesgo y plazos" y tabla "Dominio" de `docs/proyecto/arquitectura.md`, reglas del agente de la misma página, `docs/proyecto/resumen.md` (plazos y enlaces de las circulares, límites), skill `reglas-de-datos` y la tarea 006 de `tareas/gerson.md`. La tabla de riesgo es una aproximación: la clasificación final la hace la EPS o Supersalud, y la fila del nivel priorizado es una interpretación **pendiente de revisión por Juan José** (ver "Revisión pendiente").
+Fuentes de las reglas: sección "Riesgo y plazos" y tabla "Dominio" de `docs/proyecto/arquitectura.md`, reglas del agente de la misma página, `docs/proyecto/resumen.md` (plazos y enlaces de las circulares, límites), skill `reglas-de-datos` y la tarea 006 de `tareas/gerson.md`. La tabla de riesgo es una aproximación: la clasificación final la hace la EPS o Supersalud. Juan José la revisó contra el texto de las dos circulares el 4 de diciembre de 2026 (ver "Revisión de las circulares", R-1 a R-5): los niveles y los plazos no cambian; cambian la nota y la fuente de la circular de 2026.
 
 ## Usuarios
 
@@ -20,7 +20,7 @@ Fuentes de las reglas: sección "Riesgo y plazos" y tabla "Dominio" de `docs/pro
 ## Historias de usuario
 
 - HU-1. Como persona a la que le niegan un medicamento, quiero saber a quién reclamar primero, qué guardar y cuándo puedo acudir a Supersalud, para no perder tiempo.
-- HU-2. Como madre de un niño en riesgo vital, quiero saber que la EPS tiene un plazo más corto, para exigirlo.
+- HU-2. Como madre de un hijo menor de edad en riesgo vital, quiero saber que la EPS tiene un plazo más corto, para exigirlo.
 - HU-3. Como integrante del back, quiero que el plazo y los pasos salgan de una sola regla probada, para que el chat nunca invente un plazo y la guarda de cifras (008) pueda verificarlo.
 - HU-4. Como equipo, queremos que cada plazo lleve la circular de la que sale con su enlace, y que la guía diga que es una aproximación y no consejo médico ni asesoría legal.
 
@@ -28,18 +28,18 @@ Fuentes de las reglas: sección "Riesgo y plazos" y tabla "Dominio" de `docs/pro
 
 - **Persona afectada**: la persona cuya atención en salud motiva el reclamo (puede no ser quien escribe en el chat).
 - **Situación**: seis datos de sí o no sobre la persona afectada, todos "no" si no se indican al crearla. "Sin datos" es una situación con los seis en "no":
-  - `riesgo_vital`: la situación pone en riesgo su vida o su integridad.
-  - `menor_de_edad`: es menor de edad.
+  - `riesgo_vital`: la situación pone en riesgo inminente su vida o su integridad; incluye perder un miembro u órgano o el dolor extremo (R-3).
+  - `menor_de_edad`: es menor de 18 años; incluye a niños, niñas y adolescentes (R-2).
   - `gestante`: está en embarazo.
   - `adulto_mayor`: es adulta mayor.
   - `discapacidad`: tiene alguna discapacidad.
   - `alto_costo`: tiene una enfermedad de alto costo.
 - **Nivel**: `simple`, `priorizado` o `vital`; los mismos tres valores de la clasificación de riesgo de los datos (spec 003).
-- **Plazo**: horas que tiene la EPS para resolver el reclamo según el nivel (`resumen.md`: "Las EPS deben resolver en 72, 48 o 24 horas según el riesgo, y en 8 horas si se trata de un niño en riesgo vital"). Se entrega como número (`plazo_horas`) y como texto (`plazo_texto`, `"72 horas"`).
+- **Plazo**: horas que tiene la EPS para resolver el reclamo según el nivel: 72, 48 o 24 horas según el riesgo, y 8 horas si se trata de un menor de edad en riesgo vital. Son horas corridas, no hábiles, contadas desde la radicación del reclamo (R-5). Se entrega como número (`plazo_horas`) y como texto (`plazo_texto`, `"72 horas"`).
 - **Motivo**: un motivo general del catálogo de Supersalud tal como lo entrega el dominio desde la spec 003 (código, etiqueta corta y texto oficial), por ejemplo `102` "Negación de servicios o medicamentos". Es opcional.
-- **Fuente normativa**: nombre de la circular y enlace. Solo se usan los enlaces que están en `docs/proyecto/resumen.md`:
+- **Fuente normativa**: nombre de la circular y enlace. Solo se usan los enlaces documentados en `docs/proyecto/resumen.md` (el de F-2026 lo dio Juan José en R-4 y `resumen.md` lo adopta en este cambio):
   - **F-2023**: nombre `"Circular Externa 2023151000000010-5 de 2023"`, enlace `"https://normograma.supersalud.gov.co/compilacion/docs/circular_supersalud_20231510000000105_2023.htm"`.
-  - **F-2026**: nombre `"Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)"`, enlace `"https://consultorsalud.com/riesgo-vital-ninos-reclamos-adolescentes/"`. El repositorio no tiene el enlace al texto oficial; el nombre lo aclara (D-8).
+  - **F-2026**: nombre `"Circular Externa 2026151000000007-5 de 2026"`, enlace `"https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"`. Es el texto oficial publicado en el Diario Oficial No. 53.517 del 9 de junio de 2026 (R-4); reemplaza a la reseña de ConsultorSalud.
 
 ### Tabla de riesgo (`docs/proyecto/arquitectura.md`)
 
@@ -66,7 +66,7 @@ Se aplica la primera fila que se cumple, de arriba abajo:
 - RF-7: EL SISTEMA no rechaza combinaciones contradictorias ni verifica lo declarado: aplica la tabla tal cual (`menor_de_edad` y `adulto_mayor` sin riesgo vital → `priorizado`, 48 horas).
 - RF-8: EL SISTEMA escribe el plazo como `"<n> horas"`: `"72 horas"`, `"48 horas"`, `"24 horas"` y `"8 horas"`.
 - RF-9: EL SISTEMA entrega con la clasificación sus fuentes normativas: F-2023 siempre y, solo cuando el plazo es de 8 horas, también F-2026, en ese orden.
-- RF-10: EL SISTEMA usa en toda fuente exactamente el nombre y el enlace de F-2023 y F-2026 de "Definiciones", sin cambiar ni agregar caracteres.
+- RF-10: EL SISTEMA usa en toda fuente exactamente el nombre y el enlace de F-2023 y F-2026 de "Definiciones", sin cambiar ni agregar caracteres. (Modificado el 4 de diciembre de 2026 por R-4: F-2026 se llama `"Circular Externa 2026151000000007-5 de 2026"` y su enlace es el del texto oficial; ninguna fuente contiene "ConsultorSalud" ni `consultorsalud.com`.)
 
 ### Guía de reclamo
 
@@ -88,7 +88,7 @@ Se aplica la primera fila que se cumple, de arriba abajo:
 - RF-18: CUANDO el nivel es `vital` (8 o 24 horas), EL SISTEMA entrega como primer paso `"Acudir primero a urgencias."` y después los tres pasos de RF-17 con su plazo (`"… en 8 horas, …"` o `"… en 24 horas, …"`).
 - RF-19: EL SISTEMA entrega siempre como `canales`, en este orden: `"Canales de atención de la EPS"` y `"Supersalud"`, sin teléfonos, correos, direcciones ni enlaces.
 - RF-20: EL SISTEMA entrega siempre como `soportes` un solo elemento: `"Número de radicado del reclamo ante la EPS"`.
-- RF-21: EL SISTEMA entrega siempre, en todos los niveles, como `nota` el texto `"Si hay riesgo para la vida o la integridad, acudir primero a urgencias, sin esperar el plazo del reclamo. Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, 24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."`, para que una guía pedida sin datos de la situación no oculte la indicación de urgencias ni los plazos más cortos. En nivel vital se mantiene además el paso de urgencias de RF-18.
+- RF-21: EL SISTEMA entrega siempre, en todos los niveles, como `nota` el texto `"Si hay riesgo para la vida o la integridad, acudir primero a urgencias, sin esperar el plazo del reclamo. Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, 24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. Los plazos se cuentan en horas corridas (incluye noches y fines de semana) desde que radicas el reclamo. Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es inminente o si la persona afectada pertenece a una población vulnerable, por ejemplo, si es menor de edad, gestante, adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo. En menores de edad, cuentan siempre como riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."`, para que una guía pedida sin datos de la situación no oculte la indicación de urgencias ni los plazos más cortos. En nivel vital se mantiene además el paso de urgencias de RF-18. (Modificado el 4 de diciembre de 2026: la tercera frase sale de R-5, literal; la cuarta, de R-1; la quinta, de R-2. Las dos primeras frases no cambian.)
 - RF-22: EL SISTEMA entrega siempre como `aviso` el texto `"La clasificación es una aproximación: la clasificación final la hace la EPS o Supersalud. Esta guía orienta y no es consejo médico ni asesoría legal."`
 - RF-23: EL SISTEMA entrega siempre como `fuentes` de la guía F-2023 y F-2026, en ese orden, porque la `nota` menciona los plazos de las dos circulares.
 
@@ -131,6 +131,9 @@ Se aplica la primera fila que se cumple, de arriba abajo:
 - Guía con el motivo dado como texto `"102"` o como motivo específico → error del dominio (RF-16).
 - La etiqueta del motivo `102` contiene "medicamentos": RF-24 no aplica al prefijo del motivo.
 - Clasificación `simple`, `priorizado` o vital de 24 horas → `fuentes` solo F-2023; vital de 8 horas → F-2023 y F-2026 (RF-9). La guía siempre trae las dos (RF-23).
+- Menor de edad con cáncer (u otra de las enfermedades de la quinta frase de la nota) para quien no se marca `riesgo_vital` → `priorizado`, 48 horas: la tabla solo usa los seis datos declarados; la `nota` informa que ese caso cuenta como riesgo vital. Con `riesgo_vital` marcado → `vital`, 8 horas (RF-1, RF-21).
+- Riesgo para la integridad que no es inminente, sin ninguna de las cinco condiciones → `simple`, 72 horas: la situación no tiene un dato para ese riesgo; la `nota` informa que puede ser priorizado (RF-4, RF-21).
+- La `nota` nueva cumple RF-24 y RF-25 en las 64 combinaciones: no tiene palabras prohibidas ni números distintos de 72, 48, 24 y 8 (por eso no cita años, leyes ni números de circular).
 
 ## Fuera de alcance
 
@@ -138,10 +141,11 @@ Se aplica la primera fila que se cumple, de arriba abajo:
 - La herramienta `guia_reclamo` del chat, la extracción de la situación desde el texto del usuario y la traducción del código del motivo al motivo del dominio (007).
 - Preguntas de opción múltiple, plan con fechas y cálculo de la fecha y hora de vencimiento del plazo (010).
 - Teléfonos, correos, direcciones, sitios web o formularios de Supersalud o de las EPS; soportes distintos del número de radicado (D-7).
-- Desde cuándo corre el plazo y si son horas calendario o hábiles (no está documentado).
+- Un dato propio en la situación para el riesgo no inminente para la integridad o para las enfermedades de menores que cuentan como riesgo vital: los niveles y los plazos no cambian y la `nota` los informa (R-1, R-2).
+- Reclamos de gran impacto (también priorizados según la Circular Externa 2023151000000010-5, R-1): no tienen dato en la situación ni frase en la `nota`.
 - Qué hacer si la EPS responde pero la respuesta no satisface, tutela, derecho de petición u otras acciones legales; cualquier orientación médica.
 - Pasos, canales o plazos distintos según el motivo o según la EPS.
-- Normas distintas de las dos circulares.
+- Normas distintas de las dos circulares en `fuentes`: el concepto de Supersalud 1323481 de 2023 (R-5) y la Ley 1098 de 2006 (R-2) sustentan la revisión, pero la guía no los cita.
 
 ## Criterios de finalización
 
@@ -158,8 +162,12 @@ Se aplica la primera fila que se cumple, de arriba abajo:
   - Para las 64 combinaciones: la `nota` empieza con `"Si hay riesgo para la vida o la integridad, acudir primero a urgencias, sin esperar el plazo del reclamo. "` (RF-21), y en nivel vital el primer paso sigue siendo `"Acudir primero a urgencias."` (RF-18).
 - Ninguna regla de esta spec importa módulos de `app/http/`, `app/infrastructure/`, `app/application/` ni LangChain (verificable con una prueba o con búsqueda en el código).
 - `uv run ruff check .` y `uv run ruff format --check .` sin errores; las pruebas de 001 a 005 siguen en verde.
-- La "Revisión pendiente" queda resuelta por Juan José (anotada abajo con fecha) o, si no, `MEMORY.md` anota exactamente: `R-1 a R-5 de la spec 006 pendientes (Juan José): no desplegar POST /chat con guia_reclamo hasta resolverlas`.
+- La revisión de las circulares quedó resuelta por Juan José el 4 de diciembre de 2026 (R-1 a R-5, abajo); `MEMORY.md` ya no tiene la línea de R-1 a R-5 y el despliegue de la clave en Render solo espera a la spec 008.
 - La tabla "Dominio" de `docs/proyecto/arquitectura.md` ya no marca `clasificar_riesgo` ni `guia_reclamo` como "(planeado)".
+- Cambio del 4 de diciembre de 2026:
+  - Pruebas con la `nota` de RF-21 y el nombre y el enlace de F-2026 de "Definiciones" carácter por carácter, en las pruebas de esta spec y en las de la spec 007 que los copian (fuentes del chat, RF-31 de 007).
+  - Ningún archivo de `app/`, `tests/`, `docs/` ni `.claude/skills/` contiene "ConsultorSalud" ni `consultorsalud.com` (búsqueda sin distinguir mayúsculas).
+  - `docs/proyecto/arquitectura.md` (sección "Riesgo y plazos"), `docs/proyecto/resumen.md` y la skill `reglas-de-datos` no dicen que la tabla de riesgo esté pendiente de revisión, dicen "menor de edad" (no "niño") para el plazo de 8 horas y `resumen.md` enlaza F-2026 con el enlace oficial.
 
 ## Dudas abiertas
 
@@ -168,22 +176,27 @@ Ninguna bloquea el plan ni la implementación. Andrés pidió hacer la spec sin 
 ### Aclaraciones aplicadas (4 de diciembre de 2026, modo autónomo, opción recomendada)
 
 - A-1. La `nota` empieza siempre con la indicación de urgencias, también fuera del nivel vital; el paso de urgencias del nivel vital se mantiene. RF-18, RF-21.
-- A-2. `riesgo_vital` = riesgo para la vida o la integridad (lectura más amplia, hasta revisar la circular). Definiciones, R-3.
+- A-2. `riesgo_vital` = riesgo para la vida o la integridad (lectura más amplia, hasta revisar la circular; confirmada en R-3). Definiciones, R-3.
 - A-3. La `nota` aclara que el nivel priorizado aplica "sin riesgo vital". RF-21.
 - A-4. Las frases de RF-12 dicen "para ese nivel, el plazo de la EPS para resolverlo es de <n> horas", porque el nivel es una aproximación. RF-12, RF-13.
 - A-5. Situación `None` o que no sea del dominio → error; la guía exige motivo (admite `null`) y situación. RF-6a, RF-11, RF-11a.
 - A-6. Depende también de 003 (el motivo general del dominio lo entrega la ACL).
 - A-7. Texto exacto para `MEMORY.md` si la revisión de Juan José no llega antes de cerrar.
 
-### Revisión pendiente (Juan José, con Gerson, antes de publicar la guía en el chat)
+### Revisión de las circulares (resuelta por Juan José el 4 de diciembre de 2026)
 
-`docs/proyecto/arquitectura.md` exige revisar la tabla contra el texto de las circulares antes de publicar. Un cambio que salga de esta revisión entra por `/sdd-change`.
+`docs/proyecto/arquitectura.md` exigía revisar la tabla contra el texto de las circulares antes de publicar. Juan José revisó los textos oficiales el 4 de diciembre de 2026 y el cambio entra por `/sdd-change`: los niveles, los plazos y la condición `menor_de_edad` no cambian; cambian la `nota` (RF-21) y F-2026 (Definiciones, RF-10).
 
-- R-1. Fila 3 (nivel priorizado): es una interpretación de "poblaciones vulnerables" de la Circular Externa 2023151000000010-5; falta confirmar que las cinco condiciones (menor de edad, gestante, adulto mayor, discapacidad, alto costo) son las de la circular y que no falta ninguna.
-- R-2. Fila 1 (8 horas): `arquitectura.md` dice "menor de edad"; `resumen.md` y la skill `reglas-de-datos` dicen "niño". La spec sigue a `arquitectura.md` (menores de 18 años). El enlace de la reseña menciona "adolescentes", pero el texto oficial no está en el repositorio.
-- R-3. Riesgo vital: `arquitectura.md` dice "riesgo para la vida"; la skill `reglas-de-datos` agrega "o la integridad". Hasta revisar la circular, la spec usa la lectura más amplia (vida o integridad) en la definición y en la `nota`.
-- R-4. Enlace de la Circular Externa 2026151000000007-5: el repositorio solo tiene una reseña de ConsultorSalud; si se documenta el enlace oficial (normograma de Supersalud), reemplaza a F-2026 y su nombre pierde "(reseña de ConsultorSalud)".
-- R-5. Desde cuándo corre el plazo y si son horas calendario o hábiles: no se dice nada hasta que esté documentado.
+- R-1. Fila 3 (nivel priorizado): era una interpretación de "poblaciones vulnerables" de la Circular Externa 2023151000000010-5; faltaba confirmar que las cinco condiciones (menor de edad, gestante, adulto mayor, discapacidad, alto costo) son las de la circular y que no falta ninguna.
+  - **Resuelta (4 de diciembre de 2026).** La circular define el reclamo priorizado como el que "involucra algún riesgo para la integridad de las personas o que afecte a poblaciones vulnerables" (también los de gran impacto), con máximo 48 horas, y no enumera las poblaciones vulnerables. Se mantienen las cinco condiciones en la tabla; la `nota` las presenta como ejemplos de poblaciones vulnerables y agrega que también es priorizado el riesgo para la integridad que no es inminente. RF-21, casos límite, fuera de alcance.
+- R-2. Fila 1 (8 horas): `arquitectura.md` dice "menor de edad"; `resumen.md` y la skill `reglas-de-datos` dicen "niño".
+  - **Resuelta (4 de diciembre de 2026).** La Circular Externa 2026151000000007-5 habla de "niños, niñas y adolescentes", que en Colombia son todos los menores de 18 años (Ley 1098 de 2006). `arquitectura.md` tiene razón ("menor de edad"); "niño" se corrige en `resumen.md` y en la skill `reglas-de-datos`. Para menores, la circular cuenta siempre como riesgo vital las cohortes de trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH (lista no exhaustiva); la `nota` lo agrega. Definiciones, RF-21.
+- R-3. Riesgo vital: `arquitectura.md` dice "riesgo para la vida"; la skill `reglas-de-datos` agrega "o la integridad".
+  - **Resuelta (4 de diciembre de 2026).** Confirmado: "riesgo inminente para la vida o para la integridad" (incluye perder un miembro u órgano o dolor extremo). La lectura amplia de la spec es correcta; no cambia la clasificación. Definiciones.
+- R-4. Enlace de la Circular Externa 2026151000000007-5: el repositorio solo tenía una reseña de ConsultorSalud.
+  - **Resuelta (4 de diciembre de 2026).** F-2026 pasa a llamarse `"Circular Externa 2026151000000007-5 de 2026"` (sin "reseña de ConsultorSalud") con el enlace del Diario Oficial No. 53.517 (9 de junio de 2026): `https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf`. Definiciones, RF-10, D-8.
+- R-5. Desde cuándo corre el plazo y si son horas calendario o hábiles.
+  - **Resuelta (4 de diciembre de 2026).** Horas corridas, no hábiles (concepto de Supersalud 1323481 de 2023: "horas de corrido y no como horas hábiles"), contadas desde la radicación (así lo dicen expresamente para 72 horas y para las 8 horas de menores). La `nota` agrega literal: "Los plazos se cuentan en horas corridas (incluye noches y fines de semana) desde que radicas el reclamo." Definiciones, RF-21.
 
 ### Decisiones tomadas sin consulta (revisar)
 
@@ -192,9 +205,9 @@ Ninguna bloquea el plan ni la implementación. Andrés pidió hacer la spec sin 
 - D-3. Combinaciones. (a) Gana la primera fila de la tabla, es decir el plazo más corto; las 8 horas solo aplican a menores de edad en riesgo vital, no a gestantes ni a otros grupos (elegida: lo documentado de la circular de 2026 solo habla de menores en riesgo vital); (b) acumular condiciones para acortar el plazo (no está documentado). RF-1 a RF-3.
 - D-4. Contradicciones (`menor_de_edad` y `adulto_mayor`). (a) Se aplica la tabla sin rechazar (elegida: el dominio no puede verificar lo declarado y un error dejaría al chat sin guía); (b) error del dominio. RF-7.
 - D-5. Motivo como entidad del dominio. (a) El motivo general del dominio (código, etiqueta, texto oficial) (elegida: las etiquetas viven en la ACL y el dominio no debe conocerlas por código); (b) el código como texto, que obligaría al dominio a leer el catálogo; (c) aceptar también motivos específicos (no pedido). RF-13, RF-16.
-- D-6. Redacción. (a) Pasos en infinitivo y frases impersonales (elegida: no obliga a elegir entre "tú" y "usted"; Gemini redacta la respuesta final); (b) segunda persona. El paso "Acudir primero a urgencias." solo va en nivel vital, como piden las reglas del agente de `arquitectura.md`. RF-12, RF-17, RF-18.
+- D-6. Redacción. (a) Pasos en infinitivo y frases impersonales (elegida: no obliga a elegir entre "tú" y "usted"; Gemini redacta la respuesta final); (b) segunda persona. El paso "Acudir primero a urgencias." solo va en nivel vital, como piden las reglas del agente de `arquitectura.md`. Excepción (4 de diciembre de 2026): la frase de R-5 en la `nota` va en segunda persona ("desde que radicas el reclamo") porque Juan José la dio literal. RF-12, RF-17, RF-18, RF-21.
 - D-7. Canales y soportes. (a) Solo lo documentado: la EPS y Supersalud como canales, el número de radicado como soporte, sin teléfonos, sitios ni formularios (elegida: `arquitectura.md` pide "canales y soportes", pero el repositorio no documenta ninguno concreto); (b) omitir los campos `canales` y `soportes` (se aparta de `arquitectura.md`); (c) agregar contactos sin fuente (prohibido). RF-19, RF-20, RF-25.
-- D-8. Enlace de la circular de 2026. (a) El enlace literal de `resumen.md` con el nombre marcado "(reseña de ConsultorSalud)" (elegida: no se inventan enlaces y no se presenta una reseña como texto oficial); (b) sin enlace para esa circular; (c) buscar el enlace oficial (no está en el repositorio). RF-10, R-4.
+- D-8. Enlace de la circular de 2026. (a) El enlace literal de `resumen.md` con el nombre marcado "(reseña de ConsultorSalud)" (elegida: no se inventan enlaces y no se presenta una reseña como texto oficial); (b) sin enlace para esa circular; (c) buscar el enlace oficial (no está en el repositorio). RF-10, R-4. **Reemplazada por R-4 (4 de diciembre de 2026):** F-2026 usa el texto oficial.
 - D-9. Nota con la tabla completa. (a) Toda guía trae la misma nota con los cuatro plazos y las condiciones de "priorizado" (elegida: si el chat pide la guía sin conocer la situación, la persona ve que podría tener un plazo más corto); (b) solo el plazo calculado. Por eso la guía siempre cita las dos circulares. RF-21, RF-23.
 - D-10. Sin semestre. (a) Los plazos son normativos, no estadísticas: llevan su circular como fuente en lugar de semestre (elegida); (b) agregar un semestre sin sentido para la guía. Nota para 007 y 008.
 - D-11. Aviso fijo. (a) Un aviso constante en toda guía con la aproximación y "no es consejo médico ni asesoría legal", tomado de `arquitectura.md` y `resumen.md` (elegida); (b) dejar el aviso al prompt del chat (no sería verificable en el dominio). RF-22.
@@ -205,3 +218,4 @@ Ninguna bloquea el plan ni la implementación. Andrés pidió hacer la spec sin 
 - `app/domain/metadatos.py` ya tiene una entidad `Fuente` (nombre y licencia); la fuente normativa (nombre y enlace) necesita otro nombre o un módulo propio para no confundirlas.
 - Para 007: la herramienta traduce el código del motivo a `Motivo` con el repositorio y arma la situación con los datos que el usuario dijo; si no los dijo, quedan en "no" y la `nota` muestra los plazos más cortos. La guía no tiene semestre (D-10): la regla de 008 "siempre dice el semestre" no aplica a respuestas que solo usan `guia_reclamo`; los números 72, 48, 24 y 8 y los de las circulares vienen en el resultado de la herramienta, así que la guarda de cifras de 008 los encuentra.
 - La fila "`guia_reclamo(motivo, situacion)` (planeado)" de la tabla "Dominio" de `arquitectura.md` se actualiza al cerrar la spec (quitar "planeado").
+- Cambio del 4 de diciembre de 2026 (R-1 a R-5): solo cambian los textos de `NOTA` y de la fuente de 2026 y las pruebas que los copian (006 y 007); `_nivel_y_plazo`, los pasos, el aviso y el contrato HTTP no cambian. La `nota` es más larga (unos 800 caracteres): RF-28a de 007 ya admite respuestas de más de 1.000 caracteres.
