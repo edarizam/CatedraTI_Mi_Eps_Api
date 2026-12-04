@@ -152,7 +152,7 @@ Descripciones de la situación:
 
 | Dato | Descripción |
 | --- | --- |
-| `riesgo_vital` | `"La situación pone en riesgo la vida o la integridad."` |
+| `riesgo_vital` | Texto de RF-26a de la spec (cambiado el 4 de diciembre de 2026; lo implementa T7 de `specs/006-guia-reclamo/tasks.md`). Antes: `"La situación pone en riesgo la vida o la integridad."` |
 | `menor_de_edad` | `"La persona afectada es menor de edad."` |
 | `gestante` | `"La persona afectada está en embarazo."` |
 | `adulto_mayor` | `"La persona afectada es adulta mayor."` |

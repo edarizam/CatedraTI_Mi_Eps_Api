@@ -108,6 +108,7 @@ Todas aceptan `semestre` opcional; si no se da, el servicio usa el último dispo
 - RF-24: CUANDO el modelo llama `ranking(semestre)`, EL SISTEMA devuelve el `ranking` y el `semestre` de `ServicioPanorama.medellin(semestre)`.
 - RF-25: CUANDO el modelo llama `motivos(eps, semestre)` con una EPS, EL SISTEMA devuelve `motivos` y `motivosEspecificos` de `ServicioFicha.obtener(eps, semestre)`; CUANDO la llama sin EPS, devuelve los `motivos` de `ServicioPanorama.medellin(semestre)`.
 - RF-26: CUANDO el modelo llama `guia_reclamo` con los seis datos de la situación (`riesgo_vital`, `menor_de_edad`, `gestante`, `adulto_mayor`, `discapacidad`, `alto_costo`; "no" el que no se indique), EL SISTEMA devuelve el resultado de `guia_reclamo(None, situacion)` de la spec 006; la herramienta no recibe motivo (A-3).
+- RF-26a: EL SISTEMA describe al modelo el dato `riesgo_vital` de la herramienta `guia_reclamo` con exactamente este texto: `"La situación pone en riesgo inminente la vida o la integridad (incluye perder un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."`; las descripciones de los otros cinco datos no cambian. (Nuevo el 4 de diciembre de 2026, A-9; sigue la definición de `riesgo_vital` y la quinta frase de la `nota` de la spec 006, R-2 y R-3.)
 - RF-27: EL SISTEMA entrega al modelo como resultado de cada herramienta los valores y textos del servicio tal cual (mismos números y mismos textos formateados) junto con el semestre que usó el servicio, sin las series mensuales (`series`, `serie`) ni `semestresDisponibles`.
 
 ### Respuesta
@@ -116,7 +117,7 @@ Todas aceptan `semestre` opcional; si no se da, el servicio usa el último dispo
 - RF-28a: EL SISTEMA no recorta `respuesta`: sale completa aunque pase de 1.000 caracteres (con la nota y el aviso de la guía es frecuente). Depende del front: al reenviar el historial, el front envía los últimos 12 mensajes y recorta cada texto, de los dos roles, a 1.000 caracteres (`mensajesParaEnviar` en `src/lib/chat-vista.ts` de `CatedraTI_Mi_Eps_Web`, verificado en main); si llega un texto de más de 1.000, el back sigue respondiendo 400 (RF-6).
 - RF-29: CUANDO `generadoPor` es `"ia"`, EL SISTEMA entrega en `fuentes`, para las herramientas distintas de `guia_reclamo`, un elemento por cada par distinto (herramienta, semestre) de las llamadas exitosas, en el orden de su primera aparición, con `herramienta` igual al identificador de la herramienta (`"panorama_medellin"`, `"comparar_eps"`, `"ficha_eps"`, `"ranking"` o `"motivos"`; el front lo traduce, A-2) y `semestre` igual al código que usó el servicio (`"2026-S1"`); una respuesta sin llamadas exitosas lleva `fuentes` `[]`. Ejemplo: `ranking` sin semestre → `{"herramienta": "ranking", "semestre": "2026-S1"}`.
 - RF-30: CUANDO `generadoPor` es `"ia"` y el turno tuvo una llamada exitosa a `guia_reclamo`, EL SISTEMA quita del texto del modelo toda copia exacta de la `nota` y del `aviso` de la guía, quita los espacios al inicio y al final, y agrega al final `"\n\n" + nota + "\n\n" + aviso`; si no queda texto del modelo, `respuesta` es `nota + "\n\n" + aviso` y `generadoPor` sigue siendo `"ia"`. Las paráfrasis de la nota o del aviso no se detectan ni se quitan.
-- RF-31: CUANDO `generadoPor` es `"ia"` y el turno tuvo una llamada exitosa a `guia_reclamo`, EL SISTEMA incluye en `fuentes`, una sola vez y en la posición de la primera llamada exitosa a `guia_reclamo` respecto de los elementos de RF-29, dos elementos `{"herramienta": "guia_reclamo", "semestre": <nombre de la circular>}`: primero `"Circular Externa 2023151000000010-5 de 2023"` y después `"Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)"`.
+- RF-31: CUANDO `generadoPor` es `"ia"` y el turno tuvo una llamada exitosa a `guia_reclamo`, EL SISTEMA incluye en `fuentes`, una sola vez y en la posición de la primera llamada exitosa a `guia_reclamo` respecto de los elementos de RF-29, dos elementos `{"herramienta": "guia_reclamo", "semestre": <nombre de la circular>}`: primero `"Circular Externa 2023151000000010-5 de 2023"` y después `"Circular Externa 2026151000000007-5 de 2026"` (nombre de F-2026 cambiado el 4 de diciembre de 2026 por R-4 de la spec 006).
 - RF-32: CUANDO `generadoPor` es `"ia"` y la última llamada exitosa del turno entre `ficha_eps` y `comparar_eps` fue `ficha_eps`, EL SISTEMA entrega `accion` `{"tipo": "ver-ficha", "eps": [<eps>], "texto": "Ver la ficha de <nombre>"}`; si fue `comparar_eps`, entrega `{"tipo": "comparar", "eps": <eps en el orden pedido>, "texto": "Comparar <nombres> en el panel"}` con los nombres unidos por `", "` y el último por `" y "` (con una sola EPS: `"Ver <nombre> en el panel"`); si no hubo ninguna de las dos, `accion` es `null`.
 - RF-33: CUANDO responde el respaldo, EL SISTEMA entrega `respuesta` `"Ahora no puedo responder tu pregunta. Puedes ver las cifras de Medellín y de cada EPS en el panel o intentar de nuevo más tarde. Si hay riesgo para la vida o la integridad, acude primero a urgencias."`, `fuentes` `[]`, `accion` `null`, `generadoPor` `"respaldo"` y `sugerencias` las tres preguntas fijas: `"¿Qué EPS tiene la tasa de reclamos más alta en Medellín?"`, `"¿Qué hago si me niegan un medicamento?"` y `"¿En qué se concentran los reclamos de Savia Salud?"`, en ese orden.
 - RF-34: CUANDO `generadoPor` es `"ia"`, EL SISTEMA arma la lista de candidatas así: por cada herramienta con al menos una llamada exitosa, en el orden de su primera llamada exitosa y una sola vez por herramienta, sus dos preguntas de la tabla "Banco de sugerencias" en su orden; después, las cuatro preguntas generales G-1 a G-4 en su orden.
@@ -219,7 +220,7 @@ Preguntas generales: G-1 `"¿Qué EPS tiene la tasa de reclamos más alta en Med
 
 ## Condiciones de despliegue (no bloquean la implementación)
 
-- C-1. Mientras R-1 a R-5 de la spec 006 sigan abiertas, el servicio de Render no tiene `GOOGLE_API_KEY` (A-6). `POST /api/v1/chat` sí se despliega y solo responde el respaldo; se verifica igual que C-2.
+- C-1. Mientras R-1 a R-5 de la spec 006 sigan abiertas, el servicio de Render no tiene `GOOGLE_API_KEY` (A-6). `POST /api/v1/chat` sí se despliega y solo responde el respaldo; se verifica igual que C-2. **Cumplida el 4 de diciembre de 2026:** Juan José resolvió R-1 a R-5; la clave solo espera a C-2.
 - C-2. Hasta fusionar la spec 008, el servicio de Render no tiene `GOOGLE_API_KEY` (A-1). Se verifica así: en el panel de Render la variable no existe, y `POST /api/v1/chat` en producción con `{"mensajes": [{"rol": "usuario", "texto": "Hola"}]}` responde 200 con `generadoPor` `"respaldo"`.
 - C-3. En Render no se definen `LANGCHAIN_TRACING_V2` ni `LANGSMITH_TRACING` (RNF-5).
 
@@ -233,6 +234,7 @@ Preguntas generales: G-1 `"¿Qué EPS tiene la tasa de reclamos más alta en Med
   - Argumentos inválidos de cada herramienta → mensaje de error sin cifras (RF-19).
   - Con `epsSeleccionadas` `["savia", "sura"]`, el modelo falso recibe la línea de contexto antes de los mensajes y los mensajes en su orden y sin cambios (RF-16).
   - `fuentes[].herramienta` con el identificador de cada una de las seis herramientas (RF-29), fuentes de la guía con los dos nombres exactos de circular (RF-31) y `accion` con los textos exactos (RF-32).
+  - Descripción de `riesgo_vital` en el esquema de `guia_reclamo` igual, carácter por carácter, al texto de RF-26a, y las de los otros cinco datos sin cambios (RF-26a).
   - `sugerencias` de cada fila del "Banco de sugerencias", con `<nombre>` reemplazado, y los casos de sugerencias de "Casos límite" (RF-34 a RF-34b).
   - Respaldo carácter por carácter (RF-33).
   - Con `caplog` en `DEBUG`, en turnos `"ia"`, respaldo por error y respaldo por tiempo, el log no contiene el texto de los mensajes, la `respuesta` ni los datos de la situación (RF-36).
@@ -246,7 +248,7 @@ Preguntas generales: G-1 `"¿Qué EPS tiene la tasa de reclamos más alta en Med
 
 ## Dudas abiertas
 
-Ninguna. Condiciones de despliegue abiertas: C-1 (R-1 a R-5 de 006) y C-2 (sin clave hasta 008); las dos se cumplen desplegando sin `GOOGLE_API_KEY`.
+Ninguna. Condición de despliegue abierta: C-2 (sin clave hasta 008), que se cumple desplegando sin `GOOGLE_API_KEY`. C-1 quedó cumplida el 4 de diciembre de 2026 (R-1 a R-5 de 006 resueltas).
 
 ### Aclaraciones aplicadas (Juan José, 4 de diciembre de 2026)
 
@@ -258,6 +260,7 @@ Ninguna. Condiciones de despliegue abiertas: C-1 (R-1 a R-5 de 006) y C-2 (sin c
 - A-6. "Desplegar sin clave" (recomendada): mientras R-1 a R-5 sigan abiertas, se despliega sin `GOOGLE_API_KEY` y el chat solo responde el respaldo. Sustituye la regla anterior de no desplegar `POST /chat` con `guia_reclamo`; `arquitectura.md` se actualiza en esta spec. C-1.
 - A-7. "Texto nuevo" (recomendada) del respaldo: "… en el panel o intentar de nuevo más tarde. …"; mantiene las 3 sugerencias fijas. RF-33.
 - A-8. Correcciones del revisor (opción recomendada en todas): RF-30 y RF-31 solo con `"ia"`; la guía queda fuera de RF-29 y sus dos fuentes van una sola vez en la posición de su primera llamada; se quitan las copias exactas de la nota y el aviso (RF-30); los errores de herramientas tienen textos fijos y reglas para `null`, argumentos de más y `""` (RF-19 a RF-19b); JSON mal formado sin `errores` (RF-12); herramienta inexistente registrada como `error-modelo` (RF-36); el historial no envía textos vacíos (RF-16); sin clave no se construye el cliente y las pruebas no leen `.env` (RF-14, RNF-2).
+- A-9. (4 de diciembre de 2026, Juan José, P-1 del cambio R-1 a R-5 de la spec 006) "Corregirlo ahora": la descripción de `riesgo_vital` para el modelo agrega "inminente" y las cohortes de menores, para que el modelo marque riesgo vital como lo define la spec 006 y no marque como vital un riesgo no inminente. El cambio entra por `/sdd-change` de 006 y lo implementan el plan y las tareas de 006 (sección 9 del plan, tarea T7). RF-26a.
 
 ### Decisiones tomadas (revisar al aprobar)
 

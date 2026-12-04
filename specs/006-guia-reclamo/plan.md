@@ -2,6 +2,8 @@
 
 Spec: `specs/006-guia-reclamo/spec.md` (aprobada en modo autónomo por delegación de Andrés). Skills: `sdd` siempre; `reglas-de-datos` en T1 a T3. No se usan `api-fastapi` ni `agente-chat`: no hay endpoint ni chat en esta spec.
 
+**Cambio del 4 de diciembre de 2026 (R-1 a R-5 resueltas por Juan José):** ver la sección 9, que manda sobre los textos de la sección 4. Tareas T5 a T9.
+
 ## 1. Resumen
 
 Un módulo nuevo y puro, `app/domain/guia.py`, con la situación (seis datos de sí o no), la fuente normativa, `clasificar_riesgo` (tabla de cuatro filas, plazo y fuentes) y `guia_reclamo` (texto, pasos, canales, soportes, nota, aviso y fuentes con textos fijos). Las pruebas están en `tests/domain/test_guia.py` y la prueba de pureza del dominio suma el módulo. Al final, `docs/proyecto/arquitectura.md` deja de marcar las dos funciones como planeadas. No cambian el contrato, el puerto ni las dependencias.
@@ -15,7 +17,7 @@ Un módulo nuevo y puro, `app/domain/guia.py`, con la situación (seis datos de 
 | `tests/domain/test_pureza_dominio.py` | modificar | Suma `guia.py` a la lista de módulos y prueba que no usa fecha ni hora | RNF-1 |
 | `docs/proyecto/arquitectura.md` | modificar (T4) | Quitar "(planeado)" de las dos funciones y remitir a la spec | Criterio de finalización |
 
-`MEMORY.md` lo actualiza el orquestador al cerrar la spec. Si Juan José no ha resuelto R-1 a R-5, anota exactamente: `R-1 a R-5 de la spec 006 pendientes (Juan José): no desplegar POST /chat con guia_reclamo hasta resolverlas`.
+`MEMORY.md` lo actualiza el orquestador al cerrar la spec. Si Juan José no ha resuelto R-1 a R-5, anota exactamente: `R-1 a R-5 de la spec 006 pendientes (Juan José): no desplegar POST /chat con guia_reclamo hasta resolverlas`. (Resueltas el 4 de diciembre de 2026: el orquestador borra esa línea; ver sección 9.)
 
 ## 3. Interfaces
 
@@ -72,6 +74,8 @@ def guia_reclamo(motivo: Motivo | None, situacion: Situacion) -> GuiaReclamo
 ```
 
 ## 4. Código de referencia (copiar tal cual en T1 y T2)
+
+Textos originales de T1 y T2. `CIRCULAR_2026` y `NOTA` cambian el 4 de diciembre de 2026: los vigentes están en la sección 9.
 
 ### 4.1 `app/domain/guia.py`: parte de T1
 
@@ -298,5 +302,103 @@ No hay nada que verificar con Chrome DevTools: no hay endpoint ni front en esta 
 
 - **Textos largos en las pruebas (E501).** Se escriben con concatenación implícita entre paréntesis; el texto resultante debe ser idéntico. Si falla una igualdad de texto, se compara carácter por carácter con la spec antes de tocar nada.
 - **Prueba de las 64 combinaciones tautológica.** La función esperada de la prueba replica la tabla; el conteo por plazo (16, 16, 31, 1) la contrasta de forma independiente.
-- **Revisión de Juan José (R-1 a R-5).** Si cambia la tabla, el cambio entra por `/sdd-change` y cambian `_nivel_y_plazo`, `NOTA` y sus pruebas. Se nota en `MEMORY.md` (texto del criterio de finalización).
+- **Revisión de Juan José (R-1 a R-5).** Si cambia la tabla, el cambio entra por `/sdd-change` y cambian `_nivel_y_plazo`, `NOTA` y sus pruebas. Se nota en `MEMORY.md` (texto del criterio de finalización). Resuelta el 4 de diciembre de 2026 sin cambiar la tabla: sección 9.
 - **`ruff format` reacomoda las cadenas partidas.** VERIFICAR corre `ruff format .` antes del chequeo; las cadenas no cambian de contenido.
+
+## 9. Cambio del 4 de diciembre de 2026 (R-1 a R-5, `/sdd-change`)
+
+### 9.1 Resumen
+
+Juan José resolvió R-1 a R-5. Cambian solo textos: la fuente F-2026 (nombre y enlace oficial), la `nota` de la guía y la descripción de `riesgo_vital` que el chat le da al modelo (RF-26a de la spec 007, A-9). La tabla de riesgo, los niveles, los plazos, los pasos, el aviso, las firmas y el contrato HTTP no cambian. Los documentos dejan de decir que la tabla está pendiente de revisión y dicen "menor de edad" en lugar de "niño".
+
+Skills: `sdd` en todas las tareas; `reglas-de-datos` en T5, T6 y T8; `agente-chat` en T7. No se usa `api-fastapi`.
+
+### 9.2 Archivos
+
+| Archivo | Acción | Única responsabilidad del cambio | RF | Tarea |
+| --- | --- | --- | --- | --- |
+| `app/domain/guia.py` | modificar | `CIRCULAR_2026` con nombre y enlace nuevos | RF-9, RF-10, RF-23 | T5 |
+| `tests/domain/test_guia.py` | modificar | Constante `F2026` con los valores nuevos | RF-9, RF-10, RF-23 | T5 |
+| `tests/application/test_respuesta_chat.py` | modificar | Constante `C26` con el nombre nuevo | RF-31 (007) | T5 |
+| `app/domain/guia.py` | modificar | `NOTA` nueva | RF-21, RF-24, RF-25 | T6 |
+| `tests/domain/test_guia.py` | modificar | Constante `NOTA` nueva (`URGENCIAS` no cambia) | RF-21 | T6 |
+| `app/application/herramientas_chat.py` | modificar | Descripción de `riesgo_vital` en `_DESCRIPCIONES_SITUACION` | RF-26a (007) | T7 |
+| `tests/application/test_herramientas_chat_args.py` | modificar | Prueba nueva `test_esquema_guia_descripciones` | RF-26a (007) | T7 |
+| `docs/proyecto/arquitectura.md`, `docs/proyecto/resumen.md`, `.claude/skills/reglas-de-datos/SKILL.md` | modificar | Quitar "pendiente de revisión", "niño" → "menor de edad", enlace oficial de F-2026 | Criterios de finalización | T8 |
+| (ninguno) | verificar | Suite, ruff, búsqueda de "consultorsalud", `openapi.json` sin cambios | Todos | T9 |
+
+Búsqueda hecha al planear: solo `tests/domain/test_guia.py` y `tests/application/test_respuesta_chat.py` copian el nombre de F-2026, y solo `tests/domain/test_guia.py` copia la `nota` (`test_respuesta_chat.py` usa `GUIA.nota`, calculada). Ninguna prueba compara hoy las descripciones de la situación. `openapi.json` no incluye las herramientas del chat. `MEMORY.md` (línea de R-1 a R-5 y la pendiente "Revisar la tabla de riesgo…") y la casilla de `tareas/juanjose.md` los edita el orquestador, no el implementador.
+
+### 9.3 Textos nuevos (literales; vienen de la spec)
+
+- F-2026: nombre `"Circular Externa 2026151000000007-5 de 2026"`; enlace `"https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"` (spec 006, Definiciones).
+- `NOTA`: texto de RF-21 de la spec 006.
+- Descripción de `riesgo_vital`: texto de RF-26a de la spec 007.
+
+Código partido para cumplir E501 (línea de 100), tal como lo copian las tareas:
+
+```python
+CIRCULAR_2026 = FuenteNormativa(
+    "Circular Externa 2026151000000007-5 de 2026",
+    (
+        "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/"
+        "CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"
+    ),
+)
+```
+
+```python
+NOTA = (
+    "Si hay riesgo para la vida o la integridad, acudir primero a urgencias, "
+    "sin esperar el plazo del reclamo. "
+    "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
+    "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
+    "Los plazos se cuentan en horas corridas (incluye noches y fines de semana) "
+    "desde que radicas el reclamo. "
+    "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+    "inminente o si la persona afectada pertenece a una población vulnerable, por "
+    "ejemplo, si es menor de edad, gestante, adulta mayor, tiene alguna discapacidad "
+    "o una enfermedad de alto costo. "
+    "En menores de edad, cuentan siempre como riesgo vital, entre otros, los "
+    "trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, "
+    "enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."
+)
+```
+
+```python
+    "riesgo_vital": (
+        "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+        "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+        "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+        "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+        "crónicas o VIH."
+    ),
+```
+
+### 9.4 Decisiones
+
+| Decisión | Alternativa descartada | Por qué |
+| --- | --- | --- |
+| La tarea de la descripción de `riesgo_vital` (RF-26a de 007) va en `tasks.md` de 006 | Abrir tareas nuevas en `tasks.md` de 007 | Es parte del mismo `/sdd-change` y del mismo pull request; un solo lugar para seguirlo. `plan.md` de 007 (3.2.1) remite a T7. |
+| Una tarea por texto (fuente, nota, descripción) | Un solo cambio con todo | Cada tarea deja la suite en verde por sí sola y el fallo, si lo hay, queda acotado. |
+| La prueba de T7 compara las seis descripciones | Solo la de `riesgo_vital` | RF-26a pide también que las otras cinco no cambien. |
+| Las pruebas siguen copiando los textos literales | Compararlas con las constantes | Decisión vigente del plan (sección 6). |
+| Sin pruebas nuevas en `test_guia.py` | Una prueba por frase nueva de la nota | `test_partes_fijas` compara la nota completa en las cuatro filas y las pruebas de T3 recorren las 64 combinaciones (RF-24, RF-25); los casos límite nuevos ya los cubren `test_tabla_de_riesgo` y `test_casos_limite`. |
+
+### 9.5 Pruebas
+
+| RF | Caso → esperado |
+| --- | --- |
+| RF-9, RF-10 | `test_fuentes_con_8_horas` con `F2026` nueva → `[F2023, F2026]`. |
+| RF-21, RF-23 | `test_partes_fijas` en las cuatro filas con `NOTA` nueva y `[F2023, F2026]` nuevas. |
+| RF-21 | `test_nota_empieza_con_urgencias` sigue en verde (las dos primeras frases no cambian). |
+| RF-24, RF-25 | `test_sin_palabras_prohibidas` y `test_sin_enlaces_correos_ni_numeros_extra` siguen en verde con la nota nueva. |
+| RF-31 (007) | Pruebas de `tests/application/test_respuesta_chat.py` que usan `C26` en verde con el nombre nuevo. |
+| RF-26a (007) | `test_esquema_guia_descripciones`: las seis descripciones del esquema de `guia_reclamo` iguales a los literales. |
+| Criterios | `git grep -n -i consultorsalud -- app tests docs .claude/skills` sin resultados; `openapi.json` sin cambios. |
+
+### 9.6 Riesgos
+
+- **Un carácter distinto en un texto largo.** Se nota porque la prueba falla con el valor esperado; el implementador compara carácter por carácter con la sección 9.3 y no cambia los valores esperados.
+- **`ruff format` junta o parte cadenas.** No cambia su contenido; VERIFICAR lo corre antes del chequeo.
+- **La nota es más larga (unos 830 caracteres).** RF-28a de 007 ya admite respuestas largas; no hay límite de tamaño en el dominio.

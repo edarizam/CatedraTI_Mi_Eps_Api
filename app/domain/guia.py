@@ -20,8 +20,11 @@ CIRCULAR_2023 = FuenteNormativa(
     ),
 )
 CIRCULAR_2026 = FuenteNormativa(
-    "Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)",
-    "https://consultorsalud.com/riesgo-vital-ninos-reclamos-adolescentes/",
+    "Circular Externa 2026151000000007-5 de 2026",
+    (
+        "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/"
+        "CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"
+    ),
 )
 PASO_URGENCIAS = "Acudir primero a urgencias."
 CANALES: tuple[str, ...] = ("Canales de atención de la EPS", "Supersalud")
@@ -31,8 +34,15 @@ NOTA = (
     "sin esperar el plazo del reclamo. "
     "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
     "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
-    "Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, "
-    "adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."
+    "Los plazos se cuentan en horas corridas (incluye noches y fines de semana) "
+    "desde que radicas el reclamo. "
+    "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+    "inminente o si la persona afectada pertenece a una población vulnerable, por "
+    "ejemplo, si es menor de edad, gestante, adulta mayor, tiene alguna discapacidad "
+    "o una enfermedad de alto costo. "
+    "En menores de edad, cuentan siempre como riesgo vital, entre otros, los "
+    "trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, "
+    "enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."
 )
 AVISO = (
     "La clasificación es una aproximación: la clasificación final la hace la EPS "
