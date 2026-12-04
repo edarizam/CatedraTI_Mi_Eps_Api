@@ -51,3 +51,112 @@ class ProblemaDto(Esquema):
     detail: str
     instance: str
     errores: list[ErrorCampoDto] | None = None
+
+
+class VariacionDto(Esquema):
+    porcentaje: float
+    texto: str
+    tendencia: Literal["sube", "baja", "estable"]
+
+
+class AlcanceDto(Esquema):
+    tipo: Literal["medellin", "comparacion"]
+    eps: list[str]
+
+
+class OpcionSemestreDto(Esquema):
+    codigo: str
+    etiqueta: str
+
+
+class IndicadorDto(Esquema):
+    serie_id: str
+    etiqueta: str
+    valor: float | None
+    texto: str
+    reclamos: int | None
+    reclamos_texto: str
+    afiliados: int
+    afiliados_texto: str
+    variacion: VariacionDto | None
+
+
+class PuestoRankingDto(Esquema):
+    eps_id: str
+    nombre: str
+    posicion: int | None
+    valor: float | None
+    texto: str
+    variacion: VariacionDto | None
+    elegida: bool
+
+
+class PuntoDto(Esquema):
+    periodo: str
+    etiqueta: str
+    semestre: str
+    valor: float | None
+    texto: str
+
+
+class SerieDto(Esquema):
+    serie_id: str
+    etiqueta: str
+    puntos: list[PuntoDto]
+
+
+class MotivoPrincipalDto(Esquema):
+    codigo: str
+    etiqueta: str
+    reclamos: int
+    reclamos_texto: str
+    porcentaje: float | None
+    porcentaje_texto: str
+
+
+class SerieMotivosDto(Esquema):
+    serie_id: str
+    etiqueta: str
+    principales: list[MotivoPrincipalDto]
+    nota: str | None
+
+
+class ClasificacionRiesgoDto(Esquema):
+    clasificacion: Literal["simple", "priorizado", "vital"]
+    etiqueta: str
+    reclamos: int | None
+    reclamos_texto: str
+    porcentaje: float | None
+    porcentaje_texto: str
+
+
+class SerieRiesgoDto(Esquema):
+    serie_id: str
+    etiqueta: str
+    clasificaciones: list[ClasificacionRiesgoDto]
+    nota: str | None
+
+
+class PanoramaDto(Esquema):
+    alcance: AlcanceDto
+    titulo: str
+    resumen: str
+    semestre: str
+    semestre_base: str | None
+    semestres_disponibles: list[OpcionSemestreDto]
+    indicadores: list[IndicadorDto]
+    ranking: list[PuestoRankingDto]
+    series: list[SerieDto]
+    motivos: list[SerieMotivosDto]
+    riesgo: list[SerieRiesgoDto]
+
+
+class MetaPanorama(Meta):
+    unidad: str
+
+
+class RespuestaPanorama(Esquema):
+    """Respuesta de GET /api/v1/panorama/medellin y /api/v1/panorama/comparacion."""
+
+    data: PanoramaDto
+    meta: MetaPanorama

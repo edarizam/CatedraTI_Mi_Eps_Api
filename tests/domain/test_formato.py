@@ -1,10 +1,13 @@
 from decimal import Decimal
 
+import pytest
+
 from app.domain.formato import (
     decimal_a_texto,
     formatear_conteo,
     formatear_decimal,
     formatear_entero,
+    formatear_porcentaje,
     formatear_tasa,
     redondear,
 )
@@ -74,3 +77,11 @@ def test_formatear_conteo():
 def test_formatear_tasa():
     assert formatear_tasa(None) == "sin dato"
     assert formatear_tasa(440.876) == "440,9"
+
+
+@pytest.mark.parametrize(
+    ("valor", "texto"),
+    [(71.5, "71,5 %"), (100.0, "100,0 %"), (0.0, "0,0 %"), (None, "sin dato")],
+)
+def test_formatear_porcentaje(valor, texto):
+    assert formatear_porcentaje(valor) == texto

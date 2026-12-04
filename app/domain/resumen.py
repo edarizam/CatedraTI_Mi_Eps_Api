@@ -13,8 +13,10 @@ _BANDA = Decimal("5.0")
 
 
 def resumen_medellin(
-    semestre: Semestre, tasa_medellin: float, variacion_medellin: Variacion | None
+    semestre: Semestre, tasa_medellin: float | None, variacion_medellin: Variacion | None
 ) -> str:
+    if tasa_medellin is None:  # RF-31b de 002
+        return f"No hay dato de las seis EPS juntas en el {semestre.nombre}."
     inicio = (
         f"En el {semestre.nombre}, las seis EPS juntas tuvieron "
         f"{formatear_decimal(tasa_medellin)} {_UNIDAD}"
@@ -40,8 +42,13 @@ def _frase_una_eps(nombre: str, tasa: float, tasa_medellin: float) -> str:
     return f"{nombre} está en línea con el total de Medellín."
 
 
+def _frase_sin_medellin(nombre: str, tasa: float, semestre: Semestre) -> str:
+    # RF-32b de 002: sin tasa de Medellín (None o 0) no se divide
+    return f"{nombre} tuvo {formatear_decimal(tasa)} {_UNIDAD} en el {semestre.nombre}."
+
+
 def resumen_comparacion(
-    semestre: Semestre, tasa_medellin: float, indicadores: Sequence[IndicadorEps]
+    semestre: Semestre, tasa_medellin: float | None, indicadores: Sequence[IndicadorEps]
 ) -> str:
     if not 1 <= len(indicadores) <= len(EPS_INCLUIDAS):
         raise ErrorDominio("La comparación necesita de 1 a 6 EPS.")
@@ -55,6 +62,8 @@ def resumen_comparacion(
         return f"No hay dato de las EPS elegidas en el {semestre.nombre}."
     if len(con_tasa) == 1:
         indicador, tasa = con_tasa[0]
+        if tasa_medellin is None or tasa_medellin == 0:
+            return _frase_sin_medellin(indicador.eps.nombre, tasa, semestre)
         return _frase_una_eps(indicador.eps.nombre, tasa, tasa_medellin)
     mayor, tasa_mayor = con_tasa[0]
     for indicador, tasa in con_tasa[1:]:

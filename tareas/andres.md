@@ -5,7 +5,7 @@
 - [x] **001-esqueleto-api** · Depende de: ninguna
   Proyecto con uv (Python 3.12), FastAPI y ruff. `app/config.py` con pydantic-settings (`GOOGLE_API_KEY`, `LLM_MODEL`, `CORS_ORIGIN`, `DATOS_DIR`). `GET /api/v1/salud` devuelve `{data: {estado, version}, meta}` donde `version` = `datosHasta` de `meta.json`. Errores `application/problem+json` (404, 400, 500) y 422 convertido en 400. CORS al origen configurado, GZip. `scripts/exportar_openapi.py` escribe `openapi.json`. Alias camelCase en todos los esquemas (cuidado: `tasa_10k` → `tasa10k`). Pruebas de salud, problema 404 y openapi al día.
 
-- [ ] **004-panorama** · Depende de: 002, 003
+- [x] **004-panorama** · Depende de: 002, 003
   `GET /api/v1/panorama/medellin?semestre=` y `GET /api/v1/panorama/comparacion?eps=a,b&semestre=` con **la misma forma**: `alcance`, `titulo`, `resumen`, `semestre`, `semestreBase`, `semestresDisponibles`, `indicadores` (valor + texto es-CO + variación {porcentaje, texto, tendencia}), `ranking`, `series` mensuales, `motivos` (top 5), `riesgo`, `meta.datosHasta`. Medellín con `Cache-Control: max-age=3600`. 400 si `eps` vacío o desconocido. Servicio en `application/` que usa el puerto `RepositorioDatos`; la ruta solo traduce.
 
 - [ ] **005-ficha-y-metadatos** · Depende de: 004

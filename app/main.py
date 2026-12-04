@@ -10,7 +10,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from app.config import Config
 from app.http.contrato import openapi_con_problemas
 from app.http.errores import registrar_errores
-from app.http.rutas import salud
+from app.http.rutas import panorama, salud
 from app.infrastructure.datos.errores import ErrorDatos
 from app.infrastructure.datos.repositorio_json import RepositorioJson
 
@@ -37,6 +37,7 @@ def crear_app(config: Config | None = None) -> FastAPI:
         allow_headers=["Content-Type"],
     )
     app.include_router(salud.router)
+    app.include_router(panorama.router)
 
     def _openapi() -> dict[str, Any]:
         return openapi_con_problemas(app)

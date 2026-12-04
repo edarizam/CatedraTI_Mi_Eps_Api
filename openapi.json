@@ -35,10 +35,225 @@
           }
         }
       }
+    },
+    "/api/v1/panorama/medellin": {
+      "get": {
+        "tags": [
+          "panorama"
+        ],
+        "summary": "Panorama Medellin",
+        "operationId": "panorama_medellin_api_v1_panorama_medellin_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaPanorama"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Semestre no disponible",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "semestre",
+            "in": "query",
+            "required": false,
+            "description": "Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/panorama/comparacion": {
+      "get": {
+        "tags": [
+          "panorama"
+        ],
+        "summary": "Panorama Comparacion",
+        "operationId": "panorama_comparacion_api_v1_panorama_comparacion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaPanorama"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Semestre no disponible",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eps",
+            "in": "query",
+            "required": true,
+            "description": "De 1 a 6 EPS separadas por coma, por ejemplo savia,sura.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "semestre",
+            "in": "query",
+            "required": false,
+            "description": "Semestre AAAA-S1 o AAAA-S2; por defecto, el último disponible.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
     "schemas": {
+      "AlcanceDto": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "medellin",
+              "comparacion"
+            ],
+            "title": "Tipo"
+          },
+          "eps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Eps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "eps"
+        ],
+        "title": "AlcanceDto"
+      },
+      "ClasificacionRiesgoDto": {
+        "properties": {
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "priorizado",
+              "vital"
+            ],
+            "title": "Clasificacion"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "reclamos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reclamos"
+          },
+          "reclamosTexto": {
+            "type": "string",
+            "title": "Reclamostexto"
+          },
+          "porcentaje": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Porcentaje"
+          },
+          "porcentajeTexto": {
+            "type": "string",
+            "title": "Porcentajetexto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "clasificacion",
+          "etiqueta",
+          "reclamos",
+          "reclamosTexto",
+          "porcentaje",
+          "porcentajeTexto"
+        ],
+        "title": "ClasificacionRiesgoDto"
+      },
       "ErrorCampoDto": {
         "properties": {
           "campo": {
@@ -57,6 +272,79 @@
         ],
         "title": "ErrorCampoDto"
       },
+      "IndicadorDto": {
+        "properties": {
+          "serieId": {
+            "type": "string",
+            "title": "Serieid"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "reclamos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reclamos"
+          },
+          "reclamosTexto": {
+            "type": "string",
+            "title": "Reclamostexto"
+          },
+          "afiliados": {
+            "type": "integer",
+            "title": "Afiliados"
+          },
+          "afiliadosTexto": {
+            "type": "string",
+            "title": "Afiliadostexto"
+          },
+          "variacion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VariacionDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "serieId",
+          "etiqueta",
+          "valor",
+          "texto",
+          "reclamos",
+          "reclamosTexto",
+          "afiliados",
+          "afiliadosTexto",
+          "variacion"
+        ],
+        "title": "IndicadorDto"
+      },
       "Meta": {
         "properties": {
           "datosHasta": {
@@ -69,6 +357,174 @@
           "datosHasta"
         ],
         "title": "Meta"
+      },
+      "MetaPanorama": {
+        "properties": {
+          "datosHasta": {
+            "type": "string",
+            "title": "Datoshasta"
+          },
+          "unidad": {
+            "type": "string",
+            "title": "Unidad"
+          }
+        },
+        "type": "object",
+        "required": [
+          "datosHasta",
+          "unidad"
+        ],
+        "title": "MetaPanorama"
+      },
+      "MotivoPrincipalDto": {
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "reclamos": {
+            "type": "integer",
+            "title": "Reclamos"
+          },
+          "reclamosTexto": {
+            "type": "string",
+            "title": "Reclamostexto"
+          },
+          "porcentaje": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Porcentaje"
+          },
+          "porcentajeTexto": {
+            "type": "string",
+            "title": "Porcentajetexto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "codigo",
+          "etiqueta",
+          "reclamos",
+          "reclamosTexto",
+          "porcentaje",
+          "porcentajeTexto"
+        ],
+        "title": "MotivoPrincipalDto"
+      },
+      "OpcionSemestreDto": {
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "codigo",
+          "etiqueta"
+        ],
+        "title": "OpcionSemestreDto"
+      },
+      "PanoramaDto": {
+        "properties": {
+          "alcance": {
+            "$ref": "#/components/schemas/AlcanceDto"
+          },
+          "titulo": {
+            "type": "string",
+            "title": "Titulo"
+          },
+          "resumen": {
+            "type": "string",
+            "title": "Resumen"
+          },
+          "semestre": {
+            "type": "string",
+            "title": "Semestre"
+          },
+          "semestreBase": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semestrebase"
+          },
+          "semestresDisponibles": {
+            "items": {
+              "$ref": "#/components/schemas/OpcionSemestreDto"
+            },
+            "type": "array",
+            "title": "Semestresdisponibles"
+          },
+          "indicadores": {
+            "items": {
+              "$ref": "#/components/schemas/IndicadorDto"
+            },
+            "type": "array",
+            "title": "Indicadores"
+          },
+          "ranking": {
+            "items": {
+              "$ref": "#/components/schemas/PuestoRankingDto"
+            },
+            "type": "array",
+            "title": "Ranking"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/SerieDto"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "motivos": {
+            "items": {
+              "$ref": "#/components/schemas/SerieMotivosDto"
+            },
+            "type": "array",
+            "title": "Motivos"
+          },
+          "riesgo": {
+            "items": {
+              "$ref": "#/components/schemas/SerieRiesgoDto"
+            },
+            "type": "array",
+            "title": "Riesgo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alcance",
+          "titulo",
+          "resumen",
+          "semestre",
+          "semestreBase",
+          "semestresDisponibles",
+          "indicadores",
+          "ranking",
+          "series",
+          "motivos",
+          "riesgo"
+        ],
+        "title": "PanoramaDto"
       },
       "ProblemaDto": {
         "properties": {
@@ -117,6 +573,126 @@
         ],
         "title": "ProblemaDto"
       },
+      "PuestoRankingDto": {
+        "properties": {
+          "epsId": {
+            "type": "string",
+            "title": "Epsid"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "posicion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posicion"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "variacion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VariacionDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "elegida": {
+            "type": "boolean",
+            "title": "Elegida"
+          }
+        },
+        "type": "object",
+        "required": [
+          "epsId",
+          "nombre",
+          "posicion",
+          "valor",
+          "texto",
+          "variacion",
+          "elegida"
+        ],
+        "title": "PuestoRankingDto"
+      },
+      "PuntoDto": {
+        "properties": {
+          "periodo": {
+            "type": "string",
+            "title": "Periodo"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "semestre": {
+            "type": "string",
+            "title": "Semestre"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "periodo",
+          "etiqueta",
+          "semestre",
+          "valor",
+          "texto"
+        ],
+        "title": "PuntoDto"
+      },
+      "RespuestaPanorama": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PanoramaDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/MetaPanorama"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "RespuestaPanorama",
+        "description": "Respuesta de GET /api/v1/panorama/medellin y /api/v1/panorama/comparacion."
+      },
       "RespuestaSalud": {
         "properties": {
           "data": {
@@ -152,6 +728,136 @@
           "version"
         ],
         "title": "SaludDto"
+      },
+      "SerieDto": {
+        "properties": {
+          "serieId": {
+            "type": "string",
+            "title": "Serieid"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "puntos": {
+            "items": {
+              "$ref": "#/components/schemas/PuntoDto"
+            },
+            "type": "array",
+            "title": "Puntos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "serieId",
+          "etiqueta",
+          "puntos"
+        ],
+        "title": "SerieDto"
+      },
+      "SerieMotivosDto": {
+        "properties": {
+          "serieId": {
+            "type": "string",
+            "title": "Serieid"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "principales": {
+            "items": {
+              "$ref": "#/components/schemas/MotivoPrincipalDto"
+            },
+            "type": "array",
+            "title": "Principales"
+          },
+          "nota": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nota"
+          }
+        },
+        "type": "object",
+        "required": [
+          "serieId",
+          "etiqueta",
+          "principales",
+          "nota"
+        ],
+        "title": "SerieMotivosDto"
+      },
+      "SerieRiesgoDto": {
+        "properties": {
+          "serieId": {
+            "type": "string",
+            "title": "Serieid"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          },
+          "clasificaciones": {
+            "items": {
+              "$ref": "#/components/schemas/ClasificacionRiesgoDto"
+            },
+            "type": "array",
+            "title": "Clasificaciones"
+          },
+          "nota": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nota"
+          }
+        },
+        "type": "object",
+        "required": [
+          "serieId",
+          "etiqueta",
+          "clasificaciones",
+          "nota"
+        ],
+        "title": "SerieRiesgoDto"
+      },
+      "VariacionDto": {
+        "properties": {
+          "porcentaje": {
+            "type": "number",
+            "title": "Porcentaje"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          },
+          "tendencia": {
+            "type": "string",
+            "enum": [
+              "sube",
+              "baja",
+              "estable"
+            ],
+            "title": "Tendencia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "porcentaje",
+          "texto",
+          "tendencia"
+        ],
+        "title": "VariacionDto"
       }
     }
   }

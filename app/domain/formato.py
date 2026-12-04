@@ -33,3 +33,7 @@ def formatear_conteo(valor: int | None) -> str:
 
 def formatear_tasa(valor: float | None) -> str:
     return "sin dato" if valor is None else formatear_decimal(valor)
+
+
+def formatear_porcentaje(valor: float | None) -> str:
+    return "sin dato" if valor is None else f"{formatear_decimal(valor)} %"
