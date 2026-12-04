@@ -270,10 +270,101 @@
           }
         }
       }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Enviar Chat",
+        "operationId": "enviar_chat_api_v1_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Solicitud inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Demasiadas solicitudes",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemaDto"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AccionChat": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "ver-ficha",
+              "comparar"
+            ],
+            "title": "Tipo"
+          },
+          "eps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Eps"
+          },
+          "texto": {
+            "type": "string",
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "eps",
+          "texto"
+        ],
+        "title": "AccionChat"
+      },
       "AlcanceDto": {
         "properties": {
           "tipo": {
@@ -298,6 +389,98 @@
           "eps"
         ],
         "title": "AlcanceDto"
+      },
+      "ChatDto": {
+        "properties": {
+          "respuesta": {
+            "type": "string",
+            "title": "Respuesta"
+          },
+          "fuentes": {
+            "items": {
+              "$ref": "#/components/schemas/FuenteChat"
+            },
+            "type": "array",
+            "title": "Fuentes"
+          },
+          "sugerencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Sugerencias"
+          },
+          "accion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccionChat"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "generadoPor": {
+            "type": "string",
+            "enum": [
+              "ia",
+              "respaldo"
+            ],
+            "title": "Generadopor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "respuesta",
+          "fuentes",
+          "sugerencias",
+          "accion",
+          "generadoPor"
+        ],
+        "title": "ChatDto"
+      },
+      "ChatRequest": {
+        "properties": {
+          "mensajes": {
+            "items": {
+              "$ref": "#/components/schemas/MensajeChat"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Mensajes"
+          },
+          "epsSeleccionadas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Epsseleccionadas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mensajes"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ChatDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "ChatResponse",
+        "description": "Respuesta de POST /api/v1/chat."
       },
       "ClasificacionRiesgoDto": {
         "properties": {
@@ -470,6 +653,24 @@
         ],
         "title": "FichaDto"
       },
+      "FuenteChat": {
+        "properties": {
+          "herramienta": {
+            "type": "string",
+            "title": "Herramienta"
+          },
+          "semestre": {
+            "type": "string",
+            "title": "Semestre"
+          }
+        },
+        "type": "object",
+        "required": [
+          "herramienta",
+          "semestre"
+        ],
+        "title": "FuenteChat"
+      },
       "FuenteDto": {
         "properties": {
           "nombre": {
@@ -560,6 +761,29 @@
           "variacion"
         ],
         "title": "IndicadorDto"
+      },
+      "MensajeChat": {
+        "properties": {
+          "rol": {
+            "type": "string",
+            "enum": [
+              "usuario",
+              "asistente"
+            ],
+            "title": "Rol"
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Texto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rol",
+          "texto"
+        ],
+        "title": "MensajeChat"
       },
       "Meta": {
         "properties": {

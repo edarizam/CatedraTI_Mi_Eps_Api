@@ -3,7 +3,7 @@
 import re
 from typing import Generic, Literal, TypeVar
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 
@@ -218,4 +218,42 @@ class RespuestaMetadatos(Esquema):
     """Respuesta de GET /api/v1/metadatos."""
 
     data: MetadatosDto
+    meta: Meta
+
+
+class MensajeChat(Esquema):
+    rol: Literal["usuario", "asistente"]
+    texto: str = Field(max_length=1000)
+
+
+class ChatRequest(Esquema):
+    model_config = ConfigDict(validate_by_name=False)
+
+    mensajes: list[MensajeChat] = Field(min_length=1, max_length=12)
+    eps_seleccionadas: list[str] = Field(default_factory=list)
+
+
+class FuenteChat(Esquema):
+    herramienta: str
+    semestre: str
+
+
+class AccionChat(Esquema):
+    tipo: Literal["ver-ficha", "comparar"]
+    eps: list[str]
+    texto: str
+
+
+class ChatDto(Esquema):
+    respuesta: str
+    fuentes: list[FuenteChat]
+    sugerencias: list[str] = Field(max_length=3)
+    accion: AccionChat | None
+    generado_por: Literal["ia", "respaldo"]
+
+
+class ChatResponse(Esquema):
+    """Respuesta de POST /api/v1/chat."""
+
+    data: ChatDto
     meta: Meta

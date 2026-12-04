@@ -29,6 +29,8 @@ DETALLES: dict[int, str] = {
 }
 DETALLE_GENERICO = "No se pudo procesar la solicitud."
 MENSAJE_VALOR_OCULTO = "Valor no válido."
+DETALLE_CUERPO_FRAMEWORK = "There was an error parsing the body"
+RUTA_CHAT = "/api/v1/chat"
 
 
 def respuesta_problema(
@@ -78,6 +80,8 @@ def errores_de_validacion(error: RequestValidationError) -> list[ErrorCampoDto]:
 
 
 async def manejar_validacion(request: Request, error: RequestValidationError) -> JSONResponse:
+    if any(e.get("type") == "json_invalid" for e in error.errors()):
+        return respuesta_problema(400, request.url.path)
     return respuesta_problema(400, request.url.path, errores=errores_de_validacion(error))
 
 
@@ -92,6 +96,8 @@ async def manejar_http(request: Request, error: StarletteHTTPException) -> JSONR
     detalle = error.detail if isinstance(error.detail, str) else None
     if detalle is not None and detalle == _frase(error.status_code):
         detalle = None
+    if detalle == DETALLE_CUERPO_FRAMEWORK:
+        detalle = None
     return respuesta_problema(
         error.status_code,
         request.url.path,
@@ -104,8 +110,17 @@ class MiddlewareErrores(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         try:
             return await call_next(request)
-        except Exception:
-            logger.exception("Error no controlado en %s %s", request.method, request.url.path)
+        except Exception as error:
+            if request.url.path == RUTA_CHAT:
+                # Spec 007, RF-37: solo método, ruta y tipo; nunca el mensaje ni la traza del chat.
+                logger.error(
+                    "Error no controlado en %s %s: %s",
+                    request.method,
+                    request.url.path,
+                    type(error).__name__,
+                )
+            else:
+                logger.exception("Error no controlado en %s %s", request.method, request.url.path)
             return respuesta_problema(500, request.url.path)
 
 

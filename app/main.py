@@ -10,7 +10,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 from app.config import Config
 from app.http.contrato import openapi_con_problemas
 from app.http.errores import registrar_errores
-from app.http.rutas import ficha, metadatos, panorama, salud
+from app.http.rutas import chat, ficha, metadatos, panorama, salud
+from app.infrastructure.agente.gemini import crear_modelo_chat
 from app.infrastructure.datos.errores import ErrorDatos
 from app.infrastructure.datos.repositorio_json import RepositorioJson
 
@@ -28,6 +29,7 @@ def crear_app(config: Config | None = None) -> FastAPI:
     app = FastAPI(title="Mi EPS en cifras API", version="0.1.0")
     app.state.repositorio = repositorio
     app.state.datos_hasta = repositorio.metadatos().hasta
+    app.state.modelo_chat = crear_modelo_chat(config)
     app.add_middleware(GZipMiddleware, minimum_size=1001)
     registrar_errores(app)
     app.add_middleware(
@@ -40,6 +42,7 @@ def crear_app(config: Config | None = None) -> FastAPI:
     app.include_router(panorama.router)
     app.include_router(ficha.router)
     app.include_router(metadatos.router)
+    app.include_router(chat.router)
 
     def _openapi() -> dict[str, Any]:
         return openapi_con_problemas(app)
