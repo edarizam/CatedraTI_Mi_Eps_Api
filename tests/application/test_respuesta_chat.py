@@ -27,7 +27,7 @@ GUIA = guia_reclamo(None, Situacion())
 N = GUIA.nota
 A = GUIA.aviso
 C23 = "Circular Externa 2023151000000010-5 de 2023"
-C26 = "Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)"
+C26 = "Circular Externa 2026151000000007-5 de 2026"
 G1, G2, G3, G4 = GENERALES[0], GENERALES[1], GENERALES[2], GENERALES[3]
 
 FICHA_SAVIA = ej("ficha_eps", eps=("savia",), nombres=("Savia Salud",))

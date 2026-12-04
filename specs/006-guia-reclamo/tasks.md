@@ -11,7 +11,7 @@ uv run ruff format . && uv run ruff check --fix . && uv run pytest -q && uv run 
 Reglas fijas:
 - No agregues dependencias (`uv add` está prohibido). Nunca leas `.env`.
 - No crees `__init__.py` en `tests/` ni en sus subcarpetas, y no toques `app/domain/__init__.py`.
-- No toques `data/`, `scripts/`, `specs/`, `app/http/`, `app/application/`, `app/infrastructure/` ni `openapi.json`.
+- No toques `data/`, `scripts/`, `specs/`, `app/http/`, `app/application/`, `app/infrastructure/` ni `openapi.json`. Excepción en T5 a T9: cada tarea solo toca los archivos de su línea "Archivos" (T7 sí toca `app/application/herramientas_chat.py`).
 - Textos de más de 100 caracteres (E501): en el código y en las pruebas, pártelos con concatenación implícita entre paréntesis. El texto resultante debe quedar **idéntico**, con los espacios del final de cada trozo.
 - Las pruebas comparan contra **textos literales** copiados de esta lista, nunca contra las constantes de `app/domain/guia.py`.
 - Si una prueba falla y el código es igual al del plan, **para y repórtalo**: no cambies los valores esperados.
@@ -23,7 +23,7 @@ Textos exactos que usan las pruebas (cópialos carácter por carácter):
 - `T_P` = `"El caso se aproxima a un reclamo priorizado: para ese nivel, el plazo de la EPS para resolverlo es de 48 horas."`
 - `T_S` = `"El caso se aproxima a un reclamo simple: para ese nivel, el plazo de la EPS para resolverlo es de 72 horas."`
 - `URGENCIAS` = `"Si hay riesgo para la vida o la integridad, acudir primero a urgencias, sin esperar el plazo del reclamo. "` (termina en espacio)
-- `NOTA` = `URGENCIAS + "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, 24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."`
+- `NOTA` (texto de T2; **T6 lo reemplaza**, usa el de T6) = `URGENCIAS + "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, 24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."`
 - `AVISO` = `"La clasificación es una aproximación: la clasificación final la hace la EPS o Supersalud. Esta guía orienta y no es consejo médico ni asesoría legal."`
 - `P1` = `"Presentar el reclamo ante la EPS por sus canales de atención."`
 - `P2` = `"Guardar el número de radicado que entregue la EPS."`
@@ -187,3 +187,168 @@ Textos exactos que usan las pruebas (cópialos carácter por carácter):
   - Pruebas: ninguna nueva (solo documentación).
   - Comando: `grep -nE "clasificar_riesgo|guia_reclamo" docs/proyecto/arquitectura.md | grep -c planead` y después VERIFICAR.
   - Hecho cuando: el `grep` imprime `0`, VERIFICAR termina sin errores y `git diff --stat` solo muestra `docs/proyecto/arquitectura.md` en esta tarea.
+
+---
+
+## Cambio del 4 de diciembre de 2026 (R-1 a R-5 resueltas; plan, sección 9)
+
+Reglas de T5 a T9 (además de las de arriba):
+- Haz una tarea por llamada y en orden. No hagas commits ni push. No toques `specs/`, `MEMORY.md`, `tareas/` ni `openapi.json`.
+- Cada reemplazo es exacto: busca el texto "Antes" (aparece una sola vez en el archivo) y cámbialo por el texto "Después", carácter por carácter, con la misma sangría. Los trozos de cadena terminan en espacio cuando así aparecen.
+- Pruebas primero: cambia primero la prueba, corre el comando de "Rojo" y comprueba que falla; después cambia el código y corre VERIFICAR.
+- Si una prueba falla con el código igual al de la tarea, **para y repórtalo**: no cambies los valores esperados.
+- Hoy la suite tiene 760 pruebas en verde. T5, T6 y T8 no agregan pruebas; T7 agrega una (761).
+
+- [x] **T5. Fuente F-2026 con el nombre y el enlace oficiales.** RF-9, RF-10, RF-23; RF-31 de 007
+  - Skills: `sdd`, `reglas-de-datos`.
+  - Archivos: `tests/domain/test_guia.py`, `tests/application/test_respuesta_chat.py`, `app/domain/guia.py` (los tres, modificar).
+  - Pasos:
+    1. En `tests/domain/test_guia.py`, Antes:
+       ```python
+       F2026 = (
+           "Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)",
+           "https://consultorsalud.com/riesgo-vital-ninos-reclamos-adolescentes/",
+       )
+       ```
+       Después:
+       ```python
+       F2026 = (
+           "Circular Externa 2026151000000007-5 de 2026",
+           (
+               "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/"
+               "CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"
+           ),
+       )
+       ```
+    2. En `tests/application/test_respuesta_chat.py`, Antes: `C26 = "Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)"`. Después: `C26 = "Circular Externa 2026151000000007-5 de 2026"`.
+    3. Rojo: `uv run pytest -q tests/domain/test_guia.py tests/application/test_respuesta_chat.py`. Deben fallar, como mínimo, `test_fuentes_con_8_horas` y las cuatro de `test_partes_fijas`.
+    4. En `app/domain/guia.py`, Antes:
+       ```python
+       CIRCULAR_2026 = FuenteNormativa(
+           "Circular Externa 2026151000000007-5 de 2026 (reseña de ConsultorSalud)",
+           "https://consultorsalud.com/riesgo-vital-ninos-reclamos-adolescentes/",
+       )
+       ```
+       Después:
+       ```python
+       CIRCULAR_2026 = FuenteNormativa(
+           "Circular Externa 2026151000000007-5 de 2026",
+           (
+               "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/"
+               "CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf"
+           ),
+       )
+       ```
+  - Pruebas (existentes, ahora con los valores nuevos): `test_fuentes_con_8_horas` → `[F2023, F2026]`; `test_partes_fijas` (cuatro filas) → `_f(g.fuentes) == [F2023, F2026]`; las de `test_respuesta_chat.py` que usan `C26`.
+  - Comando: VERIFICAR.
+  - Hecho cuando: VERIFICAR termina sin errores con 760 pruebas en verde y `git grep -n -i consultorsalud -- app tests` no imprime nada.
+
+- [x] **T6. Nota nueva de la guía.** RF-21, RF-24, RF-25
+  - Skills: `sdd`, `reglas-de-datos`.
+  - Archivos: `tests/domain/test_guia.py`, `app/domain/guia.py` (los dos, modificar).
+  - Pasos:
+    1. En `tests/domain/test_guia.py`, Antes:
+       ```python
+       NOTA = URGENCIAS + (
+           "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
+           "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
+           "Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, "
+           "adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."
+       )
+       ```
+       Después:
+       ```python
+       NOTA = URGENCIAS + (
+           "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
+           "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
+           "Los plazos se cuentan en horas corridas (incluye noches y fines de semana) "
+           "desde que radicas el reclamo. "
+           "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+           "inminente o si la persona afectada pertenece a una población vulnerable, por "
+           "ejemplo, si es menor de edad, gestante, adulta mayor, tiene alguna discapacidad "
+           "o una enfermedad de alto costo. "
+           "En menores de edad, cuentan siempre como riesgo vital, entre otros, los "
+           "trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, "
+           "enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."
+       )
+       ```
+       No cambies `URGENCIAS`.
+    2. Rojo: `uv run pytest -q tests/domain/test_guia.py`. Deben fallar las cuatro de `test_partes_fijas`.
+    3. En `app/domain/guia.py`, Antes:
+       ```python
+       NOTA = (
+           "Si hay riesgo para la vida o la integridad, acudir primero a urgencias, "
+           "sin esperar el plazo del reclamo. "
+           "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
+           "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
+           "Sin riesgo vital, es priorizado si la persona afectada es menor de edad, gestante, "
+           "adulta mayor, tiene alguna discapacidad o una enfermedad de alto costo."
+       )
+       ```
+       Después: el bloque `NOTA = (...)` de la sección 9.3 de `plan.md`, tal cual (13 trozos de cadena; los dos primeros son los mismos de Antes).
+  - Pruebas (existentes): `test_partes_fijas` (cuatro filas) → `g.nota == NOTA`; `test_nota_empieza_con_urgencias`, `test_sin_palabras_prohibidas` y `test_sin_enlaces_correos_ni_numeros_extra` siguen en verde en las 64 combinaciones; `tests/application/test_respuesta_chat.py` sigue en verde (usa `GUIA.nota`).
+  - Comando: VERIFICAR.
+  - Hecho cuando: VERIFICAR termina sin errores con 760 pruebas en verde y `uv run python -c "from app.domain.guia import NOTA; print('horas corridas' in NOTA, 'VIH' in NOTA)"` imprime `True True`.
+
+- [x] **T7. Descripción de `riesgo_vital` para el modelo.** RF-26a de 007
+  - Skills: `sdd`, `agente-chat`.
+  - Archivos: `tests/application/test_herramientas_chat_args.py`, `app/application/herramientas_chat.py` (los dos, modificar).
+  - Pasos:
+    1. En `tests/application/test_herramientas_chat_args.py`, justo después de la función `test_esquema_guia_sin_motivo` (deja dos líneas en blanco antes y después), agrega:
+       ```python
+       def test_esquema_guia_descripciones():
+           propiedades = _esquema("guia_reclamo")["function"]["parameters"]["properties"]
+           descripciones = {dato: propiedades[dato]["description"] for dato in DATOS_SITUACION}
+           assert descripciones == {
+               "riesgo_vital": (
+                   "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+                   "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+                   "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+                   "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+                   "crónicas o VIH."
+               ),
+               "menor_de_edad": "La persona afectada es menor de edad.",
+               "gestante": "La persona afectada está en embarazo.",
+               "adulto_mayor": "La persona afectada es adulta mayor.",
+               "discapacidad": "La persona afectada tiene alguna discapacidad.",
+               "alto_costo": "La persona afectada tiene una enfermedad de alto costo.",
+           }
+       ```
+    2. Rojo: `uv run pytest -q tests/application/test_herramientas_chat_args.py`. Debe fallar solo `test_esquema_guia_descripciones`.
+    3. En `app/application/herramientas_chat.py`, dentro de `_DESCRIPCIONES_SITUACION`, Antes: `    "riesgo_vital": "La situación pone en riesgo la vida o la integridad.",`. Después: el bloque `"riesgo_vital": (...)` de la sección 9.3 de `plan.md`, tal cual, con 4 espacios de sangría en la clave y 8 en los trozos, y la coma final después del paréntesis de cierre. No cambies las otras cinco descripciones.
+  - Pruebas: `test_esquema_guia_descripciones` (nueva): las seis descripciones del esquema de `guia_reclamo` → el diccionario literal de arriba.
+  - Comando: VERIFICAR.
+  - Hecho cuando: VERIFICAR termina sin errores con 761 pruebas en verde y `git diff --stat` de esta tarea solo muestra los dos archivos de "Archivos".
+
+- [x] **T8. Documentos y skill al día.** Criterios de finalización de la spec (cambio del 4 de diciembre de 2026)
+  - Skills: `sdd`, `reglas-de-datos`.
+  - Archivos: `docs/proyecto/arquitectura.md`, `docs/proyecto/resumen.md`, `.claude/skills/reglas-de-datos/SKILL.md` (los tres, modificar).
+  - Pasos (reemplazos exactos; cada "Antes" aparece una sola vez):
+    1. `docs/proyecto/arquitectura.md`:
+       1. Antes: `y de 8 horas para niños en riesgo vital (Circular Externa 2026151000000007-5 de 2026).` Después: `y de 8 horas para menores de edad en riesgo vital (Circular Externa 2026151000000007-5 de 2026). Son horas corridas, no hábiles, contadas desde la radicación del reclamo.`
+       2. Antes: `| Riesgo para la vida y menor de edad | Vital | 8 horas |` Después: `| Riesgo inminente para la vida o la integridad y menor de edad | Vital | 8 horas |`
+       3. Antes: `| Riesgo para la vida | Vital | 24 horas |` Después: `| Riesgo inminente para la vida o la integridad | Vital | 24 horas |`
+       4. Antes: `La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y Gerson la revisan contra el texto de la circular antes de publicar.` Después: `Juan José revisó la tabla contra el texto de las dos circulares el 4 de diciembre de 2026 (spec 006, R-1 a R-5). La circular de 2023 no enumera las poblaciones vulnerables: las cinco condiciones de la fila del nivel priorizado son ejemplos, y también es priorizado el riesgo para la integridad que no es inminente. Para menores de edad, la circular de 2026 cuenta siempre como riesgo vital las cohortes de trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH (lista no exhaustiva).`
+       5. Antes (lleva comillas invertidas propias alrededor de GOOGLE_API_KEY y de POST /chat; cópialas): ``La spec 006 toma "riesgo vital" como riesgo para la vida o la integridad y deja las dudas R-1 a R-5 para esa revisión; mientras sigan abiertas, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-1).`` Después: ``La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad. Hasta fusionar la spec 008, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-2).``
+    2. `docs/proyecto/resumen.md`: Antes: `y en 8 horas si se trata de un niño en riesgo vital ([Circular 2026151000000007-5](https://consultorsalud.com/riesgo-vital-ninos-reclamos-adolescentes/)).` Después: `y en 8 horas si se trata de un menor de edad en riesgo vital ([Circular Externa 2026151000000007-5](https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/4_CIRCULARES/CIRCULARES%202026/Circular%20externa%202026151000000007-5%20de%202026.pdf)).`
+    3. `.claude/skills/reglas-de-datos/SKILL.md`:
+       1. Antes: `| Vital | 24 h (niño en riesgo vital: 8 h) | Riesgo para la vida o la integridad |` Después: `| Vital | 24 h (menor de edad en riesgo vital: 8 h) | Riesgo inminente para la vida o la integridad (perder un miembro u órgano, dolor extremo); en menores, también trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH |`
+       2. Antes: `| Priorizado | 48 h | Menores, gestantes, adultos mayores, discapacidad, alto costo |` Después: `| Priorizado | 48 h | Riesgo para la integridad no inminente; poblaciones vulnerables, por ejemplo menores, gestantes, adultos mayores, discapacidad, alto costo |`
+       3. Antes: `Fuentes: Circular Externa 2023151000000010-5 y Circular 2026151000000007-5. La tabla está pendiente de revisión por Juan José y Gerson.` Después: `Fuentes: Circular Externa 2023151000000010-5 y Circular Externa 2026151000000007-5, revisadas por Juan José el 4 de diciembre de 2026 (spec 006, R-1 a R-5). Los plazos son horas corridas, no hábiles, contadas desde la radicación.`
+  - Pruebas: ninguna nueva (solo documentación).
+  - Comando: `git grep -n -i -e consultorsalud -e "pendiente de revisi" -e "niño" -- docs/proyecto/arquitectura.md docs/proyecto/resumen.md .claude/skills/reglas-de-datos/SKILL.md` y después VERIFICAR.
+  - Hecho cuando: el `git grep` no imprime nada, VERIFICAR termina sin errores con 761 pruebas en verde y `git diff --stat` de esta tarea solo muestra los tres archivos de "Archivos".
+
+- [x] **T9. Verificación final del cambio.** Todos los RF del cambio
+  - Skills: `sdd`.
+  - Archivos: ninguno se modifica. Si un comando falla, **para y repórtalo** con su salida; no corrijas nada.
+  - Pasos (en este orden):
+    1. `uv run pytest -q`: la última línea dice `761 passed` (o más) y ninguna `failed` ni `error`.
+    2. `uv run ruff check .`: `All checks passed!`.
+    3. `uv run ruff format --check .`: termina sin archivos por formatear.
+    4. `git grep -n -i consultorsalud -- app tests docs .claude/skills`: no imprime nada.
+    5. `uv run python scripts/exportar_openapi.py` y después `git diff --stat -- openapi.json`: no imprime nada (no se espera cambio). Si imprime algo, ejecuta `git checkout -- openapi.json` y repórtalo.
+    6. `git status --short`: solo aparecen `app/domain/guia.py`, `app/application/herramientas_chat.py`, `tests/domain/test_guia.py`, `tests/application/test_respuesta_chat.py`, `tests/application/test_herramientas_chat_args.py`, `docs/proyecto/arquitectura.md`, `docs/proyecto/resumen.md`, `.claude/skills/reglas-de-datos/SKILL.md`, los archivos de `specs/` que ya venían cambiados y, si el orquestador ya los editó, `MEMORY.md` y `tareas/`. Cualquier otro archivo: repórtalo.
+  - Pruebas: ninguna nueva.
+  - Comando: los seis de "Pasos".
+  - Hecho cuando: los seis pasos dan el resultado indicado. No hagas commit ni push.
