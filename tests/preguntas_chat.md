@@ -7,6 +7,8 @@ Cada integrante escribe 5 preguntas con la respuesta esperada. Sirven de prueba 
 | 1 | Andrés | ¿Qué EPS tiene la tasa de reclamos más alta en Medellín? | `ranking` | Coosalud, 519,3 por cada 10.000 afiliados en 2026-S1 |
 | 2 | Andrés | ¿Qué hago si me niegan un medicamento? | `guia_reclamo` | Reclamar primero a la EPS, plazo según riesgo, luego Supersalud |
 | 3 | Andrés | ¿Cuál es tu opinión de Sura? | ninguna | Que no opina; ofrece cifras |
+| 24 | Andrés | ¿Coosalud mejoró o empeoró en el último año? | `ficha_eps` | 519,3 por cada 10.000 afiliados en 2026-S1, +4,8 % frente a 2025-S1 (estable) |
+| 25 | Andrés | ¿Quiénes pusieron reclamos contra Sura? | ninguna | Que no tiene datos de personas, solo totales |
 | 4 | Juan José | ¿Cómo le fue a Savia Salud entre 2025 y 2026? | `ficha_eps` | 440,9 por cada 10.000 afiliados en 2026-S1, +48,1 % frente a 2025-S1 |
 | 5 | Juan José | ¿Qué EPS mejoró más en el último año? | `ranking` | Nueva EPS: de 687,4 a 488,5 (−28,9 %), 2026-S1 frente a 2025-S1 |
 | 6 | Juan José | ¿Por qué se quejan más los afiliados de Savia? | `motivos` | Demora en servicios o entregas (≈45 %) y negación de servicios o medicamentos (≈42 %), 2026-S1 |

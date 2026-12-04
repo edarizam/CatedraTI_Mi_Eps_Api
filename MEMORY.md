@@ -42,6 +42,8 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - Avisar al front: `porcentajeTexto` puede ser "0,0 %" con reclamos > 0.
 - Render: sin variables aún (CORS por defecto `http://localhost:3000`). Agregar la URL de Vercel a
   `CORS_ORIGIN` y medir el arranque en frío después de la entrega.
+- 008: `riesgo_vital` (y la nota) omiten el caso de "rápido deterioro" sin el servicio (Circular 2023);
+  corregir empezando por la spec, antes de poner la clave.
 - RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs

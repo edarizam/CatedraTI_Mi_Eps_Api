@@ -16,7 +16,7 @@ Sin Claude Code: usa `AGENTS.md` con otro agente (OpenCode, Gemini CLI) o sigue 
   Puerto `RepositorioDatos` (Protocol) en `application/` y su adaptador en `infrastructure/datos/` que lee `DATOS_DIR`, valida con Pydantic al arrancar (falla claro si falta un archivo o un campo), traduce `eps_id` y semestres al dominio y deja todo en memoria. Pruebas: la suma mensual coincide con el semestre; todo motivo tiene etiqueta del catálogo; un `null` se mantiene `null` (no 0).
 
 - [x] **006-guia-reclamo** · Depende de: 002 · Juan José revisa contra la circular
-  `clasificar_riesgo(situacion)` y `guia_reclamo(situacion)` en el dominio: vital 24 h (niño en riesgo vital 8 h), priorizado 48 h, simple 72 h; priorizado = menores, gestantes, adultos mayores, discapacidad, alto costo. Pasos: reclamar a la EPS, guardar radicado, escalar a Supersalud si vence el plazo. Devuelve texto y fuentes (circulares con enlace). Sin consejo médico ni legal. Pruebas por cada caso de la tabla.
+  `clasificar_riesgo(situacion)` y `guia_reclamo(situacion)` en el dominio: vital 24 h (menor de edad en riesgo vital 8 h), priorizado 48 h, simple 72 h; priorizado = menores, gestantes, adultos mayores, discapacidad, alto costo. Pasos: reclamar a la EPS, guardar radicado, escalar a Supersalud si vence el plazo. Devuelve texto y fuentes (circulares con enlace). Sin consejo médico ni legal. Pruebas por cada caso de la tabla.
 
 ## Otras tareas
 

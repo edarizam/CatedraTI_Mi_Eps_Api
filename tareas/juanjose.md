@@ -3,7 +3,7 @@
 ## Antes de las specs
 
 - [ ] Crear la clave en Google AI Studio y probar Gemini con una herramienta de juguete en LangChain (fuera del repositorio o en una rama de prueba). Anotar en `MEMORY.md` el modelo elegido y su límite gratuito.
-- [ ] Revisar con Gerson la tabla de riesgo contra la Circular Externa 2023151000000010-5 y la 2026151000000007-5.
+- [x] Revisar con Gerson la tabla de riesgo contra la Circular Externa 2023151000000010-5 y la 2026151000000007-5.
 
 ## Specs
 
