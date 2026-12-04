@@ -28,6 +28,7 @@ python3 scripts/limpiar.py ../reclamos/Reclamos_2025_1.zip ../reclamos/Reclamos_
 - Tasa = reclamos del periodo / afiliados × 10.000.
 - Comparación: primer semestre de 2025 frente al primero de 2026; el segundo de 2025 es punto intermedio.
 - No se publican conteos entre 1 y 4.
+- Supresión complementaria: además de los de 1 a 4, se oculta la celda pequeña que permita deducir un conteo de 1 a 4 por resta del total del grupo (semestre y EPS, o motivo general); no agrega filas y los totales no cambian.
 
 ### Perfil (1 de diciembre)
 
@@ -70,7 +71,7 @@ La base trae por fila identificador, edad, género, educación, grupo étnico y 
 | `catalogo_motivos.json` | Motivos generales y específicos oficiales (todo el país) |
 | `meta.json` | Territorio, rango de meses, filas leídas y fuentes |
 
-Pendiente (Gerson): volver a correr el script ampliado para generar `motivos_especificos.json`, `riesgo.json` y `catalogo_motivos.json` y el código en `motivos.json`.
+Versión 2 (4 de diciembre de 2026): generada con el script ampliado, incluye `motivos_especificos.json`, `riesgo.json`, `catalogo_motivos.json` y `cod_motgen` en `motivos.json`.
 
 ## Resultado
 
@@ -85,3 +86,8 @@ Reclamos por cada 10.000 afiliados:
 | Salud Total | 343.465 | 347,0 | 368,2 | 344,4 | -0,7 % |
 | EPS Sura | 1.683.162 | 222,2 | 264,5 | 246,0 | +10,7 % |
 | Seis EPS juntas | 2.892.394 | 294,7 | — | 319,4 | +8,4 % |
+
+## Límites de privacidad aceptados (4 de diciembre de 2026)
+
+- La versión 1 de `data/processed/motivos.json` (1 de diciembre) quedó en el historial público sin supresión complementaria. El equipo acepta este riesgo y no reescribe el historial, porque son totales de una fuente abierta, sin datos por persona.
+- La regla de no publicar conteos de 1 a 4 aplica a los conteos de reclamos. `data/raw/afiliados_medellin.json` son totales públicos de afiliados de ADRES y se conserva tal cual.

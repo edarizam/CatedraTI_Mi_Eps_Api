@@ -4,8 +4,8 @@ Sin Claude Code: usa `AGENTS.md` con otro agente (OpenCode, Gemini CLI) o sigue 
 
 ## Antes de las specs
 
-- [ ] Correr la versión ampliada de `scripts/limpiar.py` con los tres semestres (ver `data/README.md`) y subir `data/processed/` completo.
-- [ ] Guardar en `docs/ejemplos/` un JSON de ejemplo de cada archivo procesado (5 filas) para que el planificador no lea los archivos grandes.
+- [x] Correr la versión ampliada de `scripts/limpiar.py` con los tres semestres (ver `data/README.md`) y subir `data/processed/` completo.
+- [x] Guardar en `docs/ejemplos/` un JSON de ejemplo de cada archivo procesado (5 filas) para que el planificador no lea los archivos grandes.
 
 ## Specs
 

@@ -3,9 +3,14 @@
 Uso, desde la raíz del repositorio:  python3 scripts/perfilar.py archivo1.zip [archivo2.zip ...]
 Salida: perfil.md, solo con estadísticas por columna (ninguna fila ni identificador).
 """
-import csv, io, sys
+
+import csv
+import io
+import sys
 from collections import Counter
+
 from limpiar import flujos as abrir
+
 
 def codificacion(abre):
     try:
@@ -16,8 +21,17 @@ def codificacion(abre):
     except UnicodeDecodeError:
         return "latin-1"
 
+
 # Solo de estas columnas se listan valores; ninguna describe a la persona.
-LISTAR = {"periodo", "mes", "pqr_canal", "afec_regafiliacion", "macromotivo", "clasificacion_de_riesgo"}
+LISTAR = {
+    "periodo",
+    "mes",
+    "pqr_canal",
+    "afec_regafiliacion",
+    "macromotivo",
+    "clasificacion_de_riesgo",
+}
+
 
 def perfilar(abre, nombre):
     enc = codificacion(abre)
@@ -45,14 +59,31 @@ def perfilar(abre, nombre):
                 if c in frec:
                     frec[c][v] += 1
                 if c == "afec_edad":
-                    edades["no numérica" if not v.isdigit() else "fuera de 0-110" if int(v) > 110 else "válida"] += 1
-    out = [f"## {nombre}", f"- Codificación: {enc}; separador: `{sep}`",
-           f"- Filas: {n}; filas mal formadas: {malas}; columnas: {len(cols)}",
-           f"- Edad: {dict(edades)}", "", "| Columna | % vacíos | Distintos |", "| --- | --- | --- |"]
-    out += [f"| {c} | {100 * vacios[c] / max(n, 1):.1f} | {len(distintos[c]) if len(distintos[c]) < 1000 else '1000 o más'} |" for c in cols]
+                    edades[
+                        "no numérica"
+                        if not v.isdigit()
+                        else "fuera de 0-110"
+                        if int(v) > 110
+                        else "válida"
+                    ] += 1
+    out = [
+        f"## {nombre}",
+        f"- Codificación: {enc}; separador: `{sep}`",
+        f"- Filas: {n}; filas mal formadas: {malas}; columnas: {len(cols)}",
+        f"- Edad: {dict(edades)}",
+        "",
+        "| Columna | % vacíos | Distintos |",
+        "| --- | --- | --- |",
+    ]
+    out += [
+        f"| {c} | {100 * vacios[c] / max(n, 1):.1f} | "
+        f"{len(distintos[c]) if len(distintos[c]) < 1000 else '1000 o más'} |"
+        for c in cols
+    ]
     for c, f in frec.items():
         out += ["", f"**{c}:** " + "; ".join(f"{v} ({k})" for v, k in f.most_common(15))]
     return "\n".join(out)
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

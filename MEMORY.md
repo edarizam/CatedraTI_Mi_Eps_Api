@@ -4,7 +4,7 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 ## Estado actual (4 de diciembre de 2026)
 - Base de la API (`001`) y dominio de estadísticas (`002`) listos. 156 pruebas.
-- Siguiente: Andrés puede adelantar `009` (solo `/salud`); `004` espera 003. Falta regenerar datos con `scripts/limpiar.py` (lo asume Andrés).
+- Siguiente: Andrés puede adelantar `009` (solo `/salud`); `004` espera 003. Datos v2 listos para `003`.
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -24,10 +24,10 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs
-- Andrés asume las tareas de Gerson (aún no ha empezado). Justo después de `002`, en rama aparte:
-  corregir ruff en `limpiar.py` y `perfilar.py` y quitar la exclusión; alinear su redondeo con `002`;
-  ampliar y correr `limpiar.py` (necesario para `003`; Andrés está descargando los ZIP, fuera del repo);
-  crear `docs/ejemplos/`.
+- Pendientes de datos de Gerson hechos en rama `chore/pendientes-gerson` (datos v2, `docs/ejemplos/`), en PR contra `main`.
+- 003: hay celdas ausentes por supresión complementaria (porcentajes sobre el total del semestre);
+  riesgo llega como `RIESGO VITAL`/`PRIORIZADO`/`SIMPLE`; en coosalud y sanitas solo se publica `SIMPLE`.
+- Riesgos de privacidad aceptados y documentados en `docs/proyecto/datos.md` (no se reescribe el historial).
 - Skill `api-fastapi` desfasada (alias, GZip `minimum_size=1001` y orden de middlewares): seguir el código.
 - `.claude/settings.json`: el bloqueo `.env.*` anula el permiso de `.env.example`.
 - Revisar la tabla de riesgo contra la Circular 2023151000000010-5 (Juan José y Gerson).

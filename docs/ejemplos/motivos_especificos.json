@@ -1,0 +1,42 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 276
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 150
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 87
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 345
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 168
+ }
+]

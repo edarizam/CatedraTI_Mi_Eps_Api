@@ -6,15 +6,20 @@
 | `raw/afiliados_medellin.json` | Afiliados por EPS en Medellín (ADRES, descarga del 1 de diciembre de 2026) | Sí (son totales) |
 | Archivos de Supersalud (`.zip`, `.txt`) | Una fila por reclamo, con datos de personas | **Nunca** |
 
-## Versión actual: v1 (1 de diciembre de 2026)
+## Versión actual: v2 (4 de diciembre de 2026)
 
-Incluye `eps_semestre.json`, `eps_mes.json`, `motivos.json` y `meta.json`, generados con la primera versión del script.
+Regenerada con la versión ampliada de `scripts/limpiar.py`. Incluye los siete archivos: `eps_semestre.json`, `eps_mes.json`, `motivos.json` (con `cod_motgen`), `motivos_especificos.json`, `riesgo.json`, `catalogo_motivos.json` y `meta.json`. Aplica supresión complementaria.
 
-**Pendiente (Gerson):** correr la versión ampliada de `scripts/limpiar.py` para generar también `motivos_especificos.json`, `riesgo.json` y `catalogo_motivos.json`, y agregar `cod_motgen` a `motivos.json`. La spec `003-acl-datos` asume esa versión.
+Notas de lectura:
+
+- Algunas celdas pueden faltar: los conteos de 1 a 4 se publican como `null` y, por supresión complementaria, pueden faltar otras celdas.
+- La suma de los motivos o de riesgo no siempre da el total de la EPS, por esa supresión.
+
+La spec `003-acl-datos` usa esta versión.
 
 ## Cómo regenerar
 
-1. Descarga los TXT/ZIP de reclamos de Supersalud (2025-1, 2025-2, 2026-1) a una carpeta **fuera** del repositorio, por ejemplo `../reclamos/`.
+1. Descarga los TXT/ZIP de reclamos de Supersalud (2025-1, 2025-2, 2026-1) a una carpeta **fuera** del repositorio, por ejemplo `../reclamos/`. Los nombres reales de los ZIP se pueden pasar como `../reclamos/*.zip`.
 2. Desde la raíz del repositorio:
 
 ```bash

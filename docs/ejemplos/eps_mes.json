@@ -1,0 +1,32 @@
+[
+ {
+  "periodo": "2025-01",
+  "eps_id": "sura",
+  "reclamos": 5619,
+  "tasa_10k": 33.4
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "savia",
+  "reclamos": 2251,
+  "tasa_10k": 45.7
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "salud-total",
+  "reclamos": 2061,
+  "tasa_10k": 60.0
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "nueva-eps",
+  "reclamos": 2488,
+  "tasa_10k": 103.1
+ },
+ {
+  "periodo": "2025-01",
+  "eps_id": "sanitas",
+  "reclamos": 541,
+  "tasa_10k": 52.4
+ }
+]
