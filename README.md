@@ -35,6 +35,11 @@ uv run pytest -q
 
 Documentación interactiva en `http://localhost:8000/docs`. Sin clave de Gemini el chat responde en modo respaldo.
 
+## Despliegue
+
+- URL base: `https://catedrati-mi-eps-api.onrender.com`. La API vive en `/api/v1` y la documentación interactiva en `/docs`; la raíz `/` responde 404.
+- El plan gratuito de Render apaga el servicio tras 15 minutos sin tráfico; la primera petición puede tardar cerca de un minuto (tiempo estimado según la documentación, aún no medido).
+
 ## Cómo usamos la IA
 
 - **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. Las respuestas con cifras que no vienen de una herramienta se descartan.

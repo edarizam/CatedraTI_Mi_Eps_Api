@@ -5,7 +5,9 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 ## Estado actual (4 de diciembre de 2026)
 - `001` a `007` implementadas: salud, dominio, datos, panorama, ficha, metadatos, guía y chat.
   760 pruebas (la de Gemini real, marca `gemini`, no corre por defecto y aún no se ha corrido).
-- Siguiente: `008-chat-guardas` (Juan José) o `009-despliegue-render` (Andrés).
+- `009` cerrada sin spec propia: https://catedrati-mi-eps-api.onrender.com (Render, Virginia, auto-deploy
+  desde `main`). Arranque en frío sin medir (estimado ~1 min).
+- Siguiente: `008-chat-guardas` (Juan José).
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -34,7 +36,8 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - Avisar al front: `fuentes[].herramienta` es el identificador; el back no recorta `respuesta` (recorta
   `mensajesParaEnviar`); su contrato provisional difiere en salud, panorama, ficha y metadatos.
 - Avisar al front: `porcentajeTexto` puede ser "0,0 %" con reclamos > 0.
-- 009: URL del front en `CORS_ORIGIN`; confirmar cuándo se duerme Render.
+- Render: sin variables aún (CORS por defecto `http://localhost:3000`). Agregar la URL de Vercel a
+  `CORS_ORIGIN` y medir el arranque en frío después de la entrega.
 - RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs
