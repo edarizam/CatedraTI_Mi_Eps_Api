@@ -8,9 +8,18 @@ guardados en data/raw/ la primera vez; borrar ese archivo para volver a descarga
 Salidas en data/processed/: solo totales, sin datos por persona. El catálogo de motivos se arma
 con todas las filas del país (solo códigos y textos oficiales).
 """
-import csv, gzip, io, json, sys, urllib.parse, urllib.request, zipfile
+
+import csv
+import gzip
+import io
+import json
+import sys
+import urllib.parse
+import urllib.request
+import zipfile
 from collections import Counter
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 MEDELLIN = "05001"
@@ -32,13 +41,19 @@ FUENTES_AFILIADOS = {"tq4m-hmg2": "sum(cantidad)", "d7a5-cnra": "sum(cantidad::n
 RAW = Path("data/raw/afiliados_medellin.json")
 OUT = Path("data/processed")
 
+
 def descargar_afiliados():
     if RAW.exists():
         return json.loads(RAW.read_text(encoding="utf-8"))
     filas = []
     for conjunto, suma in FUENTES_AFILIADOS.items():
-        consulta = urllib.parse.urlencode({
-            "$select": f"ent_id,{suma} AS total", "$where": "mnc_nombre='MEDELLIN'", "$group": "ent_id"})
+        consulta = urllib.parse.urlencode(
+            {
+                "$select": f"ent_id,{suma} AS total",
+                "$where": "mnc_nombre='MEDELLIN'",
+                "$group": "ent_id",
+            }
+        )
         url = f"https://www.datos.gov.co/resource/{conjunto}.json?{consulta}"
         with urllib.request.urlopen(url, timeout=120) as r:
             filas += [{"conjunto": conjunto, **f} for f in json.load(r)]
@@ -46,6 +61,7 @@ def descargar_afiliados():
     RAW.parent.mkdir(parents=True, exist_ok=True)
     RAW.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     return datos
+
 
 def flujos(ruta):
     if ruta.lower().endswith(".zip"):
@@ -57,6 +73,7 @@ def flujos(ruta):
         yield lambda: gzip.open(ruta, "rb")
     else:
         yield lambda: open(ruta, "rb")
+
 
 def filas_de(abre):
     enc = "utf-8-sig"
@@ -73,12 +90,90 @@ def filas_de(abre):
         lector.fieldnames = [c.strip().lower() for c in lector.fieldnames]
         yield from lector
 
+
 def semestre(anio, mes):
     return f"{anio}-S{1 if mes <= 6 else 2}"
+
+
+def redondear_decimal(valor):
+    # Igual que app/domain/formato.redondear(valor, 1): mitad hacia arriba sobre str(valor),
+    # para que 0,25 dé 0,3 y 0,35 dé 0,4 (el round() de Python redondea el empate al par).
+    return float(Decimal(str(valor)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def tasa_10k(reclamos, afiliados):
+    return redondear_decimal(reclamos / afiliados * 10000)
+
+
+def publicable(v):
+    return None if 0 < v < MIN_CELDA else v
+
+
+def tasa_publicada(v, afiliados):
+    return None if publicable(v) is None else tasa_10k(v, afiliados)
+
+
+def residual_seguro(total, suma_publicada, ocultas):
+    # La resta total - publicadas no debe revelar un conteo de 1 a 4: sirve si es 0 (nada
+    # oculto) o si hay al menos 2 ocultas y la suma de ellas es 5 o más.
+    residual = total - suma_publicada
+    return residual == 0 or (ocultas >= 2 and residual >= MIN_CELDA)
+
+
+def publicar_con_complementaria(total, celdas):
+    """Celdas publicables de un grupo (semestre y EPS, o motivo general).
+
+    Además de las de 1 a 4, oculta la celda publicada más pequeña mientras la resta
+    total - publicadas pueda revelar un conteo de 1 a 4. No agrega filas: solo omite.
+    Si el total es None o está entre 1 y 4, el grupo no se publica.
+    """
+    if total is None or publicable(total) is None:
+        return {}
+    visibles = {k: v for k, v in celdas.items() if v >= MIN_CELDA}
+    while visibles:
+        ocultas = len(celdas) - len(visibles)
+        if residual_seguro(total, sum(visibles.values()), ocultas):
+            return visibles
+        del visibles[min(visibles, key=lambda k: (visibles[k], k))]
+    return {}
+
+
+def publicar_grupos(celdas, totales, grupo_de):
+    """Aplica publicar_con_complementaria a cada grupo. totales: grupo -> total (o None)."""
+    por_grupo = {}
+    for clave, v in celdas.items():
+        por_grupo.setdefault(grupo_de(clave), {})[clave] = v
+    publicado = {}
+    for grupo, cs in por_grupo.items():
+        publicado.update(publicar_con_complementaria(totales.get(grupo), cs))
+    return publicado
+
+
+def verificar_meses(totales, meses):
+    """totales: (semestre, eps) -> total; meses: (semestre, eps, periodo) -> reclamos.
+
+    Sale sin escribir nada si la supresión mensual dejaría revelar un conteo de 1 a 4.
+    No imprime valores ocultos.
+    """
+    for (sem, eps), total in totales.items():
+        valores = [v for k, v in meses.items() if k[:2] == (sem, eps)]
+        visibles = sum(v for v in valores if v >= MIN_CELDA)
+        ocultas = sum(1 for v in valores if v < MIN_CELDA)
+        if publicable(total) is None:
+            ok = visibles == 0
+        else:
+            ok = residual_seguro(total, visibles, ocultas)
+        if not ok:
+            sys.exit(
+                f"Supresión mensual incumple la regla en {sem} / {eps}. "
+                "No se escribe ningún archivo."
+            )
+
 
 def guardar(nombre, datos):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / nombre).write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+
 
 def main(rutas):
     alias = {a: i for i, (_, a, _) in EPS.items()}
@@ -99,7 +194,10 @@ def main(rutas):
                 leidas += 1
                 anio, mes = int(fila["periodo"]), int(fila["mes"])
                 if meses.setdefault((anio, mes), origen) != origen:
-                    sys.exit(f"El mes {anio}-{mes:02d} viene en dos archivos: revisa que no estén repetidos.")
+                    sys.exit(
+                        f"El mes {anio}-{mes:02d} viene en dos archivos: "
+                        "revisa que no estén repetidos."
+                    )
                 motivo = (fila["cod_motgen"].strip(), fila["motivo_general"].strip())
                 especifico = (fila["cod_motesp"].strip(), fila["motivo_especifico"].strip())
                 catalogo.setdefault(especifico, motivo)
@@ -125,46 +223,149 @@ def main(rutas):
         if n != 6:
             print(f"AVISO: {s} tiene {n} meses de 6")
 
-    def publicable(v):
-        return None if 0 < v < MIN_CELDA else v
-
-    def tasa(v, e):
-        return None if publicable(v) is None else round(v / afiliados[e] * 10000, 1)
-
     resumen = []
     for s in semestres:
         for e in validas:
             v = sum(c for (a, m, i), c in mensual.items() if i == e and semestre(a, m) == s)
-            resumen.append({"semestre": s, "eps_id": e, "eps_nombre": EPS[e][0],
-                            "reclamos": publicable(v), "afiliados": afiliados[e], "tasa_10k": tasa(v, e)})
+            resumen.append(
+                {
+                    "semestre": s,
+                    "eps_id": e,
+                    "eps_nombre": EPS[e][0],
+                    "reclamos": publicable(v),
+                    "afiliados": afiliados[e],
+                    "tasa_10k": tasa_publicada(v, afiliados[e]),
+                }
+            )
+    # Supresión complementaria: todo se calcula antes de escribir, por si una regla falla.
+    totales = Counter()
+    for (sem_m, eps_m, _, _), v in motivos.items():
+        totales[(sem_m, eps_m)] += v
+    totales_validos = {k: t for k, t in totales.items() if k[1] in validas}
+    verificar_meses(
+        totales_validos,
+        {
+            (semestre(a, m), e, f"{a}-{m:02d}"): v
+            for (a, m, e), v in mensual.items()
+            if e in validas
+        },
+    )
+    motivos_pub = publicar_grupos(
+        {k: v for k, v in motivos.items() if k[1] in validas},
+        totales,
+        lambda k: k[:2],
+    )
+    riesgo_pub = publicar_grupos(
+        {k: v for k, v in riesgo.items() if k[1] in validas},
+        totales,
+        lambda k: k[:2],
+    )
+    # Un específico solo se publica si su motivo general está publicado completo (todas sus
+    # filas en motivos.json); su total es el del general.
+    general_ok, total_general = {}, Counter()
+    for fila_m in motivos:
+        clave = fila_m[:3]
+        total_general[clave] += motivos[fila_m]
+        general_ok[clave] = general_ok.get(clave, True) and fila_m in motivos_pub
+    especificos_pub = publicar_grupos(
+        {k: v for k, v in especificos.items() if k[1] in validas},
+        {k: (total_general[k] if general_ok[k] else None) for k in total_general},
+        lambda k: k[:3],
+    )
+    suprimidos = {
+        "motivos.json": (motivos, motivos_pub),
+        "motivos_especificos.json": (especificos, especificos_pub),
+        "riesgo.json": (riesgo, riesgo_pub),
+    }
     guardar("eps_semestre.json", resumen)
-    guardar("eps_mes.json", [
-        {"periodo": f"{a}-{m:02d}", "eps_id": e, "reclamos": publicable(mensual[(a, m, e)]),
-         "tasa_10k": tasa(mensual[(a, m, e)], e)} for a, m in sorted(meses) for e in validas])
-    guardar("motivos.json", [
-        {"semestre": s, "eps_id": e, "cod_motgen": c, "motivo": mo, "reclamos": v}
-        for (s, e, c, mo), v in sorted(motivos.items()) if v >= MIN_CELDA and e in validas])
-    guardar("motivos_especificos.json", [
-        {"semestre": s, "eps_id": e, "cod_motgen": cg, "cod_motesp": c, "motivo_especifico": mo, "reclamos": v}
-        for (s, e, cg, c, mo), v in sorted(especificos.items()) if v >= MIN_CELDA and e in validas])
-    guardar("riesgo.json", [
-        {"semestre": s, "eps_id": e, "clasificacion": c, "reclamos": v}
-        for (s, e, c), v in sorted(riesgo.items()) if v >= MIN_CELDA and e in validas])
-    guardar("catalogo_motivos.json", [
-        {"cod_motgen": g[0], "motivo_general": g[1], "cod_motesp": esp[0], "motivo_especifico": esp[1]}
-        for esp, g in sorted(catalogo.items(), key=lambda x: (x[1][0], x[0][0]))])
+    guardar(
+        "eps_mes.json",
+        [
+            {
+                "periodo": f"{a}-{m:02d}",
+                "eps_id": e,
+                "reclamos": publicable(mensual[(a, m, e)]),
+                "tasa_10k": tasa_publicada(mensual[(a, m, e)], afiliados[e]),
+            }
+            for a, m in sorted(meses)
+            for e in validas
+        ],
+    )
+    guardar(
+        "motivos.json",
+        [
+            {"semestre": s, "eps_id": e, "cod_motgen": c, "motivo": mo, "reclamos": v}
+            for (s, e, c, mo), v in sorted(motivos_pub.items())
+        ],
+    )
+    guardar(
+        "motivos_especificos.json",
+        [
+            {
+                "semestre": s,
+                "eps_id": e,
+                "cod_motgen": cg,
+                "cod_motesp": c,
+                "motivo_especifico": mo,
+                "reclamos": v,
+            }
+            for (s, e, cg, c, mo), v in sorted(especificos_pub.items())
+        ],
+    )
+    guardar(
+        "riesgo.json",
+        [
+            {"semestre": s, "eps_id": e, "clasificacion": c, "reclamos": v}
+            for (s, e, c), v in sorted(riesgo_pub.items())
+        ],
+    )
+    guardar(
+        "catalogo_motivos.json",
+        [
+            {
+                "cod_motgen": g[0],
+                "motivo_general": g[1],
+                "cod_motesp": esp[0],
+                "motivo_especifico": esp[1],
+            }
+            for esp, g in sorted(catalogo.items(), key=lambda x: (x[1][0], x[0][0]))
+        ],
+    )
     ultimo = max(meses)
-    guardar("meta.json", {
-        "territorio": "Medellín (05001)", "desde": "%d-%02d" % min(meses), "hasta": "%d-%02d" % ultimo,
-        "filas_leidas": leidas, "afiliados_descargados": bdua["fecha_descarga"],
-        "fuentes": [
-            {"nombre": "Supersalud, base de reclamos en salud", "licencia": "CC BY 4.0"},
-            {"nombre": "ADRES, afiliados BDUA (datos.gov.co: tq4m-hmg2, d7a5-cnra)", "licencia": "CC BY-SA 4.0"}]})
+    guardar(
+        "meta.json",
+        {
+            "territorio": "Medellín (05001)",
+            "desde": "%d-%02d" % min(meses),
+            "hasta": "%d-%02d" % ultimo,
+            "filas_leidas": leidas,
+            "afiliados_descargados": bdua["fecha_descarga"],
+            "fuentes": [
+                {"nombre": "Supersalud, base de reclamos en salud", "licencia": "CC BY 4.0"},
+                {
+                    "nombre": "ADRES, afiliados BDUA (datos.gov.co: tq4m-hmg2, d7a5-cnra)",
+                    "licencia": "CC BY-SA 4.0",
+                },
+            ],
+        },
+    )
 
     print(f"Filas leídas: {leidas}")
     for r in resumen:
-        print(f"{r['semestre']}  {r['eps_nombre']:<12} reclamos={r['reclamos']} afiliados={r['afiliados']} tasa={r['tasa_10k']}")
-    print("Entidades fuera (100 o más reclamos):", {k: v for k, v in excluidas.most_common() if v >= 100})
+        print(
+            f"{r['semestre']}  {r['eps_nombre']:<12} reclamos={r['reclamos']} "
+            f"afiliados={r['afiliados']} tasa={r['tasa_10k']}"
+        )
+    for nombre, (crudo, pub) in suprimidos.items():
+        extra = sum(
+            1 for k, v in crudo.items() if k[1] in validas and v >= MIN_CELDA and k not in pub
+        )
+        print(f"Supresión complementaria, celdas adicionales ocultas en {nombre}: {extra}")
+    print(
+        "Entidades fuera (100 o más reclamos):",
+        {k: v for k, v in excluidas.most_common() if v >= 100},
+    )
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

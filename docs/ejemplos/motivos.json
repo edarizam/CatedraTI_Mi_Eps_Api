@@ -1,0 +1,37 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA PRESTACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 546
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "motivo": "NEGACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 643
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "motivo": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y OTROS ELEMENTOS COMPLEMENTARIOS PARA LA ATENCIÓN DEL USUARIO",
+  "reclamos": 87
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "201",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN EN SALUD POR FALTA DE OPORTUNIDAD",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "motivo": "INSATISFACCIÓN RELACIONADA CON TRÁMITES ADMINISTRATIVOS",
+  "reclamos": 94
+ }
+]

@@ -1,0 +1,3386 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 276
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 150
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 87
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 345
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 168
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 122
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 50
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 36
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 19
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 1878
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 50
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1451
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 2114
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 221
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10107",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA RESPUESTA DE LA JUNTA MÉDICA O COMITÉ PARA TECNOLOGÍAS EN SALUD Y OTROS SERVICIOS",
+  "reclamos": 16
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 3004
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 70
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1558
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 4480
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 350
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 266
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 580
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 68
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 25
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 69
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 62
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 28
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 74
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 2339
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 97
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1216
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 751
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 79
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 2715
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 88
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 862
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 1467
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 284
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 291
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 71
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 743
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 66
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 51
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 39
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 56
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 58
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 43
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 99
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 384
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 656
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 367
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 218
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 561
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 20
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 196
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 380
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 17
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 191
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 115
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 226
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 36
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 8
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 21
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 17
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 52
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 3491
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 110
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1618
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 913
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 248
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 3514
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 52
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1179
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 1605
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 187
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 398
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 28
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 678
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 71
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 209
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 132
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 38
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 23
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 7630
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 439
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 5471
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 2874
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 252
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10106",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL TRASLADO EN AMBULANCIA",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10107",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA RESPUESTA DE LA JUNTA MÉDICA O COMITÉ PARA TECNOLOGÍAS EN SALUD Y OTROS SERVICIOS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 5520
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 2391
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 4132
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 194
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 1304
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 1342
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 2922
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 343
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 109
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 280
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 217
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40201",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN AL USUARIO",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40202",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN PARA PROGRAMACIÓN DE CITAS O PROCEDIMIENTOS DE LOS PRESTADORES DE SERVICIOS DE SALUD",
+  "reclamos": 16
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 34
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 262
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 149
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 319
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 149
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 559
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 66
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 358
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 232
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 67
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 442
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 230
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 153
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 62
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 29
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 1696
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 44
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1428
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 1959
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 241
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10107",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA RESPUESTA DE LA JUNTA MÉDICA O COMITÉ PARA TECNOLOGÍAS EN SALUD Y OTROS SERVICIOS",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 2623
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1660
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 5093
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 79
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 290
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 308
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 534
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 136
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 44
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 33
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 19
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 85
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 21
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 91
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 25
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 39
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 128
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 39
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 2647
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 143
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1461
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 410
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 73
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 2394
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 136
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 886
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 811
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 522
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 695
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 123
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 1195
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 99
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 27
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 54
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 79
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "402",
+  "cod_motesp": "40201",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN AL USUARIO",
+  "reclamos": 19
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "402",
+  "cod_motesp": "40202",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN PARA PROGRAMACIÓN DE CITAS O PROCEDIMIENTOS DE LOS PRESTADORES DE SERVICIOS DE SALUD",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 73
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 51
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 142
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 47
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 20
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 429
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 694
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 456
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 194
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 40
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 743
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 260
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 389
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 201
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 142
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 295
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 36
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 21
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 25
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 56
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 4539
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 116
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 2418
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 810
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 345
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 4467
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 78
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1842
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 1844
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 160
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 487
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 763
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 108
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 47
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 38
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "402",
+  "cod_motesp": "40201",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN AL USUARIO",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "402",
+  "cod_motesp": "40202",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN PARA PROGRAMACIÓN DE CITAS O PROCEDIMIENTOS DE LOS PRESTADORES DE SERVICIOS DE SALUD",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 202
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 22
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 143
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 28
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 42
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 9215
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 500
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 6642
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 2841
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 243
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10106",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL TRASLADO EN AMBULANCIA",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10107",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA RESPUESTA DE LA JUNTA MÉDICA O COMITÉ PARA TECNOLOGÍAS EN SALUD Y OTROS SERVICIOS",
+  "reclamos": 20
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 6530
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 272
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 3195
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 5025
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 1748
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 1527
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 221
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 3136
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10305",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA EL TRASLADO EN AMBULANCIA",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 390
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 187
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 326
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "301",
+  "cod_motesp": "30101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA PLANTA FÍSICA, ESPACIOS, MUEBLES Y DOTACIÓN INAPROPIADA",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "302",
+  "cod_motesp": "30201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON FALLAS EN EL MANEJO, ALMACENAMIENTO Y/O DISPENSACIÓN DE MEDICAMENTOS Y DISPOSITIVOS MÉDICOS",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 302
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40201",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN AL USUARIO",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40202",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN PARA PROGRAMACIÓN DE CITAS O PROCEDIMIENTOS DE LOS PRESTADORES DE SERVICIOS DE SALUD",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 63
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 377
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 207
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 344
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 162
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 19
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 666
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 80
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 287
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 175
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 60
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 338
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 179
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 182
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 26
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 49
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 37
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 1268
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 38
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1143
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 1251
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 299
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 1667
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 45
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1289
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 3104
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 58
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 295
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 223
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 465
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 90
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 41
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 93
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 41
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 90
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 32
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 15
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 121
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 33
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 2769
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 223
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 1546
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 432
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 98
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 2269
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 112
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 799
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 739
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 29
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 416
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 419
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 762
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 108
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 38
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 58
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 64
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 80
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 87
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 168
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 52
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 16
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 379
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 782
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 491
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 238
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 48
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 666
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 257
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 567
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "102",
+  "cod_motesp": "10207",
+  "motivo_especifico": "NEGACIÓN EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 11
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 302
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 134
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 318
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 34
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 14
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 18
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 23
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 41
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 36
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 23
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 52
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 16
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 5161
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 171
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 3284
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 711
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 458
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 5131
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 92
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 2435
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 1475
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 217
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 609
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 1003
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 95
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 35
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 55
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 35
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 12
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 274
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 37
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 236
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 42
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 9
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 56
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10101",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LAS CITAS O CONSULTAS",
+  "reclamos": 10535
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10102",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 555
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10103",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 6991
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10104",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA ENTREGA O ENTREGA INCOMPLETA DE TECNOLOGÍAS EN SALUD Y/O PRESTACIÓN DE OTROS SERVICIOS",
+  "reclamos": 1707
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10105",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL PROCESO DE REFERENCIA Y CONTRARREFERENCIA",
+  "reclamos": 412
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10106",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN EL TRASLADO EN AMBULANCIA",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "101",
+  "cod_motesp": "10107",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA RESPUESTA DE LA JUNTA MÉDICA O COMITÉ PARA TECNOLOGÍAS EN SALUD Y OTROS SERVICIOS",
+  "reclamos": 13
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10201",
+  "motivo_especifico": "NEGACIÓN EN LA ASIGNACIÓN DE CITAS O CONSULTAS",
+  "reclamos": 5945
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10202",
+  "motivo_especifico": "NEGACIÓN DE SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 298
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10203",
+  "motivo_especifico": "NEGACIÓN EN LA ATENCIÓN EN OTROS SERVICIOS DE SALUD",
+  "reclamos": 2748
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "102",
+  "cod_motesp": "10204",
+  "motivo_especifico": "NEGACIÓN PARA LA ENTREGA DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS AUTORIZADOS",
+  "reclamos": 2348
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10301",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE TECNOLOGÍAS EN SALUD Y/O DE OTROS SERVICIOS",
+  "reclamos": 1939
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10302",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE CITAS DE CONSULTA",
+  "reclamos": 1448
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10303",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA SERVICIOS DE COMPLEMENTACIÓN TERAPÉUTICA",
+  "reclamos": 193
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10304",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN DE OTROS SERVICIOS DE SALUD",
+  "reclamos": 2536
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "103",
+  "cod_motesp": "10305",
+  "motivo_especifico": "FALTA DE OPORTUNIDAD EN LA AUTORIZACIÓN PARA EL TRASLADO EN AMBULANCIA",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20101",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ATENCIÓN POR PARTE DEL PERSONAL DE SALUD",
+  "reclamos": 433
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "201",
+  "cod_motesp": "20102",
+  "motivo_especifico": "INSATISFACCIÓN POR FALTA DE OPORTUNIDAD EN LA ENTREGA DE RESULTADOS DE AYUDAS DIAGNÓSTICAS",
+  "reclamos": 222
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "202",
+  "cod_motesp": "20201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL EN SALUD",
+  "reclamos": 327
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "301",
+  "cod_motesp": "30101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA PLANTA FÍSICA, ESPACIOS, MUEBLES Y DOTACIÓN INAPROPIADA",
+  "reclamos": 17
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "302",
+  "cod_motesp": "30201",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON FALLAS EN EL MANEJO, ALMACENAMIENTO Y/O DISPENSACIÓN DE MEDICAMENTOS Y DISPOSITIVOS MÉDICOS",
+  "reclamos": 6
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "401",
+  "cod_motesp": "40101",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON INSUFICIENCIA O DEFICIENCIAS EN LA CALIDAD DE LA INFORMACIÓN BRINDADA AL USUARIO",
+  "reclamos": 278
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40201",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN AL USUARIO",
+  "reclamos": 17
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "402",
+  "cod_motesp": "40202",
+  "motivo_especifico": "DIFICULTAD DE COMUNICACIÓN CON LOS CANALES DE ATENCIÓN PARA PROGRAMACIÓN DE CITAS O PROCEDIMIENTOS DE LOS PRESTADORES DE SERVICIOS DE SALUD",
+  "reclamos": 25
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "403",
+  "cod_motesp": "40301",
+  "motivo_especifico": "INSATISFACCIÓN RELACIONADA CON LA ATENCIÓN DEL PERSONAL ADMINISTRATIVO",
+  "reclamos": 67
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40401",
+  "motivo_especifico": "RESTRICCIÓN EN LA LIBRE ESCOGENCIA",
+  "reclamos": 312
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40402",
+  "motivo_especifico": "FALLAS O IRREGULARIDADES EN EL MANEJO TÉCNICO DE LA HISTORIA CLÍNICA Y/O REGISTROS ASISTENCIALES",
+  "reclamos": 249
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40403",
+  "motivo_especifico": "INCONSISTENCIAS EN LA AFILIACIÓN",
+  "reclamos": 542
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40404",
+  "motivo_especifico": "INCONSISTENCIA RELACIONADA CON COBROS Y/O APORTES",
+  "reclamos": 230
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "404",
+  "cod_motesp": "40405",
+  "motivo_especifico": "INCONSISTENCIA CON TRASLADOS DEL MUNICIPIO DE LA AFILIACIÓN Y SOLICITUDES DE MOVILIDAD O PORTABILIDAD",
+  "reclamos": 55
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40501",
+  "motivo_especifico": "NO RECONOCIMIENTO Y/O PAGO DE LAS PRESTACIONES ECONÓMICAS",
+  "reclamos": 644
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "cod_motgen": "405",
+  "cod_motesp": "40502",
+  "motivo_especifico": "NEGACIÓN Y/O FALTA DE OPORTUNIDAD EN EL RECONOCIMIENTO DE REEMBOLSOS",
+  "reclamos": 77
+ }
+]

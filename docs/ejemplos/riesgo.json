@@ -1,0 +1,32 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "clasificacion": "SIMPLE",
+  "reclamos": 995
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 6006
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "SIMPLE",
+  "reclamos": 10554
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 3034
+ }
+]

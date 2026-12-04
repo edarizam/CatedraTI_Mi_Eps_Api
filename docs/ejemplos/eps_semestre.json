@@ -1,0 +1,42 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "eps_nombre": "EPS Sura",
+  "reclamos": 37401,
+  "afiliados": 1683162,
+  "tasa_10k": 222.2
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "eps_nombre": "Savia Salud",
+  "reclamos": 14672,
+  "afiliados": 493017,
+  "tasa_10k": 297.6
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "eps_nombre": "Salud Total",
+  "reclamos": 11918,
+  "afiliados": 343465,
+  "tasa_10k": 347.0
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "eps_nombre": "Nueva EPS",
+  "reclamos": 16590,
+  "afiliados": 241341,
+  "tasa_10k": 687.4
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "eps_nombre": "Sanitas",
+  "reclamos": 3265,
+  "afiliados": 103313,
+  "tasa_10k": 316.0
+ }
+]

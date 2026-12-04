@@ -1,0 +1,254 @@
+[
+ {
+  "semestre": "2025-S1",
+  "eps_id": "coosalud",
+  "clasificacion": "SIMPLE",
+  "reclamos": 995
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 6006
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 30
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "SIMPLE",
+  "reclamos": 10554
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 3034
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 7
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "SIMPLE",
+  "reclamos": 8877
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sanitas",
+  "clasificacion": "SIMPLE",
+  "reclamos": 2409
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 3772
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "savia",
+  "clasificacion": "SIMPLE",
+  "reclamos": 10876
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 8037
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 28
+ },
+ {
+  "semestre": "2025-S1",
+  "eps_id": "sura",
+  "clasificacion": "SIMPLE",
+  "reclamos": 29336
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "coosalud",
+  "clasificacion": "SIMPLE",
+  "reclamos": 1253
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 6603
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 24
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "nueva-eps",
+  "clasificacion": "SIMPLE",
+  "reclamos": 10118
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 2848
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 5
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "salud-total",
+  "clasificacion": "SIMPLE",
+  "reclamos": 9792
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sanitas",
+  "clasificacion": "SIMPLE",
+  "reclamos": 2799
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 4845
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 28
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "savia",
+  "clasificacion": "SIMPLE",
+  "reclamos": 13760
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 9618
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 21
+ },
+ {
+  "semestre": "2025-S2",
+  "eps_id": "sura",
+  "clasificacion": "SIMPLE",
+  "reclamos": 34876
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "coosalud",
+  "clasificacion": "SIMPLE",
+  "reclamos": 995
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 4507
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 39
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "nueva-eps",
+  "clasificacion": "SIMPLE",
+  "reclamos": 7244
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 2809
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 10
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "salud-total",
+  "clasificacion": "SIMPLE",
+  "reclamos": 9010
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sanitas",
+  "clasificacion": "SIMPLE",
+  "reclamos": 2998
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 5722
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 73
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "savia",
+  "clasificacion": "SIMPLE",
+  "reclamos": 15941
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "clasificacion": "PRIORIZADO",
+  "reclamos": 8629
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "clasificacion": "RIESGO VITAL",
+  "reclamos": 48
+ },
+ {
+  "semestre": "2026-S1",
+  "eps_id": "sura",
+  "clasificacion": "SIMPLE",
+  "reclamos": 32726
+ }
+]
