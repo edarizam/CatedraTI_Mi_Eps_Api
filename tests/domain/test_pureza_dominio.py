@@ -44,6 +44,7 @@ def test_dominio_tiene_sus_modulos():
         "entidades.py",
         "errores.py",
         "formato.py",
+        "guia.py",
         "metadatos.py",
         "panorama.py",
         "reglas.py",
@@ -68,3 +69,8 @@ def test_dominio_no_abre_archivos():
 def test_dominio_no_usa_round():
     for archivo in _archivos():
         assert "round(" not in archivo.read_text(encoding="utf-8"), archivo.name
+
+
+def test_guia_no_usa_fecha_ni_hora():
+    modulos = _modulos(DOMINIO / "guia.py")
+    assert not modulos & {"datetime", "time"}

@@ -50,8 +50,8 @@ Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
 **Back (`CatedraTI_Mi_Eps_Api`, Render):**
 
 ```
-app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes (riesgo y guía de reclamo, planeados)
-app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ServicioFicha (ficha.py); armar_metadatos (metadatos.py); guía y chat (planeados)
+app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes, riesgo y guía de reclamo (guia.py)
+app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ServicioFicha (ficha.py); armar_metadatos (metadatos.py); chat (planeado)
 app/infrastructure/datos/   ACL: data/processed -> dominio
 app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas (planeado)
 app/http/                   esquemas.py (contrato), rutas, errores y middlewares
@@ -92,8 +92,8 @@ Reglas de dependencias: `domain` no importa nada de otras capas; `application` s
 | `Metadatos` y `Fuente` | Territorio, rango de meses, filas leídas y fuentes |
 | `Variacion` | Estable entre -5 % y +5 % |
 | `resumen_medellin(...)` y `resumen_comparacion(...)` | Frases del panorama con plantillas fijas |
-| `clasificar_riesgo(situacion)` (planeado) | Nivel y plazo, tabla abajo |
-| `guia_reclamo(motivo, situacion)` (planeado) | Pasos, canales, plazos y soportes |
+| `clasificar_riesgo(situacion)` | Nivel, plazo y fuentes; tabla abajo |
+| `guia_reclamo(motivo, situacion)` | Nivel, plazo, pasos, canales, soportes, nota, aviso y fuentes; `motivo` puede ser `null`. Reglas y textos en `specs/006-guia-reclamo/spec.md` |
 
 ### Riesgo y plazos (para la guía de reclamo)
 
@@ -107,6 +107,8 @@ Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y
 | Ninguna de las anteriores | Simple | 72 horas |
 
 La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y Gerson la revisan contra el texto de la circular antes de publicar.
+
+La spec 006 toma "riesgo vital" como riesgo para la vida o la integridad y deja las dudas R-1 a R-5 para esa revisión; mientras sigan abiertas, no se despliega POST /chat con guia_reclamo.
 
 ## ACL (capa anticorrupción)
 
