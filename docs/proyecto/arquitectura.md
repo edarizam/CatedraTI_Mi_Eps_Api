@@ -51,9 +51,9 @@ Los archivos de Supersalud (1,7 GB) **no se suben a ningún lado**:
 
 ```
 app/domain/                 Entidades y reglas puras: Semestre, Eps, IndicadorEps, conteos, metadatos, tasas, variación, resúmenes, riesgo y guía de reclamo (guia.py)
-app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ServicioFicha (ficha.py); armar_metadatos (metadatos.py); chat (planeado)
+app/application/            Puerto RepositorioDatos y errores de consulta (puertos.py); ServicioPanorama (panorama.py, modelos_panorama.py); ServicioFicha (ficha.py); armar_metadatos (metadatos.py); ServicioChat (chat.py), herramientas del chat (herramientas_chat.py), respuesta y respaldo (respuesta_chat.py) y puerto ModeloChat (puertos.py)
 app/infrastructure/datos/   ACL: data/processed -> dominio
-app/infrastructure/agente/  Agente de LangChain con Gemini y sus herramientas (planeado)
+app/infrastructure/agente/  Adaptador de ModeloChat con LangChain y Gemini (gemini.py); las herramientas viven en application/
 app/http/                   esquemas.py (contrato), rutas, errores y middlewares
 app/config.py  app/main.py
 tests/  scripts/exportar_openapi.py  scripts/limpiar.py  scripts/perfilar.py
@@ -108,7 +108,7 @@ Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y
 
 La fila del nivel priorizado interpreta "poblaciones vulnerables"; Juan José y Gerson la revisan contra el texto de la circular antes de publicar.
 
-La spec 006 toma "riesgo vital" como riesgo para la vida o la integridad y deja las dudas R-1 a R-5 para esa revisión; mientras sigan abiertas, no se despliega POST /chat con guia_reclamo.
+La spec 006 toma "riesgo vital" como riesgo para la vida o la integridad y deja las dudas R-1 a R-5 para esa revisión; mientras sigan abiertas, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-1).
 
 ## ACL (capa anticorrupción)
 
@@ -147,7 +147,7 @@ Un código no reconocido (`cod_motgen` fuera de la tabla o `cod_motesp` fuera de
 
 ## Endpoints
 
-URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET /salud`, el panorama, la ficha y los metadatos; `POST /chat` es el plan de las specs siguientes.
+URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET /salud`, el panorama, la ficha, los metadatos y `POST /chat` (spec 007; las guardas llegan con la spec 008).
 
 | Método y ruta | Servicio | Respuesta | Errores | Caché |
 | --- | --- | --- | --- | --- |
@@ -156,7 +156,7 @@ URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET 
 | `GET /panorama/comparacion?eps=savia,sura&semestre=` | `ServicioPanorama.comparar` | `RespuestaPanorama` (misma forma) | 400, 404 | `public, max-age=600` |
 | `GET /eps/{epsId}?semestre=` | `ServicioFicha.obtener` | `RespuestaFicha` | 400, 404 | `public, max-age=600` |
 | `GET /metadatos` | `armar_metadatos` | `RespuestaMetadatos` | 500 | `public, max-age=3600` |
-| `POST /chat` | `ChatService.responder` | `ChatResponse` | 400, 429, 500 | `no-store` |
+| `POST /chat` | `ServicioChat.responder` | `ChatResponse` | 400, 429, 500 | `no-store` |
 
 - `semestre` es opcional (por defecto el último); la comparación es contra el mismo semestre del año anterior.
 - `eps` acepta de 1 a 6 identificadores; vacío o desconocido responde 400.
@@ -210,9 +210,9 @@ Ejemplo recortado de `GET /api/v1/panorama/comparacion?eps=savia`:
 
 ## Chatbot "Pregúntale a los datos"
 
-Es la función con IA (planeada; aún no existe en el código). Un solo chat, sin pestañas, abierto desde el botón inferior derecho, el aviso discreto o "Mi reclamo" en el encabezado. Al abrirse dice qué sabe hacer y ofrece preguntas de ejemplo.
+Es la función con IA (spec 007; forma completa y reglas en `specs/007-chat-agente/spec.md`). Un solo chat, sin pestañas, abierto desde el botón inferior derecho, el aviso discreto o "Mi reclamo" en el encabezado. Al abrirse dice qué sabe hacer y ofrece preguntas de ejemplo.
 
-**Cómo funciona:** un agente de LangChain con `ChatGoogleGenerativeAI` (Gemini) y `bind_tools`. Gemini decide qué herramienta llamar; las herramientas llaman a los servicios del dominio y devuelven cifras ya calculadas. Máximo 4 llamadas a herramientas por pregunta y 20 segundos por respuesta.
+**Cómo funciona:** un agente de LangChain con `ChatGoogleGenerativeAI` (Gemini) y `bind_tools`. Gemini decide qué herramienta llamar; las herramientas llaman a los servicios del dominio y devuelven cifras ya calculadas. Máximo 4 llamadas a herramientas por pregunta y 20 segundos por respuesta. El bucle vive en `ServicioChat` (application); el adaptador de Gemini solo da un paso.
 
 | Herramienta | Qué devuelve |
 | --- | --- |
@@ -221,7 +221,7 @@ Es la función con IA (planeada; aún no existe en el código). Un solo chat, si
 | `ficha_eps(eps, semestre)` | Detalle de una EPS |
 | `ranking(semestre)` | Orden de las EPS por tasa |
 | `motivos(eps, semestre)` | En qué se concentran los reclamos |
-| `guia_reclamo(motivo, situacion)` | Nivel de riesgo, plazo, pasos y soportes |
+| `guia_reclamo(situacion)` | Nivel de riesgo, plazo, pasos, soportes, nota y aviso; sin motivo (llama `guia_reclamo(None, situacion)`) |
 
 **Contrato:** `POST /chat` recibe los últimos mensajes (máximo 12, cada uno de hasta 1.000 caracteres) y, si hay, las EPS elegidas en el panel. Devuelve:
 

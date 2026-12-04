@@ -14,3 +14,8 @@ def test_dependencias_instaladas():
 
     version = tuple(int(x) for x in pydantic.VERSION.split(".")[:2])
     assert version >= (2, 11)
+
+
+def test_dependencias_del_agente():
+    import langchain_core  # noqa: F401
+    import langchain_google_genai  # noqa: F401

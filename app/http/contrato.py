@@ -18,5 +18,9 @@ def openapi_con_problemas(app: FastAPI) -> dict[str, Any]:
                     contenido = respuesta.get("content", {})
                     if codigo[:1] in ("4", "5") and "application/json" in contenido:
                         contenido[TIPO_PROBLEMA] = contenido.pop("application/json")
+        # Sin el 422, FastAPI deja sin uso sus esquemas de validación: el front no los tiene.
+        esquemas = esquema.get("components", {}).get("schemas", {})
+        for huerfano in ("HTTPValidationError", "ValidationError"):
+            esquemas.pop(huerfano, None)
         app.openapi_schema = esquema
     return app.openapi_schema

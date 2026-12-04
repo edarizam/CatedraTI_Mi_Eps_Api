@@ -7,7 +7,7 @@
 
 ## Specs
 
-- [ ] **007-chat-agente** · Depende de: 004, 005, 006
+- [x] **007-chat-agente** · Depende de: 004, 005, 006
   `POST /api/v1/chat` con hasta 12 mensajes de ≤1.000 caracteres. Puerto `ModeloChat` en `application/`; adaptador LangChain `ChatGoogleGenerativeAI` con `bind_tools`. Herramientas que solo llaman servicios: `panorama_medellin`, `comparar_eps`, `ficha_eps`, `ranking`, `motivos`, `guia_reclamo`. Máximo 4 llamadas a herramientas y 20 s. Respuesta: `respuesta`, `fuentes`, `sugerencias`, `accion` opcional (abrir ficha o comparación), `generadoPor` (`ia` | `respaldo`). Sin clave o con error: respuesta de respaldo con preguntas sugeridas. Pruebas con un `ModeloChat` falso (sin llamar a Google).
 
 - [ ] **008-chat-guardas** · Depende de: 007
