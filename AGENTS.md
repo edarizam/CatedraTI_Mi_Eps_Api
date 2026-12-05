@@ -3,7 +3,7 @@
 API de "Mi EPS en cifras": reclamos a EPS en Medellín (Supersalud + ADRES) y chatbot con Gemini. Lee también `docs/constitution.md` (manda sobre todo) y `BRIEF.md`.
 
 ## Stack
-Python 3.12, FastAPI, Pydantic v2, LangChain + `langchain-google-genai` (Gemini), slowapi, pytest. Dependencias con **uv** (nunca pip directo). Despliegue en Render (plan gratuito).
+Python 3.12, FastAPI, Pydantic v2, LangChain + `langchain-google-genai` (Gemini), limits, pytest. Dependencias con **uv** (nunca pip directo). Despliegue en Render (plan gratuito).
 
 ## Comandos
 - Instalar: `uv sync`
@@ -19,9 +19,9 @@ Python 3.12, FastAPI, Pydantic v2, LangChain + `langchain-google-genai` (Gemini)
 
 ## Capas (ver `docs/proyecto/arquitectura.md`)
 - `app/domain/`: reglas puras, sin FastAPI, sin LangChain, sin archivos.
-- `app/application/`: servicios y puertos (`typing.Protocol`) `RepositorioDatos` y `ModeloChat`.
+- `app/application/`: servicios y puertos (`typing.Protocol`) `RepositorioDatos` y `ModeloChat`; el chat (`chat.py`), sus herramientas (`herramientas_chat.py`, llaman servicios), la respuesta (`respuesta_chat.py`) y las guardas (`ocultar.py`, `cifras.py`).
 - `app/infrastructure/datos/`: ACL que lee `data/processed/*.json` y entrega objetos del dominio.
-- `app/infrastructure/agente/`: LangChain, Gemini y herramientas; las herramientas llaman servicios.
+- `app/infrastructure/agente/`: adaptador de LangChain y Gemini (`gemini.py`); da un solo paso del modelo.
 - `app/http/`: `esquemas.py` (contrato), rutas, errores `problem+json`, middlewares.
 
 ## Límites

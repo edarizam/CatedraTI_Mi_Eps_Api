@@ -201,9 +201,10 @@ ESQUEMAS_HERRAMIENTAS: tuple[dict[str, Any], ...] = (
     ),
     _herramienta(
         "guia_reclamo",
-        "Guía para reclamar: nivel de riesgo, plazo de la EPS, pasos, canales, soportes, "
-        "nota y aviso. "
-        "Cada dato de la situación es verdadero o falso; si la persona no lo dijo, es falso.",
+        "Guía para reclamar: nivel de riesgo, plazo de la EPS, pasos, canales, soportes, nota y "
+        "aviso. Cada dato de la situación es verdadero o falso. Márcalo verdadero si la persona lo"
+        " dijo o si lo que contó encaja en la descripción del dato (por ejemplo, un menor de edad "
+        "con cáncer cuenta como riesgo vital); si no, es falso.",
         {
             dato: {"type": "boolean", "description": _DESCRIPCIONES_SITUACION[dato]}
             for dato in DATOS_SITUACION

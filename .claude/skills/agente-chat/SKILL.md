@@ -1,6 +1,6 @@
 ---
 name: agente-chat
-description: Cómo construir y probar el chatbot "Pregúntale a los datos" con LangChain y Gemini (herramientas, límites, guardas de cifras y privacidad, respaldo sin clave). Úsala en las specs 007, 008 y 010 o al tocar app/infrastructure/agente.
+description: Cómo construir y probar el chatbot "Pregúntale a los datos" con LangChain y Gemini (herramientas, límites, guardas de cifras y privacidad, respaldo sin clave). Úsala en las specs 007, 008 y 010 o al tocar el chat en app/application/ (chat.py, herramientas_chat.py, respuesta_chat.py, ocultar.py, cifras.py), app/http/limite.py o app/infrastructure/agente.
 ---
 
 # Agente de chat
@@ -9,11 +9,13 @@ description: Cómo construir y probar el chatbot "Pregúntale a los datos" con L
 Gemini **elige herramientas y redacta**. Toda cifra, plazo y paso sale de una herramienta, y cada herramienta solo llama un servicio de `application/` (no calcula).
 
 ## Estructura
-- `app/application/puertos.py`: `ModeloChat` (Protocol) con `responder(mensajes, herramientas) -> ResultadoChat`.
-- `app/application/servicios/chat.py`: limpia PII, llama al modelo, verifica cifras, arma `respuesta`, `fuentes`, `sugerencias`, `accion`, `generadoPor`.
-- `app/infrastructure/agente/gemini.py`: `ChatGoogleGenerativeAI(model=settings.llm_model)` con `bind_tools`; bucle de herramientas con máximo 4 llamadas y 20 s en total.
-- `app/infrastructure/agente/herramientas.py`: `panorama_medellin`, `comparar_eps`, `ficha_eps`, `ranking`, `motivos`, `guia_reclamo`. Docstrings cortas en español: el modelo las lee para elegir.
-- `app/infrastructure/agente/prompt.py`: prompt de sistema corto (orienta, no da consejo médico ni legal, siempre nombra el semestre, responde en español sencillo, máximo ~120 palabras).
+- `app/application/puertos.py`: `ModeloChat` (Protocol) con `paso(conversacion) -> PasoModelo`: un solo paso del modelo.
+- `app/application/chat.py`: `ServicioChat` (bucle de herramientas, máximo 4 llamadas y 20 s) e `INSTRUCCION_SISTEMA`; oculta datos antes del modelo y verifica cifras después.
+- `app/application/herramientas_chat.py`: `panorama_medellin`, `comparar_eps`, `ficha_eps`, `ranking`, `motivos`, `guia_reclamo` y sus esquemas. Descripciones cortas en español: el modelo las lee para elegir.
+- `app/application/respuesta_chat.py`: respaldo, fuentes, acción, sugerencias, y nota y aviso de la guía.
+- `app/application/ocultar.py` y `app/application/cifras.py`: guardas puras (spec 008).
+- `app/infrastructure/agente/gemini.py`: `ChatGoogleGenerativeAI` con `bind_tools`; solo traduce un paso.
+- `app/http/limite.py`: 10 peticiones por minuto por IP en `/chat`; la IP sale de `X-Forwarded-For` según `PROXIES_CONFIANZA` (spec 008).
 
 ## Guardas
 1. **Entrada:** ocultar correos y secuencias de 6+ dígitos antes de enviar (`[oculto]`).

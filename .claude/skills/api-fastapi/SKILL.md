@@ -30,11 +30,11 @@ class Esquema(BaseModel):
 
 ## Errores
 - `application/problem+json` (RFC 9457): `type`, `title`, `status`, `detail`, `instance`.
-- `RequestValidationError` (422) se convierte en 400. 404 para EPS desconocida en ruta; 400 para `eps` vacío o desconocido en query. 429 de slowapi también como problema.
+- `RequestValidationError` (422) se convierte en 400. 404 para EPS desconocida en ruta; 400 para `eps` vacío o desconocido en query. 429 del límite de /chat (app/http/limite.py, con limits) también como problema.
 - Nunca incluir trazas ni texto del usuario en `detail`.
 
 ## Middlewares
-CORS solo a `CORS_ORIGIN`, GZip (`minimum_size=1000`), slowapi solo en `/chat`. `Cache-Control: public, max-age=3600` en `/panorama/medellin`.
+CORS solo a `CORS_ORIGIN`, GZip (`minimum_size=1000`), límite propio con limits solo en `/chat` (app/http/limite.py). `Cache-Control: public, max-age=3600` en `/panorama/medellin`.
 
 ## Pruebas
 - `TestClient` de FastAPI, un archivo por router en `tests/http/`.

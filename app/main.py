@@ -10,15 +10,18 @@ from fastapi.middleware.gzip import GZipMiddleware
 from app.config import Config
 from app.http.contrato import openapi_con_problemas
 from app.http.errores import registrar_errores
+from app.http.limite import MiddlewareLimiteChat
 from app.http.rutas import chat, ficha, metadatos, panorama, salud
 from app.infrastructure.agente.gemini import crear_modelo_chat
 from app.infrastructure.datos.errores import ErrorDatos
 from app.infrastructure.datos.repositorio_json import RepositorioJson
+from app.logs import configurar_logs
 
 logger = logging.getLogger(__name__)
 
 
 def crear_app(config: Config | None = None) -> FastAPI:
+    configurar_logs()
     config = config or Config()
     try:
         repositorio = RepositorioJson.cargar(config.datos_dir)
@@ -32,6 +35,7 @@ def crear_app(config: Config | None = None) -> FastAPI:
     app.state.modelo_chat = crear_modelo_chat(config)
     app.add_middleware(GZipMiddleware, minimum_size=1001)
     registrar_errores(app)
+    app.add_middleware(MiddlewareLimiteChat, proxies_confianza=config.proxies_confianza)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.origenes_cors,

@@ -18,6 +18,7 @@ TITULOS: dict[int, str] = {
     400: "Solicitud inválida",
     404: "No encontrado",
     405: "Método no permitido",
+    429: "Demasiadas solicitudes",
     500: "Error interno",
 }
 TITULO_GENERICO = "Error"
@@ -25,6 +26,7 @@ DETALLES: dict[int, str] = {
     400: "La solicitud tiene datos inválidos.",
     404: "La ruta pedida no existe.",
     405: "El método no está permitido en esta ruta.",
+    429: "Hiciste muchas preguntas seguidas. Espera un minuto y vuelve a intentarlo.",
     500: "Ocurrió un error interno. Intenta de nuevo más tarde.",
 }
 DETALLE_GENERICO = "No se pudo procesar la solicitud."

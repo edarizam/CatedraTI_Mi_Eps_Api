@@ -80,7 +80,7 @@ El archivo del front no trae ejemplos ni `additionalProperties`. Documenta para 
 
 - RF-14: SI no hay `GOOGLE_API_KEY` (no definida o vacía), ENTONCES EL SISTEMA responde el respaldo sin construir el cliente del modelo y sin llamarlo.
 - RF-15: EL SISTEMA usa el modelo que indica `LLM_MODEL` y, si la variable no está definida o está vacía, `gemini-3.5-flash-lite`; lo llama con nivel de razonamiento bajo (`low`), nunca con el mínimo (`minimal`).
-- RF-16: CUANDO hay clave, EL SISTEMA envía al modelo, en este orden: una instrucción de sistema fija; si hay EPS seleccionadas, una línea de contexto con sus identificadores y nombres; y los mensajes recibidos en su orden, `usuario` como mensaje de la persona y `asistente` como mensaje del modelo, con el texto sin cambios (el ocultamiento de datos es de 008). Los mensajes del historial cuyo texto está vacío o solo tiene espacios no se envían.
+- RF-16: CUANDO hay clave, EL SISTEMA envía al modelo, en este orden: una instrucción de sistema fija; si hay EPS seleccionadas, una línea de contexto con sus identificadores y nombres; y los mensajes recibidos en su orden, `usuario` como mensaje de la persona y `asistente` como mensaje del modelo, con el texto sin cambios (el ocultamiento de datos es de 008). Los mensajes del historial cuyo texto está vacío o solo tiene espacios no se envían. (Modificado por la spec 008, RF-1: los textos se envían con correos y secuencias largas de dígitos ocultos.)
 - RF-17: EL SISTEMA pone a disposición del modelo solo las seis herramientas de RF-21 a RF-26; cada llamada se ejecuta con los argumentos pedidos y su resultado vuelve al modelo antes de que este siga.
 - RF-18: SI en un turno el modelo pide una llamada que llevaría el total por encima de 4, ENTONCES EL SISTEMA no la ejecuta y responde el respaldo.
 - RF-19: SI una herramienta recibe un argumento inválido, ENTONCES EL SISTEMA no llama al servicio (o descarta su error), devuelve al modelo como resultado uno solo de los textos de la tabla "Errores de herramientas", el del primer argumento inválido en el orden `eps`, `semestre`, datos de la situación; la llamada cuenta para el límite de RF-18 y no produce fuente, acción ni sugerencias.
@@ -211,7 +211,7 @@ Preguntas generales: G-1 `"¿Qué EPS tiene la tasa de reclamos más alta en Med
 
 ## Fuera de alcance
 
-- Spec 008: ocultar correos y secuencias de 6 o más dígitos antes de enviar a Gemini; verificar que toda cifra de la respuesta esté en los resultados de las herramientas; límite de 10 por minuto por IP con slowapi, su 429 y su título; prompt de sistema detallado (orienta, no da consejo médico ni legal, siempre dice el semestre); pruebas de logs ampliadas y regresión con `tests/preguntas_chat.md`.
+- (Hecho en la spec 008.) Spec 008: ocultar correos y secuencias de 6 o más dígitos antes de enviar a Gemini; verificar que toda cifra de la respuesta esté en los resultados de las herramientas; límite de 10 por minuto por IP con slowapi, su 429 y su título; prompt de sistema detallado (orienta, no da consejo médico ni legal, siempre dice el semestre); pruebas de logs ampliadas y regresión con `tests/preguntas_chat.md`.
 - Spec 010: flujo guiado, preguntas de opción múltiple y plan con fechas.
 - Extraer la situación del texto fuera del modelo: el modelo llena los seis datos de `guia_reclamo`.
 - Respuesta por partes (streaming), límite de tamaño del cuerpo y traducción al español de los mensajes del validador en `errores`.
