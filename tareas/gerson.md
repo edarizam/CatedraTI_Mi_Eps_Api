@@ -20,5 +20,5 @@ Sin Claude Code: usa `AGENTS.md` con otro agente (OpenCode, Gemini CLI) o sigue 
 
 ## Otras tareas
 
-- [ ] Generar la copia de respaldo de Medellín para el front (`/api/v1/panorama/medellin` guardado como JSON) cuando 004 esté lista, y pasarla a José.
-- [ ] 5 preguntas de prueba en `tests/preguntas_chat.md`.
+- [x] Generar la copia de respaldo de Medellín para el front (`/api/v1/panorama/medellin` guardado como JSON) cuando 004 esté lista, y pasarla a José.
+- [x] 5 preguntas de prueba en `tests/preguntas_chat.md`.

@@ -76,7 +76,7 @@ specs/  tareas/  docs/  BRIEF.md  AGENTS.md  CLAUDE.md  MEMORY.md  .mcp.json
 
 Reglas de dependencias: `domain` no importa nada de otras capas; `application` solo importa `domain` y sus puertos; las rutas y las herramientas del agente llaman servicios y no calculan cifras; el front solo usa `api-types.ts` mediante `api-client`.
 
-**Render:** raíz del repositorio del back, build `pip install uv && uv sync --frozen --no-dev`, inicio `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`; `data/processed` va dentro del repositorio. **Vercel:** raíz del repositorio del front, `"packageManager": "pnpm@<versión>"` en `package.json` e instalación con `pnpm install`. Ambos por verificar en el primer despliegue.
+**Render:** raíz del repositorio del back, región Virginia (US East), rama `main` con auto-deploy on commit, build `uv sync --frozen --no-dev`, inicio `uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT`; `data/processed` va dentro del repositorio. **Vercel:** raíz del repositorio del front, `"packageManager": "pnpm@<versión>"` en `package.json` e instalación con `pnpm install`. Ambos por verificar en el primer despliegue.
 
 ## Dominio
 

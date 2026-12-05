@@ -11,7 +11,7 @@ API que entrega, ya calculadas y formateadas, las cifras de reclamos a las EPS d
 
 | | |
 | --- | --- |
-| URL de la API | _pendiente (spec 009)_ |
+| URL de la API | https://catedrati-mi-eps-api.onrender.com/api/v1 |
 | App pública | _pendiente_ |
 | Video | _pendiente_ |
 
@@ -24,6 +24,17 @@ API que entrega, ya calculadas y formateadas, las cifras de reclamos a las EPS d
 
 Limpieza reproducible en `scripts/limpiar.py`; reglas y resultados en `docs/proyecto/datos.md`. Solo se publican totales y no se muestran conteos entre 1 y 4.
 
+## Endpoints
+
+Todos bajo `/api/v1`:
+
+- `GET /salud`
+- `GET /panorama/medellin`
+- `GET /panorama/comparacion`
+- `GET /eps/{epsId}`
+- `GET /metadatos`
+- `POST /chat`
+
 ## Cómo correrlo
 
 ```bash
@@ -35,9 +46,14 @@ uv run pytest -q
 
 Documentación interactiva en `http://localhost:8000/docs`. Sin clave de Gemini el chat responde en modo respaldo.
 
+## Despliegue
+
+- URL base: `https://catedrati-mi-eps-api.onrender.com`. La API vive en `/api/v1` y la documentación interactiva en `/docs`; la raíz `/` responde 404.
+- El plan gratuito de Render apaga el servicio tras 15 minutos sin tráfico; la primera petición puede tardar cerca de un minuto (tiempo estimado según la documentación, aún no medido).
+
 ## Cómo usamos la IA
 
-- **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. Las respuestas con cifras que no vienen de una herramienta se descartan.
+- **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. La verificación que descarta respuestas con cifras que no vienen de una herramienta está prevista en la spec 008 y aún no está implementada; en la API desplegada, el chat responde en modo respaldo, sin IA, hasta que se active.
 - **Para construirlo:** desarrollo guiado por especificaciones (SDD) con agentes de Claude Code. Ver abajo.
 
 ## Cómo trabajamos
@@ -60,4 +76,7 @@ FastAPI en capas: `domain` (reglas puras) → `application` (servicios y puertos
 
 ## Límites
 
-Los afiliados son una foto de noviembre de 2026; más reclamos puede reflejar peor servicio o más uso del canal de Supersalud; la app orienta pero no da asesoría legal ni médica.
+- Los afiliados son una foto de noviembre de 2026 y se usan para los tres semestres. Si una EPS ganó o perdió afiliados, el cambio de su tasa se distorsiona.
+- Los afiliados superan la población que proyecta el DANE para 2026 (2.897.271 frente a 2.526.795); las tasas sirven para comparar EPS, no como porcentaje de la población.
+- Más reclamos puede reflejar peor servicio o más uso del canal de Supersalud.
+- El chatbot orienta; no es asesoría legal ni médica, y su clasificación de riesgo es una aproximación.

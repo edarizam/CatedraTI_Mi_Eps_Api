@@ -4,8 +4,10 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 ## Estado actual (4 de diciembre de 2026)
 - `001` a `008` implementadas: salud, dominio, datos, panorama, ficha, metadatos, guía, chat y guardas.
-  910 pruebas en verde; las 4 marcadas `gemini` (clave real) no corren por defecto y aún no se han corrido.
-- Siguiente: `009-despliegue-render` (Andrés). `010-flujo-guiado` es v2 opcional.
+- `009` cerrada sin spec propia: https://catedrati-mi-eps-api.onrender.com (Render, Virginia, auto-deploy
+  desde `main`). Arranque en frío sin medir (estimado ~1 min).
+- R-1 a R-5 de la spec 006 resueltas (Juan José): niveles y plazos iguales.
+- PR #9 (008) en revisión. `010-flujo-guiado` es v2 opcional.
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -19,31 +21,31 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 ## Specs cerradas
 - `001` salud (Andrés). `002` dominio y `003` datos (de Gerson, con Andrés). `004-panorama` y
   `005-ficha-y-metadatos` (Andrés; falta visto bueno del front; revisar D-1 a D-14 y "noviembre de 2026").
-- `006-guia-reclamo` (Andrés; R-1 a R-5 resueltas por Juan José; Andrés debe revisar D-1 a D-11).
+- `006-guia-reclamo` (Andrés; Andrés debe revisar D-1 a D-11).
 - `007-chat-agente` y `008-chat-guardas` (Juan José): chat, `ocultar.py` y `cifras.py` en `app/application/`,
   límite en `app/http/limite.py`, adaptador en `app/infrastructure/agente/gemini.py`.
 
 ## Pendientes antes de poner la clave en Render
-- Juan José: agregar a mano a `.env.example` (bloqueado por permisos) el comentario
-  `# Cuántos proxies hay delante de la API (Render: 1). 0 ignora X-Forwarded-For.` y `PROXIES_CONFIANZA=1`;
-  revisar ahí `LLM_MODEL=gemini-3.5-flash-lite` y `GOOGLE_API_KEY=` vacío.
-- Juan José: con la clave exportada, `uv run pytest -m gemini -q -s --log-level=INFO` (5 a 7 min). Un caso
-  fallido se puede repetir; decide según "Debe decir". Mirar la pregunta 5 (cifra del semestre base).
-- Fusionar 008 antes de poner `GOOGLE_API_KEY` en Render. Sin trazas de LangSmith.
+- Fusionar 008 antes de poner `GOOGLE_API_KEY`. Sin trazas de LangSmith.
+- `.env.example` (a mano): `PROXIES_CONFIANZA=1` con su comentario, `LLM_MODEL=gemini-3.5-flash-lite`
+  y `GOOGLE_API_KEY=` vacío.
+- Juan José reporta en la PR #9 las 8 preguntas reales en verde. Faltan las de Gerson, Camila y José.
 
-## Pendientes para 009 y el front
-- 009 (Andrés): comando de inicio sin cambios; `PROXIES_CONFIANZA` opcional; probar el 429 desde dos redes
-  (si la segunda también lo recibe, subir la variable). URL del front en `CORS_ORIGIN`; cuándo se duerme Render.
+## Pendientes de despliegue y front
+- Render: comando de inicio sin cambios; probar el 429 desde dos redes (si la segunda también lo recibe,
+  subir `PROXIES_CONFIANZA`). URL del front en `CORS_ORIGIN`; medir arranque en frío.
 - Front: `Retry-After` no está en `expose_headers` de CORS (asumir 60 s); `fuentes[].herramienta` es el
   identificador; el back no recorta `respuesta`; `porcentajeTexto` puede ser "0,0 %" con reclamos > 0;
   su contrato provisional difiere en salud, panorama, ficha y metadatos.
-- RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs
+- `riesgo_vital` (y la nota) omiten el "rápido deterioro" sin el servicio (Circular 2023): ver si 008 lo
+  cubrió; si no, corregir empezando por la spec.
+- v2: Gemini marcó riesgo vital a un menor sin que se dijera; a veces se cuela una palabra en inglés.
 - Mejoras opcionales de guardas: `**24**%` o "porciento" no cuentan como porcentaje; correos con tildes en
   NFD se ocultan a medias; "15años" pegado en la pregunta no habilita el 15.
+- RF-15 de 001: un preflight con método no permitido también responde texto plano.
 - 005: puede haber celdas ausentes; en coosalud y sanitas solo se publica riesgo `simple`.
 - Riesgos de privacidad aceptados y documentados en `docs/proyecto/datos.md`.
 - Skill `api-fastapi` puede seguir desfasada (alias, GZip): seguir el código.
 - `.claude/settings.json`: el bloqueo `.env.*` anula el permiso de `.env.example`.
-- Preguntas de prueba del chat en `tests/preguntas_chat.md` (todos).

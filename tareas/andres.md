@@ -11,7 +11,7 @@
 - [x] **005-ficha-y-metadatos** · Depende de: 004
   `GET /api/v1/eps/{epsId}`: tendencia mensual, motivos generales y específicos más frecuentes, riesgo y una frase de resumen. 404 `problem+json` si no existe. `GET /api/v1/metadatos`: fuentes, licencias, fecha de corte, periodo, EPS incluidas y límites.
 
-- [ ] **009-despliegue-render** · Depende de: 001 (se puede adelantar con solo `/salud`)
+- [x] **009-despliegue-render** · Depende de: 001 (se puede adelantar con solo `/salud`)
   Servicio web en Render desde `main`, variables de entorno, `CORS_ORIGIN` con la URL de Vercel. Documentar URL en `README.md` y avisar a José. Verificar arranque en frío.
 
 ## Otras tareas
