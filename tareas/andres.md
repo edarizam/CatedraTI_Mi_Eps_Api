@@ -25,10 +25,10 @@
 ## Recordatorios (anotados el 4 de diciembre)
 
 - [ ] Con la 008 fusionada y `GOOGLE_API_KEY` en Render: probar las preguntas de `tests/preguntas_chat.md` y verificar las respuestas.
-- [ ] Antes de poner la clave: fusionar el "rápido deterioro" (006 T10) y correr la prueba real con Gemini.
+- [x] Antes de poner la clave: fusionar el "rápido deterioro" (006 T10) y correr la prueba real con Gemini.
 - [ ] Cuando el front esté en Vercel: agregar su URL a `CORS_ORIGIN` y ponerla en `README.md`.
 - [ ] Cuando el chat y el video estén listos: terminar `README.md` y elegir la variante del guion.
-- [ ] Medir el arranque en frío cuando nadie esté usando la app.
-- [ ] Enviar a José `sobre-el-proyecto.md` y el JSON de respaldo (carpeta `../entregables/`).
+- [x] Arranque en frío: no se mide; se declara "cerca de un minuto" como estimado (README).
+- [x] Enviar a José `sobre-el-proyecto.md` y el JSON de respaldo (carpeta `../entregables/`).
 - [x] Revisar las preguntas de Gerson (filas 9 a 13): cifras verificadas contra la API desplegada.
 - [ ] Si se implementa la 010: agregar el flujo guiado a "Sobre el proyecto" (avisar a José), al `README.md` y al guion.

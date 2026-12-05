@@ -12,7 +12,7 @@ API que entrega, ya calculadas y formateadas, las cifras de reclamos a las EPS d
 | | |
 | --- | --- |
 | URL de la API | https://catedrati-mi-eps-api.onrender.com/api/v1 |
-| App pública | _pendiente_ |
+| App pública | https://miepswebcatedrati.vercel.app |
 | Video | _pendiente_ |
 
 ## Datos

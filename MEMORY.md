@@ -7,7 +7,8 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - `009` cerrada sin spec propia: https://catedrati-mi-eps-api.onrender.com (Render, Virginia, auto-deploy
   desde `main`). Arranque en frío sin medir (estimado ~1 min).
 - R-1 a R-5 de la spec 006 resueltas (Juan José): niveles y plazos iguales.
-- PR #9 (008) fusionada; "rápido deterioro" corregido (006 T10) en `fix/riesgo-vital-deterioro`. `010-flujo-guiado` es v2 opcional.
+- PR #9 y #10 fusionadas y desplegadas; `GOOGLE_API_KEY` en Render y chat respondiendo con IA (4 dic).
+- `010-flujo-guiado` es v2 opcional. Falta probar el 429 desde dos redes (decidido no hacerlo por ahora).
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -20,8 +21,9 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 
 ## Specs cerradas
 - `001` salud (Andrés). `002` dominio y `003` datos (de Gerson, con Andrés). `004-panorama` y
-  `005-ficha-y-metadatos` (Andrés; falta visto bueno del front; revisar D-1 a D-14 y "noviembre de 2026").
-- `006-guia-reclamo` (Andrés; Andrés debe revisar D-1 a D-11).
+  `005-ficha-y-metadatos` (Andrés; falta visto bueno del front).
+- `006-guia-reclamo` (Andrés). El 4 dic Andrés aprobó las decisiones D de 005 y 006 y confirmó que los
+  afiliados son de noviembre de 2026 (descargados de nuevo el 1 dic, sin cambios en la fuente).
 - `007-chat-agente` y `008-chat-guardas` (Juan José): chat, `ocultar.py` y `cifras.py` en `app/application/`,
   límite en `app/http/limite.py`, adaptador en `app/infrastructure/agente/gemini.py`.
 
