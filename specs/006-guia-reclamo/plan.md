@@ -4,6 +4,8 @@ Spec: `specs/006-guia-reclamo/spec.md` (aprobada en modo autónomo por delegaci�
 
 **Cambio del 4 de diciembre de 2026 (R-1 a R-5 resueltas por Juan José):** ver la sección 9, que manda sobre los textos de la sección 4. Tareas T5 a T9.
 
+**Segundo cambio del 4 de diciembre de 2026 (R-6, rápido deterioro):** ver la sección 10, que manda sobre `NOTA` y la descripción de `riesgo_vital` de la sección 9.3. Tarea T10.
+
 ## 1. Resumen
 
 Un módulo nuevo y puro, `app/domain/guia.py`, con la situación (seis datos de sí o no), la fuente normativa, `clasificar_riesgo` (tabla de cuatro filas, plazo y fuentes) y `guia_reclamo` (texto, pasos, canales, soportes, nota, aviso y fuentes con textos fijos). Las pruebas están en `tests/domain/test_guia.py` y la prueba de pureza del dominio suma el módulo. Al final, `docs/proyecto/arquitectura.md` deja de marcar las dos funciones como planeadas. No cambian el contrato, el puerto ni las dependencias.
@@ -402,3 +404,98 @@ NOTA = (
 - **Un carácter distinto en un texto largo.** Se nota porque la prueba falla con el valor esperado; el implementador compara carácter por carácter con la sección 9.3 y no cambia los valores esperados.
 - **`ruff format` junta o parte cadenas.** No cambia su contenido; VERIFICAR lo corre antes del chequeo.
 - **La nota es más larga (unos 830 caracteres).** RF-28a de 007 ya admite respuestas largas; no hay límite de tamaño en el dominio.
+
+## 10. Segundo cambio del 4 de diciembre de 2026 (R-6, rápido deterioro, `/sdd-change`)
+
+### 10.1 Resumen
+
+La `nota` (RF-21) gana una cuarta frase con los cuatro supuestos de riesgo vital del numeral 3.3 de la Circular Externa 2023151000000010-5, incluido el rápido deterioro sin el servicio, y la descripción de `riesgo_vital` para el modelo (RF-26a de 007) se reescribe con los mismos supuestos. La tabla de riesgo, `_nivel_y_plazo`, los pasos, el aviso, las fuentes, las firmas, el prompt de sistema y la descripción de `guia_reclamo` (RF-12 a RF-14 de 008), el contrato HTTP y `openapi.json` no cambian.
+
+Cifras (spec 008): la frase nueva no tiene dígitos (RF-25), así que no agrega valores permitidos al resultado de `guia_reclamo` ni pide cambios en `LISTA_FIJA` de `app/application/cifras.py`; RF-11 de 008 tampoco verifica la `nota` que agrega el back. No se toca `cifras.py`.
+
+Skills: `sdd`, `reglas-de-datos` y `agente-chat` (T10 toca el dominio, la herramienta del chat y la skill `reglas-de-datos`). No se usa `api-fastapi`.
+
+### 10.2 Archivos (todos en T10)
+
+| Archivo | Acción | Única responsabilidad del cambio | RF |
+| --- | --- | --- | --- |
+| `tests/domain/test_guia.py` | modificar | Constante `NOTA` con la frase nueva (`URGENCIAS` no cambia) | RF-21 |
+| `app/domain/guia.py` | modificar | `NOTA` con la frase nueva | RF-21, RF-24, RF-25 |
+| `tests/application/test_herramientas_chat_args.py` | modificar | Valor esperado de `riesgo_vital` en `test_esquema_guia_descripciones` | RF-26a (007) |
+| `app/application/herramientas_chat.py` | modificar | `"riesgo_vital"` en `_DESCRIPCIONES_SITUACION` | RF-26a (007) |
+| `.claude/skills/reglas-de-datos/SKILL.md` | modificar | Fila "Vital": agrega el rápido deterioro | Criterios de finalización |
+| `docs/proyecto/arquitectura.md` | modificar | Frase "La spec 006 toma 'riesgo vital'…": agrega los supuestos | Criterios de finalización |
+
+Búsqueda hecha al planear: solo `tests/domain/test_guia.py` copia la `nota` (`tests/application/test_respuesta_chat.py` usa `GUIA.nota`, calculada) y solo `tests/application/test_herramientas_chat_args.py` copia la descripción de `riesgo_vital`. `tests/application/test_prompt_chat.py` compara la descripción de `guia_reclamo`, que no cambia. `app/application/cifras.py`, `app/application/chat.py` (prompt) y `openapi.json` no cambian. `MEMORY.md` (línea "`riesgo_vital` (y la nota) omiten el 'rápido deterioro'…") la borra el orquestador.
+
+### 10.3 Textos nuevos (literales; vienen de la spec)
+
+Frase nueva de la `nota` (cuarta frase de RF-21 de 006):
+
+> Hay riesgo vital si la vida o la integridad de la persona afectada están en riesgo inminente; esto incluye que pueda perder un miembro u órgano sin atención inmediata, que tenga dolor extremo o que, sin el servicio que necesita en poco tiempo, su salud pueda empeorar rápido y poner en riesgo su integridad o incluso su vida.
+
+Descripción de `riesgo_vital`: texto de RF-26a de 007.
+
+Código partido para cumplir E501 (línea de 100), tal como lo copia T10:
+
+```python
+NOTA = (
+    "Si hay riesgo para la vida o la integridad, acudir primero a urgencias, "
+    "sin esperar el plazo del reclamo. "
+    "Plazos según el riesgo: 72 horas si es simple, 48 horas si es priorizado, "
+    "24 horas si hay riesgo vital y 8 horas si hay riesgo vital de un menor de edad. "
+    "Los plazos se cuentan en horas corridas (incluye noches y fines de semana) "
+    "desde que radicas el reclamo. "
+    "Hay riesgo vital si la vida o la integridad de la persona afectada están en "
+    "riesgo inminente; esto incluye que pueda perder un miembro u órgano sin atención "
+    "inmediata, que tenga dolor extremo o que, sin el servicio que necesita en poco "
+    "tiempo, su salud pueda empeorar rápido y poner en riesgo su integridad o incluso "
+    "su vida. "
+    "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+    "inminente o si la persona afectada pertenece a una población vulnerable, por "
+    "ejemplo, si es menor de edad, gestante, adulta mayor, tiene alguna discapacidad "
+    "o una enfermedad de alto costo. "
+    "En menores de edad, cuentan siempre como riesgo vital, entre otros, los "
+    "trasplantados y quienes tienen enfermedades cardiovasculares, cáncer, "
+    "enfermedades huérfanas, enfermedades respiratorias crónicas o VIH."
+)
+```
+
+```python
+    "riesgo_vital": (
+        "La situación pone en riesgo inminente la vida o la integridad. Incluye poder perder "
+        "un miembro u órgano sin atención inmediata, el dolor extremo y una condición de "
+        "salud que, sin el servicio que necesita en poco tiempo, puede empeorar rápido y "
+        "poner en riesgo la integridad o incluso la vida. En menores de edad cuentan "
+        "siempre como riesgo vital, entre otros, los trasplantados y quienes tienen "
+        "enfermedades cardiovasculares, cáncer, enfermedades huérfanas, enfermedades "
+        "respiratorias crónicas o VIH."
+    ),
+```
+
+### 10.4 Decisiones
+
+| Decisión | Alternativa descartada | Por qué |
+| --- | --- | --- |
+| Una sola tarea (T10) con código, pruebas y documentos | Tres tareas (nota, descripción, documentos) | Son reemplazos exactos de texto y el máximo es de 10 tareas por spec; los pasos van numerados y con "Rojo" propio. |
+| La frase nueva va entre "Los plazos se cuentan…" y "Sin riesgo vital…" | Al inicio de la nota | `URGENCIAS` (prefijo que exigen RF-21 y `test_nota_empieza_con_urgencias`) no cambia, y "Hay riesgo vital…" queda justo antes de "Sin riesgo vital…". |
+| Los cuatro supuestos en la nota, no solo el rápido deterioro | Solo agregar el cuarto | La nota no definía riesgo vital; sin los otros tres, la frase parecería decir que el rápido deterioro es el único caso. |
+| Sin pruebas nuevas | Una prueba por "empeorar rápido" | `test_partes_fijas` y `test_esquema_guia_descripciones` ya comparan los textos completos; RF-24 y RF-25 ya se prueban en las 64 combinaciones. |
+| Sin cambios en `cifras.py` | Agregar valores a `LISTA_FIJA` | La frase nueva no tiene números. |
+
+### 10.5 Pruebas
+
+| RF | Caso → esperado |
+| --- | --- |
+| RF-21 | `test_partes_fijas` (cuatro filas) → `g.nota == NOTA` con la frase nueva. |
+| RF-21 | `test_nota_empieza_con_urgencias` sigue en verde. |
+| RF-24, RF-25 | `test_sin_palabras_prohibidas` y `test_sin_enlaces_correos_ni_numeros_extra` siguen en verde en las 64 combinaciones. |
+| RF-26a (007) | `test_esquema_guia_descripciones` → `riesgo_vital` igual al texto nuevo y las otras cinco sin cambios. |
+| RF-30, RF-31 (007); RF-4 a RF-11 (008) | Toda la suite de `tests/application/` sigue en verde (usa `GUIA.nota` calculada). |
+| Criterios | `openapi.json` sin cambios; `git diff --stat -- app/application/cifras.py app/application/chat.py` vacío. |
+
+### 10.6 Riesgos
+
+- **Más marcas de `riesgo_vital` por el modelo.** El rápido deterioro es más amplio; la descripción lo acota con "en poco tiempo" y "empeorar rápido". Si en las preguntas reales de `tests/preguntas_chat.md` el modelo marca vital una negación sin urgencia, se anota en `MEMORY.md` (no bloquea esta tarea).
+- **La nota pasa de unos 830 a unos 1.130 caracteres.** RF-28a de 007 ya admite respuestas largas.
+- **Un carácter distinto en un texto largo.** El implementador compara con la sección 10.3 y no cambia los valores esperados.
