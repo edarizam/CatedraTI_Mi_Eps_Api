@@ -50,10 +50,16 @@ Documentación interactiva en `http://localhost:8000/docs`. Sin clave de Gemini 
 
 - URL base: `https://catedrati-mi-eps-api.onrender.com`. La API vive en `/api/v1` y la documentación interactiva en `/docs`; la raíz `/` responde 404.
 - El plan gratuito de Render apaga el servicio tras 15 minutos sin tráfico; la primera petición puede tardar cerca de un minuto (tiempo estimado según la documentación, aún no medido).
+- **Variables de entorno:** `GOOGLE_API_KEY` activa el modelo de Gemini; sin ella el chat responde con el respaldo fijo, sin IA. `PROXIES_CONFIANZA` (entero de 0 a 5, por defecto 1) indica cuántos proxies hay delante de la API: con 1, la IP del cliente es la última entrada de `X-Forwarded-For`, que escribe el proxy de Render; con 0, se usa siempre la IP de la conexión. Es opcional en Render. Un valor fuera de rango impide que la API arranque.
+- **Logs:** la aplicación no escribe IPs ni el texto de los mensajes. El log de acceso de uvicorn sí escribe la IP de la conexión, que en Render es la del proxy.
 
 ## Cómo usamos la IA
 
-- **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. La verificación que descarta respuestas con cifras que no vienen de una herramienta está prevista en la spec 008 y aún no está implementada; en la API desplegada, el chat responde en modo respaldo, sin IA, hasta que se active.
+- **En el producto:** Gemini (Google AI Studio) con LangChain elige herramientas y redacta; las cifras, plazos y pasos salen de funciones probadas. Sin `GOOGLE_API_KEY` el chat responde con el respaldo fijo, sin IA.
+- **Antes de enviar al modelo:** el back reemplaza los correos y las secuencias de 6 o más dígitos (cédulas, teléfonos, con puntos, comas, guiones o espacios entre grupos) por `[oculto]`, en todos los mensajes del historial. No oculta nombres, direcciones ni números de menos de 6 dígitos.
+- **Después del modelo:** el back verifica las cifras de la respuesta. Si una cifra no aparece en los resultados de las herramientas del turno ni en el último mensaje de la persona, descarta la respuesta y entrega el respaldo. Es una verificación con límites: no revisa palabras ni fechas escritas en letras; acepta los enteros del 0 al 10, el 100 y una lista fija de valores de la guía; y tolera una diferencia de media unidad en los valores enteros. Por eso reduce las cifras inventadas, pero no garantiza que la respuesta sea correcta.
+- **Límite de uso:** cada IP puede hacer 10 `POST /api/v1/chat` por minuto (ventana fija de 60 s desde la primera petición). La undécima responde 429 como `problem+json`, con `Retry-After: 60`, sin llamar al modelo. Cuentan también las peticiones con cuerpo inválido.
+- **Logs del chat:** cada turno deja una línea con el modo de respuesta, la causa del respaldo, las herramientas usadas y la duración. Nunca incluye el texto de los mensajes, las cifras ni la IP.
 - **Para construirlo:** desarrollo guiado por especificaciones (SDD) con agentes de Claude Code. Ver abajo.
 
 ## Cómo trabajamos
