@@ -352,3 +352,83 @@ Reglas de T5 a T9 (además de las de arriba):
   - Pruebas: ninguna nueva.
   - Comando: los seis de "Pasos".
   - Hecho cuando: los seis pasos dan el resultado indicado. No hagas commit ni push.
+
+---
+
+## Segundo cambio del 4 de diciembre de 2026 (R-6, rápido deterioro; plan, sección 10)
+
+Reglas de T10: las mismas de T5 a T9 (reemplazos exactos, "Antes" aparece una sola vez, pruebas primero, no cambiar valores esperados, sin commits ni push, no tocar `specs/`, `MEMORY.md`, `tareas/` ni `openapi.json`). Solo toca los seis archivos de "Archivos". No toques `app/application/cifras.py` ni `app/application/chat.py`.
+
+- [x] **T10. Rápido deterioro en la nota, en la descripción de `riesgo_vital` y en los documentos.** RF-21, RF-24, RF-25; RF-26a de 007
+  - Skills: `sdd`, `reglas-de-datos`, `agente-chat`.
+  - Archivos (los seis, modificar): `tests/domain/test_guia.py`, `app/domain/guia.py`, `tests/application/test_herramientas_chat_args.py`, `app/application/herramientas_chat.py`, `.claude/skills/reglas-de-datos/SKILL.md`, `docs/proyecto/arquitectura.md`.
+  - Pasos:
+    0. Corre `uv run pytest -q | tail -1` y anota el número de pruebas que pasan (N). T10 no agrega ni quita pruebas.
+    1. En `tests/domain/test_guia.py`, Antes (dentro de `NOTA = URGENCIAS + (`, dos trozos seguidos):
+       ```python
+           "desde que radicas el reclamo. "
+           "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+       ```
+       Después:
+       ```python
+           "desde que radicas el reclamo. "
+           "Hay riesgo vital si la vida o la integridad de la persona afectada están en "
+           "riesgo inminente; esto incluye que pueda perder un miembro u órgano sin atención "
+           "inmediata, que tenga dolor extremo o que, sin el servicio que necesita en poco "
+           "tiempo, su salud pueda empeorar rápido y poner en riesgo su integridad o incluso "
+           "su vida. "
+           "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+       ```
+       No cambies `URGENCIAS` ni los demás trozos.
+    2. En `tests/application/test_herramientas_chat_args.py`, dentro de `test_esquema_guia_descripciones`, Antes:
+       ```python
+               "riesgo_vital": (
+                   "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+                   "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+                   "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+                   "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+                   "crónicas o VIH."
+               ),
+       ```
+       Después:
+       ```python
+               "riesgo_vital": (
+                   "La situación pone en riesgo inminente la vida o la integridad. Incluye poder perder "
+                   "un miembro u órgano sin atención inmediata, el dolor extremo y una condición de "
+                   "salud que, sin el servicio que necesita en poco tiempo, puede empeorar rápido y "
+                   "poner en riesgo la integridad o incluso la vida. En menores de edad cuentan "
+                   "siempre como riesgo vital, entre otros, los trasplantados y quienes tienen "
+                   "enfermedades cardiovasculares, cáncer, enfermedades huérfanas, enfermedades "
+                   "respiratorias crónicas o VIH."
+               ),
+       ```
+       No cambies las otras cinco descripciones.
+    3. Rojo: `uv run pytest -q tests/domain/test_guia.py tests/application/test_herramientas_chat_args.py`. Deben fallar exactamente las cuatro de `test_partes_fijas` y `test_esquema_guia_descripciones` (5 fallos).
+    4. En `app/domain/guia.py`, dentro de `NOTA = (`, Antes:
+       ```python
+           "desde que radicas el reclamo. "
+           "Sin riesgo vital, es priorizado si hay un riesgo para la integridad que no es "
+       ```
+       Después: los mismos siete trozos del Después del paso 1, con la misma sangría de 4 espacios. El bloque completo debe quedar igual al `NOTA = (...)` de la sección 10.3 de `plan.md` (18 trozos de cadena).
+    5. En `app/application/herramientas_chat.py`, dentro de `_DESCRIPCIONES_SITUACION`, Antes:
+       ```python
+           "riesgo_vital": (
+               "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
+               "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
+               "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
+               "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
+               "crónicas o VIH."
+           ),
+       ```
+       Después: el bloque `"riesgo_vital": (...)` de la sección 10.3 de `plan.md`, tal cual (4 espacios de sangría en la clave, 8 en los trozos, coma final después del paréntesis de cierre). No cambies las otras cinco descripciones ni la descripción de la herramienta `guia_reclamo`.
+    6. VERIFICAR. Debe terminar sin errores con N pruebas en verde.
+    7. En `.claude/skills/reglas-de-datos/SKILL.md`, Antes: `(perder un miembro u órgano, dolor extremo);` Después: `(perder un miembro u órgano, dolor extremo o que, sin el servicio en poco tiempo, la salud pueda empeorar rápido);`
+    8. En `docs/proyecto/arquitectura.md`, Antes: `La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad.` Después: `La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad: incluye perder un miembro u órgano sin atención inmediata, el dolor extremo y una condición de salud que, sin el servicio en poco tiempo, puede empeorar rápido (Circular Externa 2023151000000010-5, numeral 3.3).`
+  - Pruebas (existentes, con los valores nuevos): `test_partes_fijas` (cuatro filas) → `g.nota == NOTA`; `test_esquema_guia_descripciones` → seis descripciones iguales al diccionario literal; `test_nota_empieza_con_urgencias`, `test_sin_palabras_prohibidas` y `test_sin_enlaces_correos_ni_numeros_extra` siguen en verde en las 64 combinaciones; `tests/application/test_respuesta_chat.py` y las pruebas de 008 siguen en verde.
+  - Comandos (en este orden, después del paso 8):
+    1. VERIFICAR.
+    2. `uv run python -c "from app.domain.guia import NOTA; print('empeorar rápido' in NOTA, NOTA.count('Hay riesgo vital si'))"` → imprime `True 1`.
+    3. `git grep -n -c "empeorar rápido" -- app tests docs/proyecto/arquitectura.md .claude/skills/reglas-de-datos/SKILL.md` → seis líneas, una por archivo y cada una terminada en `:1`: `app/domain/guia.py`, `app/application/herramientas_chat.py`, `tests/domain/test_guia.py`, `tests/application/test_herramientas_chat_args.py`, `docs/proyecto/arquitectura.md` y `.claude/skills/reglas-de-datos/SKILL.md`.
+    4. `uv run python scripts/exportar_openapi.py` y después `git diff --stat -- openapi.json app/application/cifras.py app/application/chat.py`: no imprime nada. Si `openapi.json` cambió, ejecuta `git checkout -- openapi.json` y repórtalo.
+    5. `git status --short`: solo los seis archivos de "Archivos" y los de `specs/` que ya venían cambiados (y `MEMORY.md` si el orquestador ya lo editó). Cualquier otro: repórtalo.
+  - Hecho cuando: VERIFICAR termina sin errores con N pruebas en verde (las mismas del paso 0) y los comandos 2 a 5 dan el resultado indicado. No hagas commit ni push.

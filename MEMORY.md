@@ -7,7 +7,7 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - `009` cerrada sin spec propia: https://catedrati-mi-eps-api.onrender.com (Render, Virginia, auto-deploy
   desde `main`). Arranque en frío sin medir (estimado ~1 min).
 - R-1 a R-5 de la spec 006 resueltas (Juan José): niveles y plazos iguales.
-- PR #9 (008) en revisión. `010-flujo-guiado` es v2 opcional.
+- PR #9 (008) fusionada; "rápido deterioro" corregido (006 T10) en `fix/riesgo-vital-deterioro`. `010-flujo-guiado` es v2 opcional.
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
@@ -39,8 +39,6 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
   su contrato provisional difiere en salud, panorama, ficha y metadatos.
 
 ## Pendientes fuera de specs
-- `riesgo_vital` (y la nota) omiten el "rápido deterioro" sin el servicio (Circular 2023): ver si 008 lo
-  cubrió; si no, corregir empezando por la spec.
 - v2: Gemini marcó riesgo vital a un menor sin que se dijera; a veces se cuela una palabra en inglés.
 - Mejoras opcionales de guardas: `**24**%` o "porciento" no cuentan como porcentaje; correos con tildes en
   NFD se ocultan a medias; "15años" pegado en la pregunta no habilita el 15.

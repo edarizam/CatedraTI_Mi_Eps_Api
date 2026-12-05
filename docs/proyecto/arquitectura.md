@@ -108,7 +108,7 @@ Supersalud fija plazos de 72, 48 y 24 horas para reclamos simples, priorizados y
 
 Juan José revisó la tabla contra el texto de las dos circulares el 4 de diciembre de 2026 (spec 006, R-1 a R-5). La circular de 2023 no enumera las poblaciones vulnerables: las cinco condiciones de la fila del nivel priorizado son ejemplos, y también es priorizado el riesgo para la integridad que no es inminente. Para menores de edad, la circular de 2026 cuenta siempre como riesgo vital las cohortes de trasplantados, enfermedades cardiovasculares, cáncer, enfermedades huérfanas, respiratorias crónicas y VIH (lista no exhaustiva).
 
-La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad. Hasta fusionar la spec 008, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-2).
+La spec 006 toma "riesgo vital" como riesgo inminente para la vida o la integridad: incluye perder un miembro u órgano sin atención inmediata, el dolor extremo y una condición de salud que, sin el servicio en poco tiempo, puede empeorar rápido (Circular Externa 2023151000000010-5, numeral 3.3). Hasta fusionar la spec 008, el back se despliega sin `GOOGLE_API_KEY` y `POST /chat` solo responde el respaldo (spec 007, condición C-2).
 
 ## ACL (capa anticorrupción)
 

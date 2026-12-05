@@ -148,11 +148,13 @@ _EPS = {"type": "string", "enum": list(EPS_INCLUIDAS), "description": "Identific
 
 _DESCRIPCIONES_SITUACION = {
     "riesgo_vital": (
-        "La situación pone en riesgo inminente la vida o la integridad (incluye perder "
-        "un miembro u órgano o dolor extremo). En menores de edad cuentan siempre como "
-        "riesgo vital, entre otros, los trasplantados y quienes tienen enfermedades "
-        "cardiovasculares, cáncer, enfermedades huérfanas, enfermedades respiratorias "
-        "crónicas o VIH."
+        "La situación pone en riesgo inminente la vida o la integridad. Incluye poder perder "
+        "un miembro u órgano sin atención inmediata, el dolor extremo y una condición de "
+        "salud que, sin el servicio que necesita en poco tiempo, puede empeorar rápido y "
+        "poner en riesgo la integridad o incluso la vida. En menores de edad cuentan "
+        "siempre como riesgo vital, entre otros, los trasplantados y quienes tienen "
+        "enfermedades cardiovasculares, cáncer, enfermedades huérfanas, enfermedades "
+        "respiratorias crónicas o VIH."
     ),
     "menor_de_edad": "La persona afectada es menor de edad.",
     "gestante": "La persona afectada está en embarazo.",
