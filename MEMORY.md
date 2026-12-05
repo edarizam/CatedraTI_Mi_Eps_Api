@@ -3,50 +3,47 @@
 Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo que la próxima sesión necesita saber.
 
 ## Estado actual (4 de diciembre de 2026)
-- `001` a `007` implementadas: salud, dominio, datos, panorama, ficha, metadatos, guía y chat.
-  761 pruebas (la de Gemini real, marca `gemini`, no corre por defecto y aún no se ha corrido).
-- R-1 a R-5 de la spec 006 resueltas (4 de diciembre, Juan José): cambian la nota, la fuente de la
-  circular de 2026 y la descripción de `riesgo_vital` para Gemini; niveles y plazos iguales.
-- Siguiente: `008-chat-guardas` (Juan José) o `009-despliegue-render` (Andrés).
+- `001` a `008` implementadas: salud, dominio, datos, panorama, ficha, metadatos, guía, chat y guardas.
+  910 pruebas en verde; las 4 marcadas `gemini` (clave real) no corren por defecto y aún no se han corrido.
+- Siguiente: `009-despliegue-render` (Andrés). `010-flujo-guiado` es v2 opcional.
 
 ## Decisiones vigentes
 - Seis EPS: sura, savia, salud-total, nueva-eps, sanitas, coosalud. Semestres `2025-S1`, `2025-S2`, `2026-S1`.
 - Comparación contra el mismo semestre del año anterior; "estable" si la variación está entre -5 % y +5 %.
 - El contrato de la etapa anterior (asistente guiado) no se reutiliza: ahora es chat de preguntas.
-- Modelo del chat: gemini-3.5-flash-lite (plan gratuito: 15 peticiones por minuto, 250.000 tokens por minuto y 500 peticiones por día; verificado en Google AI Studio el 2 de diciembre). Se descartó Gemini 3.8 Flash porque su plan gratuito solo permite 20 peticiones por día.
-- Cada pregunta al chat gasta de 2 a 5 peticiones a Gemini. La cuota es por proyecto de Google y la comparten todos los que usen el chat (pruebas, video y demo).
+- Modelo: gemini-3.5-flash-lite, razonamiento `low` (plan gratuito: 15 peticiones/min, 250.000 tokens/min,
+  500/día; verificado el 2 de diciembre). Cada pregunta gasta de 2 a 5 peticiones; la cuota es compartida.
+- 008: se usa `limits` (no slowapi) en un middleware propio; la IP sale de `X-Forwarded-For` contando desde
+  la derecha según `PROXIES_CONFIANZA` (1 por defecto). El log de acceso de uvicorn sí escribe IP (aceptado).
 
 ## Specs cerradas
-- `001` salud (Andrés). `002` dominio y `003` datos (de Gerson, hechas con Andrés): `app/domain/` y
-  puerto `RepositorioDatos` en `app/application/puertos.py`.
-- `004-panorama` (Andrés). `ServicioPanorama`. La PR necesita visto bueno del front.
-- `005-ficha-y-metadatos` (Andrés). `ServicioFicha`. Andrés debe revisar D-1 a D-14 y confirmar
-  "noviembre de 2026" (D-11). El front aún no la aprueba.
-- `006-guia-reclamo` (de Gerson, hecha por Andrés). `app/domain/guia.py`. Andrés debe revisar D-1 a D-11.
-- `007-chat-agente` (Juan José, modo autónomo). `ServicioChat` y herramientas en `app/application/`,
-  adaptador en `app/infrastructure/agente/gemini.py`. Modelo `gemini-3.5-flash-lite`, razonamiento `low`.
+- `001` salud (Andrés). `002` dominio y `003` datos (de Gerson, con Andrés). `004-panorama` y
+  `005-ficha-y-metadatos` (Andrés; falta visto bueno del front; revisar D-1 a D-14 y "noviembre de 2026").
+- `006-guia-reclamo` (Andrés; R-1 a R-5 resueltas por Juan José; Andrés debe revisar D-1 a D-11).
+- `007-chat-agente` y `008-chat-guardas` (Juan José): chat, `ocultar.py` y `cifras.py` en `app/application/`,
+  límite en `app/http/limite.py`, adaptador en `app/infrastructure/agente/gemini.py`.
 
-## Pendientes para specs siguientes
-- DESPLIEGUE: sin `GOOGLE_API_KEY` en Render hasta fusionar 008. `/chat` se despliega y solo responde
-  respaldo. Sin trazas de LangSmith.
-- 008: revisar que "si la persona no lo dijo, es falso" (descripción de `guia_reclamo`) conviva con las
-  cohortes de menores que cuentan como riesgo vital (RF-26a de 007).
-- Antes de poner la clave: `uv run pytest -m gemini -q --log-level=INFO` con la clave exportada; probar
-  también historial que empiece con `asistente` y un turno con dos herramientas a la vez.
-- 008: con uvicorn el INFO de `app.application.chat` no se ve (línea `causa=`): usar WARNING o configurar
-  logs. En `arquitectura.md` marcar "(spec 008)" en verificación de cifras y ocultamiento de datos.
-- Avisar al front: `fuentes[].herramienta` es el identificador; el back no recorta `respuesta` (recorta
-  `mensajesParaEnviar`); su contrato provisional difiere en salud, panorama, ficha y metadatos.
-- Avisar al front: `porcentajeTexto` puede ser "0,0 %" con reclamos > 0.
-- 009: URL del front en `CORS_ORIGIN`; confirmar cuándo se duerme Render.
+## Pendientes antes de poner la clave en Render
+- Juan José: agregar a mano a `.env.example` (bloqueado por permisos) el comentario
+  `# Cuántos proxies hay delante de la API (Render: 1). 0 ignora X-Forwarded-For.` y `PROXIES_CONFIANZA=1`;
+  revisar ahí `LLM_MODEL=gemini-3.5-flash-lite` y `GOOGLE_API_KEY=` vacío.
+- Juan José: con la clave exportada, `uv run pytest -m gemini -q -s --log-level=INFO` (5 a 7 min). Un caso
+  fallido se puede repetir; decide según "Debe decir". Mirar la pregunta 5 (cifra del semestre base).
+- Fusionar 008 antes de poner `GOOGLE_API_KEY` en Render. Sin trazas de LangSmith.
+
+## Pendientes para 009 y el front
+- 009 (Andrés): comando de inicio sin cambios; `PROXIES_CONFIANZA` opcional; probar el 429 desde dos redes
+  (si la segunda también lo recibe, subir la variable). URL del front en `CORS_ORIGIN`; cuándo se duerme Render.
+- Front: `Retry-After` no está en `expose_headers` de CORS (asumir 60 s); `fuentes[].herramienta` es el
+  identificador; el back no recorta `respuesta`; `porcentajeTexto` puede ser "0,0 %" con reclamos > 0;
+  su contrato provisional difiere en salud, panorama, ficha y metadatos.
 - RF-15 de 001: un preflight con método no permitido también responde texto plano.
 
 ## Pendientes fuera de specs
-- 005: puede haber celdas ausentes (porcentajes sobre el total del semestre); en coosalud y sanitas
-  solo se publica riesgo `simple`: no mostrar "100 % simple".
-- Riesgos de privacidad aceptados y documentados en `docs/proyecto/datos.md` (no se reescribe el historial).
-- Skill `api-fastapi` desfasada (alias, GZip `minimum_size=1001` y orden de middlewares): seguir el código.
+- Mejoras opcionales de guardas: `**24**%` o "porciento" no cuentan como porcentaje; correos con tildes en
+  NFD se ocultan a medias; "15años" pegado en la pregunta no habilita el 15.
+- 005: puede haber celdas ausentes; en coosalud y sanitas solo se publica riesgo `simple`.
+- Riesgos de privacidad aceptados y documentados en `docs/proyecto/datos.md`.
+- Skill `api-fastapi` puede seguir desfasada (alias, GZip): seguir el código.
 - `.claude/settings.json`: el bloqueo `.env.*` anula el permiso de `.env.example`.
-- Revisar a mano en `.env.example`: `LLM_MODEL=gemini-3.5-flash-lite` y `GOOGLE_API_KEY=` vacío.
-- `AGENTS.md` y la skill `agente-chat` aún ubican las herramientas en `infrastructure/agente/`.
 - Preguntas de prueba del chat en `tests/preguntas_chat.md` (todos).

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +11,7 @@ class Config(BaseSettings):
     llm_model: str | None = None  # LLM_MODEL
     cors_origin: str = "http://localhost:3000"  # CORS_ORIGIN, lista separada por comas
     datos_dir: Path = Path("data/processed")  # DATOS_DIR
+    proxies_confianza: int = Field(default=1, ge=0, le=5)  # PROXIES_CONFIANZA
 
     @property
     def origenes_cors(self) -> list[str]:

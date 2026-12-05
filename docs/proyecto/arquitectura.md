@@ -147,7 +147,7 @@ Un código no reconocido (`cod_motgen` fuera de la tabla o `cod_motesp` fuera de
 
 ## Endpoints
 
-URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET /salud`, el panorama, la ficha, los metadatos y `POST /chat` (spec 007; las guardas llegan con la spec 008).
+URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET /salud`, el panorama, la ficha, los metadatos y `POST /chat` (spec 007, con las guardas de la spec 008).
 
 | Método y ruta | Servicio | Respuesta | Errores | Caché |
 | --- | --- | --- | --- | --- |
@@ -161,7 +161,7 @@ URL base en producción: `https://<servicio>.onrender.com/api/v1`. Existen `GET 
 - `semestre` es opcional (por defecto el último); la comparación es contra el mismo semestre del año anterior.
 - `eps` acepta de 1 a 6 identificadores; vacío o desconocido responde 400.
 - Ficha y metadatos: forma completa y reglas en `specs/005-ficha-y-metadatos/spec.md`; la ficha responde 404 si la EPS no existe.
-- Middlewares: CORS solo para `CORS_ORIGIN`, GZip, límite de 10 mensajes por minuto por IP en `/chat` (slowapi) y manejadores que convierten toda excepción en `ProblemaDto`. FastAPI responde 422 a la validación; el manejador lo convierte en 400 con `errores[]`.
+- Middlewares: CORS solo para `CORS_ORIGIN`, GZip, límite de 10 mensajes por minuto por IP en `/chat` (spec 008: middleware propio con el almacén en memoria de `limits`; la IP sale de `X-Forwarded-For` según `PROXIES_CONFIANZA`, por defecto la última entrada) y manejadores que convierten toda excepción en `ProblemaDto`. FastAPI responde 422 a la validación; el manejador lo convierte en 400 con `errores[]`.
 
 ### Respuesta del panorama
 
@@ -236,9 +236,9 @@ El back no guarda la conversación: el front la envía en cada mensaje.
 **Reglas del agente:**
 
 - Solo responde sobre reclamos a EPS en Medellín y cómo reclamar; lo demás lo declina con amabilidad.
-- Toda cifra sale de una herramienta y lleva su semestre. Si la respuesta trae un número que no vino de una herramienta, el back la descarta y responde con un mensaje de respaldo.
+- Toda cifra sale de una herramienta y lleva su semestre. Si la respuesta trae un número que no vino de una herramienta, el back la descarta y responde con un mensaje de respaldo (spec 008).
 - No da consejo médico ni asesoría legal. Si alguien menciona riesgo para la vida, primero indica acudir a urgencias.
-- Antes de enviar el texto a Gemini se ocultan correos y secuencias de 6 o más dígitos. Los mensajes no se guardan ni se escriben en logs, y la ventana avisa que el texto se envía a Google.
+- Antes de enviar el texto a Gemini se ocultan correos y secuencias de 6 o más dígitos (spec 008). Los mensajes no se guardan ni se escriben en logs, y la ventana avisa que el texto se envía a Google.
 - Sin clave, con error o con tiempo agotado, responde con un mensaje que lleva al panel y ofrece las preguntas de ejemplo.
 
 ## Caché en el navegador y arranque
@@ -259,6 +259,7 @@ El plan gratuito de Render apaga el back tras 15 minutos sin tráfico y la prime
 | `LLM_MODEL` | Render | Modelo de Gemini |
 | `CORS_ORIGIN` | Render | URL de Vercel |
 | `DATOS_DIR` | Render | Ruta de `data/processed` (por defecto `data/processed`) |
+| `PROXIES_CONFIANZA` | Render (opcional) | Cuántos proxies hay delante de la API para leer la IP en `X-Forwarded-For` (por defecto 1; 0 la ignora) |
 | `NEXT_PUBLIC_API_URL` | Vercel | URL base del back |
 
 ## Pruebas mínimas
