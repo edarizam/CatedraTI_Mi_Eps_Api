@@ -29,7 +29,7 @@ Lo actualiza el orquestador al cerrar cada spec. Máximo ~40 líneas: solo lo qu
 - Fusionar 008 antes de poner `GOOGLE_API_KEY`. Sin trazas de LangSmith.
 - `.env.example` (a mano): `PROXIES_CONFIANZA=1` con su comentario, `LLM_MODEL=gemini-3.5-flash-lite`
   y `GOOGLE_API_KEY=` vacío.
-- Juan José reporta en la PR #9 las 8 preguntas reales en verde. Faltan las de Gerson, Camila y José.
+- Juan José reporta en la PR #9 las 8 preguntas reales en verde. Faltan las filas 9 a 13 (Gerson) en esa prueba; Camila y José aún no escriben las suyas.
 
 ## Pendientes de despliegue y front
 - Render: comando de inicio sin cambios; probar el 429 desde dos redes (si la segunda también lo recibe,
