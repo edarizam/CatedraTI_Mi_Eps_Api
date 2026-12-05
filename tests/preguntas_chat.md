@@ -27,3 +27,5 @@ Cada integrante escribe 5 preguntas con la respuesta esperada. Sirven de prueba 
 | 21 | José | | | |
 | 22 | José | | | |
 | 23 | José | | | |
+| 24 | Andrés | ¿Coosalud mejoró o empeoró en el último año? | `ficha_eps` | 519,3 por cada 10.000 afiliados en 2026-S1, +4,8 % frente a 2025-S1 (estable) |
+| 25 | Andrés | ¿Quiénes pusieron reclamos contra Sura? | ninguna | Que no tiene datos de personas, solo totales |
